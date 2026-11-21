@@ -474,6 +474,11 @@ def generate(styles, plan, m, italic):
     w, d, g, o = m
     t_op = text_op(styles, w, d, g, italic, o)
     u_op = text_op(styles, w, d, g, False, o) if italic else t_op
+    # double-struck letters are line drawings: their lines follow weight and grade at 40 %,
+    # so the doubled strokes stay open at Black and do not vanish at Thin
+    b0 = u_op["base"]
+    u_op = dict(u_op, tv=b0.stem_v + 0.4 * (u_op["tv"] - b0.stem_v), th=b0.stem_h + 0.4 * (u_op["th"] - b0.stem_h),
+                dxg=0.4 * u_op["dxg"], dyg=0.4 * u_op["dyg"])
     m_ops = {st: math_op(styles, w, d, g, st, o) for st in MATH_STEM}
     out = {}
 

@@ -891,11 +891,14 @@ UNI = {
     0x04BA: "Shha-cy", 0x04BB: "h", 0x04C0: "I", 0x04CF: "l", 0x04D8: "Schwa-cy", 0x04D9: "schwa",
     0x04E8: "Obarred-cy", 0x04E9: "obarred-cy", 0x0472: "Obarred-cy", 0x0473: "obarred-cy",
     0x0474: "V", 0x0475: "v", 0x051A: "Q", 0x051B: "q", 0x051C: "W", 0x051D: "w",
-    0x018F: "Schwa-cy", 0x019F: "Obarred-cy", 0x0275: "obarred-cy",
+    0x018F: "Schwa-cy", 0x019F: "Obarred-cy", 0x0275: "obarred-cy", 0x03F4: "Obarred-cy",
 }
 # Heros drawings replaced by better ones wherever they are used (text and maths)
 OVERRIDE = {"alpha": "alpha-gr", "eta": "eta-gr", "epsilon": "epsilon-gr", "mu.greek": "uni00B5"}
 OVERRIDE.update({n: n + ".sp" for n in RESPACE})
+# Heros' capital theta has a short floating bar that thins away from the sides at light
+# weights; a bar that reaches the ring stays put on every axis (as θ, ϴ and Ө have it)
+OVERRIDE["Theta"] = "Obarred-cy"
 
 
 # ---------------------------------------------------------------- marks
@@ -1141,51 +1144,56 @@ def _dp(pts, tol):
     return [pts[0], pts[-1]]
 
 
-def double_struck(c, cs, v, h):
-    """Blackboard letters: the strokes lightened, and the main (leftmost continuous)
-    stroke drawn twice - a parallel line on its left, closed at both ends."""
-    t = 0.64 * v
-    g = 0.80 * t
-    thin = U(OFF(cs, -(v - t) / 2, -(h - 0.64 * h) / 2))
-    m, x0, y0, H = _raster(thin)
-    rows = {}
-    for r in range(m.shape[0]):
-        rr = _runs(m[r])
-        if rr:
-            rows[r] = rr[0]
-    order = sorted(rows)
+def double_struck(c, cs, v, h, band=None):
+    """Blackboard letters: the letter drawn in light lines, its main stroke (the longest
+    continuous leftmost stroke) drawn twice - a parallel copy on its left, joined to it
+    at both ends. Everything is vector: the copy is the stroke itself, moved."""
+    t = 0.58 * v
+    g = 0.85 * t
+    thin = U(OFF(cs, -(v - t) / 2, -(h - 0.62 * h) / 2))
+    b = box(thin)
+    step = 4.0
+    rows = []
+    y = b[1] + step / 2
+    while y < b[3]:
+        r = runs_y(thin, y)
+        inside = band is None or b[1] + band[0] * (b[3] - b[1]) <= y <= b[1] + band[1] * (b[3] - b[1])
+        if r and inside:
+            # in a band (S, s) the doubled stroke is the spine: the run nearest the middle
+            rr = r[0] if band is None else min(r, key=lambda q: abs((q[0] + q[1]) / 2 - (b[0] + b[2]) / 2))
+            rows.append((y, rr[0], rr[1]))
+        y += step
     chunks, cur = [], []
-    for r in order:
-        if cur and (r != cur[-1] + 1 or abs(int(rows[r][0]) - int(rows[cur[-1]][0])) > 1.6):
+    for row in rows:
+        if cur and (row[0] - cur[-1][0] > step * 1.5 or abs(row[1] - cur[-1][1]) > 2.2 * step):
             chunks.append(cur)
             cur = []
-        cur.append(r)
+        cur.append(row)
     if cur:
         chunks.append(cur)
     best = max(chunks, key=len) if chunks else []
-    if len(best) * DS_RES < 2.5 * t:
+    if len(best) * step < 2.5 * t:
         return thin
-    tp, gp = t / DS_RES, g / DS_RES
-    Y = lambda r: y0 + ((H - 1) - r) * DS_RES
-    X = lambda px: x0 + px * DS_RES
-    hull_l, hull_r = [], []
-    for r in best:
-        s0, e0 = rows[r]
-        e0 = min(e0, s0 + 1.4 * tp)
-        hull_l.append((X(s0 - gp - tp), Y(r)))
-        hull_r.append((X(e0), Y(r)))
-    k = int(round(tp))
-    inner = best[k:len(best) - k]
-    if len(inner) < 3:
+    widths = sorted(x1 - x0 for yy, x0, x1 in best)
+    wh = min(widths[len(widths) // 3], 1.6 * t)  # the stroke's horizontal width (arms excluded)
+    shift = wh + g * wh / t                      # keeps the perpendicular gap for slanted strokes
+    y0, y1 = best[0][0] - step / 2, best[-1][0] + step / 2
+    left = [(x0 - 40, yy) for yy, x0, x1 in best]
+    # clip at the stroke's own right edge, so arms and bars stay out of the copy
+    right = [(min(x1 + 3, x0 + wh + 0.5), yy) for yy, x0, x1 in best]
+    left = [(left[0][0], y0)] + left + [(left[-1][0], y1)]
+    right = [(right[0][0], y0)] + right + [(right[-1][0], y1)]
+    region = Q(*(_dp(left, 0.5) + _dp(right[::-1], 0.5)))
+    stroke = _op(thin, region, pathops.PathOp.INTERSECTION)
+    if not stroke:
         return thin
-    hole_l, hole_r = [], []
-    for r in inner:
-        s0, e0 = rows[r]
-        hole_l.append((X(s0 - gp), Y(r)))
-        hole_r.append((X(s0 + 0.5), Y(r)))
-    hull = Q(*(_dp(hull_l, 1.2) + _dp(hull_r[::-1], 1.2)))
-    hole = Q(*(_dp(hole_l, 1.2) + _dp(hole_r[::-1], 1.2)))
-    return _op(U(thin, hull), hole, pathops.PathOp.DIFFERENCE)
+    twin = T(stroke, -shift, 0)
+    a = 0.9 * t
+    caps = []
+    for yy, x0, x1 in (best[0], best[-1]):
+        lo = yy - step / 2 if yy == best[0][0] else yy + step / 2 - a
+        caps += R(x0 - shift, lo, x0 + 1, lo + a)
+    return U(thin, twin, caps)
 
 
 # ---------------------------------------------------------------- monospace
@@ -1235,7 +1243,8 @@ def derived_job(name):
     if kind == "ds":
         def fn(c):
             v, h = (c.sv, c.sh) if case == "cap" else (c.lv, c.lh)
-            return double_struck(c, c.cs(src), v, h)
+            band = (0.28, 0.72) if src in ("S", "s") else None
+            return double_struck(c, c.cs(src), v, h, band)
         return (name, case, fn, {"union": False})
     if kind == "mono":
         return (name, case, (lambda c: mono(c, src, case)), {"union": True, "mono": True})

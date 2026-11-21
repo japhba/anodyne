@@ -303,6 +303,9 @@ def redraw_style(raw, output, italic):
     sys.path.insert(0, str(HEROS))
     import heros_anodyne
     temporary = output.with_name(output.stem + '.tmp.ttf')
+    kept = output.with_name(output.stem + '.masters.pkl')
+    if os.environ.get('HEROS_REUSE') and kept.exists():
+        shutil.copyfile(kept, str(temporary) + '.masters.pkl')
     heros_anodyne.run(str(raw), str(temporary), italic)
     font = TTFont(temporary)
     import build
@@ -311,7 +314,10 @@ def redraw_style(raw, output, italic):
     masters.normalize_timestamp(font)
     font.save(output)
     temporary.unlink(missing_ok=True)
-    Path(str(temporary) + '.masters.pkl').unlink(missing_ok=True)
+    # the drawn masters stay in build/final for HEROS_REUSE=1 (layout-only changes)
+    pickle = Path(str(temporary) + '.masters.pkl')
+    if pickle.exists():
+        pickle.replace(output.with_name(output.stem + '.masters.pkl'))
     cache_path.write_text(json.dumps({'key': key, 'output_sha256': source_digest(output)}, indent=2) + '\n')
     return TTFont(output, recalcTimestamp=False)
 
