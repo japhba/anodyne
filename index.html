@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anodyne</title>
-<meta name="description" content="Anodyne: a sans-serif for text, maths and code, with weight 100–900, width 62.5–100 and a grade axis that darkens text without moving it.">
+<meta name="description" content="Anodyne: TeX Gyre Heros’ design as a variable sans-serif for text, maths and code: weight 100–900, width 62.5–100, optical size 6–72 and a grade axis that darkens text without moving it.">
 <link rel="stylesheet" href="fonts/webfonts/anodyne.css">
 <link rel="stylesheet" href="fonts/mathwebfonts/anodyne-math.css">
 <script defer src="assets/vendor/mathjax-tex-4.1.3.min.js"></script>
@@ -54,6 +54,7 @@ p { margin: 0; max-width: 66ch; }
 .lede { color: var(--muted); font-size: 19px; }
 section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.opsz-demo { padding: 18px 20px; display: grid; gap: 10px; overflow-wrap: anywhere; }
 
 /* hero */
 header { display: grid; gap: 14px; padding-top: 24px; }
@@ -227,7 +228,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
   <header>
     <span class="label">A sans-serif for text, maths and code</span>
     <h1 class="mark">Anodyne</h1>
-    <p class="lede">Noto Sans, by way of Lisnoti, with I l 1 and O 0 told apart, operators on one maths axis and an OpenType MATH table for formulas. Anodyne adds every weight from 100 to 900, every width down to extra-condensed, and a grade axis that makes text darker or lighter without moving a letter.</p>
+    <p class="lede">The grotesque of TeX Gyre Heros, URW’s Nimbus Sans as the TeX users groups keep it, drawn into a variable font with an OpenType MATH table: every weight from 100 to 900, every width down to extra-condensed, optical sizes from captions to display, and a grade axis that makes text darker or lighter without moving a letter. Latin, Greek and Cyrillic, small capitals, IPA and the maths alphabets are in Heros’ design; operators on one maths axis and the formula machinery come from Lisnoti and Noto Sans Math.</p>
     <div class="links">
       <a class="btn primary" href="https://github.com/japhba/anodyne/archive/refs/heads/main.zip">Download</a>
       <a class="btn" href="https://github.com/japhba/anodyne">Source on GitHub</a>
@@ -262,6 +263,11 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
           <div class="head"><label for="size">Size</label><output id="size-out">44 px</output></div>
           <input id="size" type="range" min="12" max="120" step="1" value="44">
         </div>
+        <div class="axis">
+          <div class="head"><label for="opsz">Optical size</label><output id="opsz-out">auto</output></div>
+          <input id="opsz" type="range" min="6" max="72" step="1" value="14">
+          <div class="rungs" data-for="opsz"><button type="button" data-v="6" style="left:0%">Caption</button><button type="button" data-v="14" style="left:12.1%">Text</button><button type="button" data-v="72" style="left:100%">Display</button><button type="button" data-v="auto" style="left:56%">Auto</button></div>
+        </div>
         <div class="toggles" role="group" aria-label="Style and features">
           <button type="button" id="t-italic" aria-pressed="false">Italic</button>
           <button type="button" id="t-dark" aria-pressed="false">Light on dark</button>
@@ -270,8 +276,8 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
           <button type="button" id="t-ss01" aria-pressed="false" data-feature="ss01">Chancery 𝒜</button>
           <button type="button" id="t-onum" aria-pressed="false" data-feature="onum">Old-style 1984</button>
           <button type="button" id="t-pnum" aria-pressed="false" data-feature="pnum">Proportional</button>
-          <button type="button" id="t-cv03" aria-pressed="false" data-feature="cv03">Descending J</button>
-          <button type="button" id="t-cv04" aria-pressed="false" data-feature="cv04">Tapered t join</button>
+          <button type="button" id="t-ss15" aria-pressed="false" data-feature="ss15">Serifed I, tailed l</button>
+          <button type="button" id="t-zero" aria-pressed="false" data-feature="zero">Slashed zero</button>
         </div>
       </div>
     </div>
@@ -287,11 +293,23 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
     </div>
   </section>
 
+  <section aria-labelledby="opsz-h">
+    <h2 id="opsz-h">Optical sizes</h2>
+    <p>Small text needs sturdier strokes, a little more room between letters and a taller x-height; large text wants the opposite. The optical-size axis runs from 6 (captions) through 14 (text, the default and the static faces) to 72 (display). Browsers set it from the font size by themselves, so every line below is plain Anodyne at its own size.</p>
+    <div class="panel opsz-demo">
+      <div style="font-size:9px">9 px: Caption-sized figures read 0.1 %, 2.5 mA and α ≈ 0.05 without filling in.</div>
+      <div style="font-size:14px">14 px: The text drawing is TeX Gyre Heros as drawn, with its own spacing and kerning.</div>
+      <div style="font-size:24px">24 px: Headings tighten up and lighten a touch.</div>
+      <div style="font-size:56px; line-height:1.1">56 px: Display Жизнь αβγ</div>
+    </div>
+  </section>
+
   <section aria-labelledby="apart">
-    <h2 id="apart">Told apart</h2>
-    <p>The characters that get confused in maths, science and code are drawn so they cannot be.</p>
+    <h2 id="apart">Told apart, if you ask</h2>
+    <p>Heros draws capital I and lowercase l as the same plain bar, as Helvetica does. Stylistic set 15 (<code>ss15</code>) gives I serifs and l a tail for code, maths and identifiers; <code>zero</code> slashes the zero, and the operators keep to one maths axis.</p>
     <div class="apart">
       <div class="panel cell"><span class="g">Il1|</span><small>capital I, ell, one, bar</small></div>
+      <div class="panel cell"><span class="g" style="font-feature-settings:'ss15' 1">Il1|</span><small>the same with <code>ss15</code></small></div>
       <div class="panel cell"><span class="g">O0o</span><small>capital O, zero, o</small></div>
       <div class="panel cell"><span class="g">αa</span><small>alpha, a</small></div>
       <div class="panel cell"><span class="g">χx×</span><small>chi, x, times</small></div>
@@ -304,7 +322,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
 
   <section class="math" aria-labelledby="math">
     <h2 id="math">Formulas</h2>
-    <p>Anodyne carries the OpenType MATH table of Noto Sans Math: fractions, radicals, big operators with limits, stretchy brackets and accents come from the font’s own data, in LuaLaTeX, in Word, and in OverLyX’s editor.</p>
+    <p>Anodyne carries the OpenType MATH table of Noto Sans Math, by way of Lisnoti, at Computer Modern’s proportions: fractions, radicals, big operators with limits, stretchy brackets and accents come from the font’s own data, in LuaLaTeX, in Word, and in OverLyX’s editor. Its bold, italic, bold italic, double-struck and monospace alphabets, Latin and Greek, are drawn from Heros; script and fraktur keep their own designs. (The specimen image below still shows version 0.600.)</p>
     <div class="panel">
       <img src="images/math.png" alt="The complete Stack Exchange and OverLyX math-font example, typeset in Anodyne: complex analysis, large operators, accents, alphabets, roots, matrices and six mathematical choices">
       <p><a href="images/math.png">Full-resolution image</a> · <a href="images/math.svg">Vector SVG</a> · <a href="images/math.pdf">Print PDF</a><br><small>Test expressions from <a href="https://tex.stackexchange.com/q/425098">Henri Menke’s Stack Exchange example</a>, also used by OverLyX. New explanatory wording, layout and Anodyne examples. Adapted specimen: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; original: <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Font: SIL OFL 1.1.</small></p>
@@ -1001,6 +1019,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
       <div><span class="label">Latin</span><span>ÀÁÂÃÄÅ ĀĂĄ Ćĉċč Ďđ ÉĘĚ Ğĝ Łł Ńň Őő Řř Śšş Ťţ Űů Źżž ß ẞ æœ ð þ</span></div>
       <div><span class="label">Greek</span><span>ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ αβγδεζηθικλμνξοπρστυφχψω</span></div>
       <div><span class="label">Cyrillic</span><span>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ абвгдежзийклмнопрстуфхцчшщъыьэюя</span></div>
+      <div><span class="label">Phonetics</span><span>ɐ ɑ ɒ ɔ ə ɛ ɜ ɡ ɣ ɥ ɨ ɪ ɯ ɵ ɹ ʀ ʁ ʃ ʉ ʊ ʌ ʍ ʎ ʒ ʔ ʕ ʰ ʲ ʷ ˠ ˤ ᵃ ᵇ ᶜ</span></div>
       <div><span class="label">Figures</span><span>0123456789 ½ ⅓ ¼ ⅞ x⁰¹²³⁴⁵⁶⁷⁸⁹ x₀₁₂₃₄₅₆₇₈₉ € £ ¥ ₹ ₿ % ‰</span></div>
       <div><span class="label">Symbols</span><span>← ↑ → ↓ ↔ ⇐ ⇒ ⇔ ↦ ✓ ✗ ★ ☆ ■ □ ▲ △ ● ○ ◆ ◇ ⌘ ␣ ♠ ♥ ♦ ♣</span></div>
     </div>
@@ -1023,12 +1042,12 @@ strong { font-weight: 650; }
 \setmathfont{Anodyne Bold}[version=bold]
 \setmathfont{Anodyne}[range=\mathcal,
   StylisticSet=1]</pre></div>
-      <div class="panel"><span class="label">On a computer</span><p>Install the four files in <code>fonts/static</code>: Regular, Bold, Italic and Bold Italic, each with the MATH table, so Word and LaTeX can set equations in Anodyne. Apps that handle variable fonts can use <code>fonts/variable</code> for every weight and grade.</p></div>
+      <div class="panel"><span class="label">On a computer</span><p>Install the four files in <code>fonts/static</code>: Regular, Bold, Italic and Bold Italic, each with the MATH table, so Word and LaTeX can set equations in Anodyne. Apps that handle variable fonts can use <code>fonts/variable</code> for every weight, width, grade and optical size.</p></div>
     </div>
   </section>
 
   <footer>
-    <span>Anodyne is free under the SIL Open Font License 1.1. It is a fork of <a href="https://github.com/Lisnoti/Lisnoti">Lisnoti</a> by Tim Gordon (“Lisnoti” is a Reserved Font Name), which is built from Google’s <a href="https://fonts.google.com/noto">Noto</a> fonts and Khaled Hosny’s Noto Sans Math.</span>
+    <span>Anodyne’s letters are drawn from <a href="https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros">TeX Gyre Heros</a> by B. Jackowski and J. M. Nowacki (GUST e-foundry, from URW++ Nimbus Sans L), under the GUST Font License. The rest is a fork of <a href="https://github.com/Lisnoti/Lisnoti">Lisnoti</a> by Tim Gordon (“Lisnoti” is a Reserved Font Name), built from Google’s <a href="https://fonts.google.com/noto">Noto</a> fonts and Khaled Hosny’s Noto Sans Math, under the SIL Open Font License 1.1. See the README for how the two licences apply.</span>
     <span>This page is set in Anodyne, served from <code>fonts/webfonts</code>.</span>
   </footer>
 </div>
@@ -1163,7 +1182,7 @@ strong { font-weight: 650; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var sample = $('sample'), stage = $('stage'), readout = $('readout');
-  var state = { wght: 400, wdth: 100, grad: 0, size: 44, italic: false, dark: false, features: {} };
+  var state = { wght: 400, wdth: 100, grad: 0, size: 44, opsz: null, italic: false, dark: false, features: {} };
   var mathState = { wght: 400, wdth: 100, grad: 0, features: {} };
   function applyMath() {
     var formula = $('math-live');
@@ -1338,7 +1357,7 @@ A\cap B=\varnothing\qquad E=\hbar\omega
 
   function apply() {
     var grad = state.grad - (state.dark ? 25 : 0);
-    var fvs = '"wght" ' + state.wght + ', "wdth" ' + state.wdth + ', "GRAD" ' + grad;
+    var fvs = '"wght" ' + state.wght + ', "wdth" ' + state.wdth + ', "GRAD" ' + grad + (state.opsz === null ? '' : ', "opsz" ' + state.opsz);
     var ffs = Object.keys(state.features).filter(function (k) { return state.features[k]; }).map(function (k) { return '"' + k + '" 1'; }).join(', ') || 'normal';
     [sample, probe].forEach(function (el) {
       el.style.fontVariationSettings = fvs;
@@ -1351,17 +1370,20 @@ A\cap B=\varnothing\qquad E=\hbar\omega
     $('wdth-out').textContent = state.wdth;
     $('grad-out').textContent = state.dark ? state.grad + ' − 25' : String(state.grad);
     $('size-out').textContent = state.size + ' px';
+    $('opsz-out').textContent = state.opsz === null ? 'auto (' + Math.max(6, Math.min(72, state.size)) + ')' : String(state.opsz);
     probe.textContent = sample.textContent;
     readout.textContent = 'On one line this text is ' + probe.getBoundingClientRect().width.toFixed(1) + ' px wide at weight ' + state.wght + ', width ' + state.wdth + ', grade ' + grad + '. Grade leaves it the same; weight and width do not.';
   }
 
-  [['wght', 'wght'], ['wdth', 'wdth'], ['grad', 'grad'], ['size', 'size']].forEach(function (p) {
+  [['wght', 'wght'], ['wdth', 'wdth'], ['grad', 'grad'], ['size', 'size'], ['opsz', 'opsz']].forEach(function (p) {
     $(p[0]).addEventListener('input', function (e) { state[p[1]] = Number(e.target.value); apply(); });
   });
   document.querySelectorAll('.rungs').forEach(function (r) {
     r.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      var input = $(r.dataset.for); input.value = b.dataset.v; state[r.dataset.for] = Number(b.dataset.v); apply();
+      var input = $(r.dataset.for);
+      if (b.dataset.v === 'auto') { state[r.dataset.for] = null; apply(); return; }
+      input.value = b.dataset.v; state[r.dataset.for] = Number(b.dataset.v); apply();
     });
   });
   function toggle(id, fn) {
@@ -1370,7 +1392,7 @@ A\cap B=\varnothing\qquad E=\hbar\omega
   }
   toggle('t-italic', function (on) { state.italic = on; });
   toggle('t-dark', function (on) { state.dark = on; });
-  ['t-smcp', 't-frac', 't-ss01', 't-onum', 't-pnum', 't-cv03', 't-cv04'].forEach(function (id) { toggle(id, function (on, b) { state.features[b.dataset.feature] = on; }); });
+  ['t-smcp', 't-frac', 't-ss01', 't-onum', 't-pnum', 't-ss15', 't-zero'].forEach(function (id) { toggle(id, function (on, b) { state.features[b.dataset.feature] = on; }); });
   sample.addEventListener('input', apply);
 
   // weight against grade: count each paragraph's lines once the transition has settled

@@ -26,7 +26,7 @@ class MetadataTests(unittest.TestCase):
         self.assertTrue(font['OS/2'].fsSelection & 0x80)
 
     def test_text_subset_clip_envelope_covers_axis_corners(self):
-        font = TTFont(FONTS / 'variable/Anodyne[GRAD,wdth,wght].ttf')
+        font = TTFont(FONTS / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf')
         options = subset.Options()
         options.notdef_outline = True
         tool = subset.Subsetter(options)
@@ -53,8 +53,8 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(values, {'wght': 550, 'wdth': 75, 'GRAD': 50, 'ital': 1})
 
     def test_all_variable_menu_names_fit_legacy_windows_limit(self):
-        for italic, filename in ((False, 'Anodyne[GRAD,wdth,wght].ttf'),
-                                 (True, 'Anodyne-Italic[GRAD,wdth,wght].ttf')):
+        for italic, filename in ((False, 'Anodyne[GRAD,opsz,wdth,wght].ttf'),
+                                 (True, 'Anodyne-Italic[GRAD,opsz,wdth,wght].ttf')):
             font = TTFont(FONTS / 'variable' / filename)
             build.stat(font, italic)
             family = font['name'].getDebugName(1)

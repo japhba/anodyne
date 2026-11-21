@@ -52,8 +52,13 @@ class BuiltTextFormsTests(unittest.TestCase):
                     self.assertNotEqual(regular[1], old_t[1])
                     self.assertGreater(font.get_glyph_extents(regular[0]).y_bearing+
                                        font.get_glyph_extents(regular[0]).height, -40)
-                    self.assertLess(font.get_glyph_extents(old_j[0]).y_bearing+
-                                    font.get_glyph_extents(old_j[0]).height, -100)
+                    if tt['head'].fontRevision >= .699:
+                        # since 0.700 J and t are TeX Gyre Heros' and the variants draw them alike
+                        a, b = font.get_glyph_extents(regular[0]), font.get_glyph_extents(old_j[0])
+                        self.assertEqual((a.y_bearing, a.height), (b.y_bearing, b.height))
+                    else:
+                        self.assertLess(font.get_glyph_extents(old_j[0]).y_bearing+
+                                        font.get_glyph_extents(old_j[0]).height, -100)
                     if 'MATH' in tt:
                         name = tt.getGlyphOrder()[regular[0]]
                         anchor = native_top_anchor(tt, name)

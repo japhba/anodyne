@@ -78,7 +78,7 @@ class EditableSourceTests(unittest.TestCase):
 
 class InstanceTests(unittest.TestCase):
     def test_arbitrary_instance_is_static_math_and_does_not_mutate_source(self):
-        source = TTFont(FONTS / 'variable/Anodyne[GRAD,wdth,wght].ttf')
+        source = TTFont(FONTS / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf')
         font = create_instance(source, weight=550, width=75, grade=50)
         self.assertIn('fvar', source)
         self.assertNotIn('fvar', font)
@@ -87,7 +87,7 @@ class InstanceTests(unittest.TestCase):
 
     def test_woff2_input_produces_real_ttf(self):
         with tempfile.TemporaryDirectory() as directory:
-            source = TTFont(FONTS / 'variable/Anodyne[GRAD,wdth,wght].ttf')
+            source = TTFont(FONTS / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf')
             source.flavor = 'woff2'
             output = Path(directory) / 'instance.ttf'
             create_instance(source, output=output)
@@ -95,7 +95,7 @@ class InstanceTests(unittest.TestCase):
 
     def test_invalid_axes_are_rejected(self):
         with self.assertRaises(ValueError):
-            create_instance(FONTS / 'variable/Anodyne[GRAD,wdth,wght].ttf', weight=99)
+            create_instance(FONTS / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf', weight=99)
 
 
 class SourceLockTests(unittest.TestCase):

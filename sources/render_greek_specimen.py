@@ -163,7 +163,7 @@ def main():
         parser.error('Axes must lie inside wght 100–900, wdth 62.5–100, GRAD −100–150')
     if not 960 <= args.pixels <= 6400:
         parser.error('--pixels must be between 960 and 6400')
-    render(args.font or args.fonts/'variable/Anodyne[GRAD,wdth,wght].ttf', args.out,
+    render(args.font or args.fonts/'variable/Anodyne[GRAD,opsz,wdth,wght].ttf', args.out,
            {'wght': args.weight, 'wdth': args.width, 'GRAD': args.grade}, args.pixels)
 
 

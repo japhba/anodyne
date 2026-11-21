@@ -31,6 +31,19 @@ fixes font and source archive timestamps. Font builds run with
 `PYTHONHASHSEED=0`; the distribution includes `build-info.json` with source,
 dependency and output checksums.
 
+## The TeX Gyre Heros step
+
+Since 0.700 every compiled style goes through `sources/heros/` before the static faces and web
+subsets are made: it draws TeX Gyre Heros' letters at Anodyne's masters, adds the optical-size
+axis and re-seats the composites (see [heros/README.md](heros/README.md)). Its result is cached
+in `build/final/` by the compiled font, the step's code and fonts and the dependency versions.
+To rebuild the distribution from already compiled variable fonts (before Heros), without
+preparing or compiling sources:
+
+```sh
+build/venv/bin/python sources/pipeline.py finish --compiled path/to/compiled-fonts
+```
+
 ## Editable source preparation
 
 The first `make build` runs `make prepare`: it imports the pinned upstream

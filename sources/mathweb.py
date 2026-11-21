@@ -90,7 +90,7 @@ def package_feature_fonts(flat, destination):
     for spec in adapter_specs():
         tag, suffix, family = spec['tag'], spec['suffix'], spec['family']
         for italic in (False, True):
-            name = 'Anodyne-Italic[GRAD,wdth,wght].ttf' if italic else 'Anodyne[GRAD,wdth,wght].ttf'
+            name = 'Anodyne-Italic[GRAD,opsz,wdth,wght].ttf' if italic else 'Anodyne[GRAD,opsz,wdth,wght].ttf'
             filename = f'anodyne-math-{suffix}' + ('-italic' if italic else '') + '.woff2'
             with TTFont(Path(flat) / name) as source:
                 font = feature_font(source, tag, retain_sources=spec.get('greek', False),

@@ -64,7 +64,7 @@ class BuiltCondensationTests(unittest.TestCase):
             original = ROOT/'src/noto'/('NotoSans-Italic[wdth,wght].ttf' if italic else 'NotoSans[wdth,wght].ttf')
             if not original.exists():
                 self.skipTest('Pinned reference fonts are available after make prepare')
-            current = FONTS/'variable'/('Anodyne-Italic[GRAD,wdth,wght].ttf' if italic else 'Anodyne[GRAD,wdth,wght].ttf')
+            current = FONTS/'variable'/('Anodyne-Italic[GRAD,opsz,wdth,wght].ttf' if italic else 'Anodyne[GRAD,opsz,wdth,wght].ttf')
             with TTFont(original) as upstream, TTFont(current) as actual:
                 # Include native numeral wrappers: an unchanged component list
                 # can still contain a child with its own real width masters.

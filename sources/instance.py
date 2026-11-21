@@ -28,10 +28,10 @@ def instance_name(weight, width, grade, italic=False):
     return f'Anodyne-{values}' + ('-Italic' if italic else '')
 
 
-def create_instance(source=None, weight=400, width=100, grade=0, italic=False, output=None):
+def create_instance(source=None, weight=400, width=100, grade=0, italic=False, output=None, opsz=None):
     """Return an independent static font; optionally save it to `output`."""
     if source is None:
-        filename = 'Anodyne-Italic[GRAD,wdth,wght].ttf' if italic else 'Anodyne[GRAD,wdth,wght].ttf'
+        filename = 'Anodyne-Italic[GRAD,opsz,wdth,wght].ttf' if italic else 'Anodyne[GRAD,opsz,wdth,wght].ttf'
         source = ROOT / 'fonts/variable' / filename
     variable = copy.deepcopy(source) if isinstance(source, TTFont) else TTFont(source)
     italic = bool(italic or variable['head'].macStyle & 2 or variable['post'].italicAngle)
@@ -39,6 +39,9 @@ def create_instance(source=None, weight=400, width=100, grade=0, italic=False, o
         raise ValueError('A variable Anodyne source is required')
     values = {'wght': float(weight), 'wdth': float(width), 'GRAD': float(grade)}
     axes = {axis.axisTag: axis for axis in variable['fvar'].axes}
+    if 'opsz' in axes:
+        # the optical size of the instance: text size unless asked otherwise
+        values['opsz'] = float(axes['opsz'].defaultValue if opsz is None else opsz)
     for tag, value in values.items():
         axis = axes[tag]
         if not math.isfinite(value) or not axis.minValue <= value <= axis.maxValue:
@@ -78,10 +81,11 @@ def main():
     parser.add_argument('--width', type=float, default=100)
     parser.add_argument('--grade', type=float, default=0)
     parser.add_argument('--italic', action='store_true')
+    parser.add_argument('--opsz', type=float, help='optical size (default: 14, text)')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     output = args.output or ROOT / 'build/instances' / f'{instance_name(args.weight, args.width, args.grade, args.italic)}.ttf'
-    font = create_instance(args.source, args.weight, args.width, args.grade, args.italic, output)
+    font = create_instance(args.source, args.weight, args.width, args.grade, args.italic, output, opsz=args.opsz)
     print(json.dumps({'path': str(output), 'family': font['name'].getDebugName(1),
                       'postscript_name': font['name'].getDebugName(6)}))
 

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def render(fonts, output):
     sources = [Path(fonts)/'variable'/name for name in
-               ('Anodyne[GRAD,wdth,wght].ttf', 'Anodyne-Italic[GRAD,wdth,wght].ttf')]
+               ('Anodyne[GRAD,opsz,wdth,wght].ttf', 'Anodyne-Italic[GRAD,opsz,wdth,wght].ttf')]
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">',
