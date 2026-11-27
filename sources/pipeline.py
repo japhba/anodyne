@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'sources'))
 COMPILER_MODULES = ('build.py', 'masters.py', 'metadata.py', 'mathfeatures.py',
                     'delimgen.py', 'mathtune.py', 'pipeline.py', 'instance.py', 'mathweb.py',
-                    'layout_fixes.py', 'layout-fixes.json', 'master_grid.py', 'condense.py', 'greekstyles.py', 'greek_positioning.py', 'mathletters.py', 'zero.py', 'textforms.py')
+                    'blackboard.py', 'blackboard-drawings.json', 'layout_fixes.py', 'layout-fixes.json', 'master_grid.py', 'condense.py', 'greekstyles.py', 'greek_positioning.py', 'mathletters.py', 'zero.py', 'textforms.py')
 
 
 def signature():
@@ -320,7 +320,8 @@ def compile_release(folder, dist):
             'compiler_sources': {str(path.relative_to(ROOT)): source_digest(path)
                                  for path in sorted((ROOT / 'sources').rglob('*.py'))
                                  if '__pycache__' not in path.parts}
-                                | {'assets/greek-math-styles.json': source_digest(ROOT / 'assets/greek-math-styles.json')},
+                                | {'assets/greek-math-styles.json': source_digest(ROOT / 'assets/greek-math-styles.json'),
+                                   'sources/blackboard-drawings.json': source_digest(ROOT / 'sources/blackboard-drawings.json')},
             'editable_sources': source_hashes,
             'tracked_overrides': source_digest(ROOT / 'sources/overrides'),
             'dependencies': packages, 'files': hashes}

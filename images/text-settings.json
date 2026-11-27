@@ -1,8 +1,8 @@
 {
-  "version": "0.600",
+  "version": "0.601",
   "font_sha256": {
-    "Anodyne[GRAD,wdth,wght].ttf": "511fadb8f9064954b03a6966aeaff7eb6359d27f84c1cf50fe82ec18d6c537f0",
-    "Anodyne-Italic[GRAD,wdth,wght].ttf": "d8277888b4a4c619e3e96c9b3b987742fb8ec9f513ab14b97e6b507645f6f6f7"
+    "Anodyne[GRAD,wdth,wght].ttf": "3ebf0400eab00dae8db48f032632f64622afd8f8469c9c6ea9403959189efdf0",
+    "Anodyne-Italic[GRAD,wdth,wght].ttf": "901f468e04689586bc25c63fb3b37cb226c02c3e25fd4571721bf1f63c2d2fe3"
   },
   "defaults": "Native baseline J and square upper-left t shoulder",
   "alternates": [

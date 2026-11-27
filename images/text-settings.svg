@@ -2,7 +2,7 @@
 <title>Anodyne baseline J and square t shoulder, with inherited character variants</title>
 <rect width="1400" height="760" fill="#fafbf7"/>
 <style>text{font-family:sans-serif;fill:#607573;font-size:19px}</style>
-<text x="60" y="55" style="font-size:28px;fill:#17373d">Anodyne 0.600 · text glyph choices</text>
+<text x="60" y="55" style="font-size:28px;fill:#17373d">Anodyne 0.601 · text glyph choices</text>
 <text x="60" y="125">Roman · new defaults</text>
 <path d="M60 205H1340" stroke="#d9e2df"/>
 <path d="M136 -11Q101 -11 74.5 -4.0Q48 3 28 14V90Q51 80 77.5 74.0Q104 68 134 68Q159 68 181.5 78.0Q204 88 218.0 113.0Q232 138 232 183V714H322V190Q322 121 299.0 76.5Q276 32 234.0 10.5Q192 -11 136 -11Z" transform="translate(60,205) scale(0.064,-0.064)" fill="#17373d"/>

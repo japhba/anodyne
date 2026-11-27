@@ -100,6 +100,15 @@ The image generators retain separate proof provenance: `images/math-source.json`
 font hashes used for rendering. `make specimen FONTS=build/dist/fonts` reproduces
 the text, mathematical and Greek specimens with the documented rendering tools.
 
+The editable double-struck artwork is in `blackboard-drawings.json`, with one
+SVG outline per base character in font coordinates. The text outlines come
+from the pinned Noto Sans 2.015 Roman at weight 280. Selected mathematical
+forms, including figures and dot shapes, use Noto Sans Math 3.000. Both are
+covered by the existing OFL notices. Greek accents use components of these
+bases. At compile time `blackboard.py` fits the outlines to each
+master’s metrics and adjusts the stroke weight while retaining compatible points.
+The math script sizes have slightly heavier strokes to survive reduction.
+
 ## Text, math and arbitrary instances
 
 `textforms.py` runs on compiled editable masters before interpolation. It makes

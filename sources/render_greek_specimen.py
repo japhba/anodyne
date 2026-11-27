@@ -135,6 +135,7 @@ def render(source, output, location, pixels=3200):
         StablePDF.convert(bytestring=svg, write_to=str(stage/'greek-math-styles.pdf'))
         manifest = {'version': page.version, 'font_sha256': sha(source),
                     'generator_sha256': sha(__file__), 'greek_sources_sha256': sha(greekstyles.__file__),
+                    'blackboard_drawings_sha256': sha(ROOT / 'sources/blackboard-drawings.json'),
                     'location': location, 'pixels': pixels, 'source_date_epoch': epoch,
                     'source_characters_per_family': len(greekstyles.CODEPOINTS),
                     'native_accented_characters_per_family': len(greekstyles.ACCENTED_CHARACTERS),
