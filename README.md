@@ -54,6 +54,10 @@ work; Anodyne adds:
 It keeps Lisnoti's `ss01` (chancery script capitals for `\mathcal`), fractions, super- and
 subscripts, and Unicode's maths alphanumerics.
 
+Version 0.602 draws the bullet • (U+2022) as a circle at every weight, width and grade, upright
+in the Italic too. Noto's bullet, which Lisnoti kept, is an oval about 10 % taller than wide; the
+circle keeps its centre and advance, with the geometric mean of its width and height as diameter.
+
 Version 0.601 redraws double-struck Latin and Greek around a single doubled stroke.
 The drawings cover digits, the historical letterlike symbols such as ℝ and ℼ,
 and the full Greek alphabet through `ss12` or `\mathbb` in the playground.
@@ -361,4 +365,4 @@ SIL Open Font License 1.1 ([OFL.txt](OFL.txt)), with the copyright notices of No
 Symbols, Noto Sans Math, Lisnoti and Anodyne. "Lisnoti" is a Reserved Font Name of Lisnoti, which is
 why this changed version has a name of its own. Anodyne reserves no name.
 
-Version 0.601, built from Lisnoti 2.006 (commit `6642e5b`, 3 Nov 2026), Noto Sans 2.015 and Noto Sans Math 3.000.
+Version 0.602, built from Lisnoti 2.006 (commit `6642e5b`, 3 Nov 2026), Noto Sans 2.015 and Noto Sans Math 3.000.
