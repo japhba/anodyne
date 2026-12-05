@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bullet" format="2">
+  <advance width="392"/>
+  <unicode hex="2022"/>
+  <outline>
+    <contour>
+      <point x="37" y="365" type="qcurve"/>
+      <point x="37" y="411"/>
+      <point x="83" y="489"/>
+      <point x="161" y="535"/>
+      <point x="207" y="535" type="qcurve"/>
+      <point x="253" y="535"/>
+      <point x="331" y="489"/>
+      <point x="377" y="411"/>
+      <point x="377" y="365" type="qcurve"/>
+      <point x="377" y="319"/>
+      <point x="331" y="241"/>
+      <point x="253" y="195"/>
+      <point x="207" y="195" type="qcurve"/>
+      <point x="161" y="195"/>
+      <point x="83" y="241"/>
+      <point x="37" y="319"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>com.overlyx.anodyne.redraw</key>
+      <string>Circular bullet: Noto's oval replaced by a circle with the same centre (to half a unit) and advance, diameter sqrt(width*height) of the prepared drawing; one 16-point construction in every master. Regenerate with sources/round_bullet.py.</string>
+    </dict>
+  </lib>
+</glyph>

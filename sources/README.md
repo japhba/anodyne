@@ -70,7 +70,9 @@ overrides and licenses. Generated full masters are build/release artifacts;
 intentional drawing changes belong in tracked partial UFOs under
 `sources/overrides/{Roman,Italic}/{master-name}.ufo`. A partial UFO replaces only
 the glyphs it contains during compilation. Record the reason, location and
-review status in `sources/overrides/manifest.json`.
+review status in `sources/overrides/manifest.json`. The circular bullet (U+2022)
+is such an override in all 48 masters; `round_bullet.py` regenerates it from
+the prepared masters.
 
 `master-plan.json` documents the source contract and its limits. Generated
 Thin/Black/condensed drawings for Lisnoti additions are compatible starting
