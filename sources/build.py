@@ -1162,7 +1162,8 @@ def stat(vf, italic):
     from metadata import compact_instance_names, compact_width_label
     compact_instance_names(vf)
     axes = [
-        dict(tag='wght', name='Weight', values=[dict(value=v, name=n, **({'flags': 0x2} if v == 400 else {})) for v, n in INSTANCES]),
+        dict(tag='wght', name='Weight', values=[dict(value=v, name='XLight' if n == 'ExtraLight' else n,
+                                                    **({'flags': 0x2} if v == 400 else {})) for v, n in INSTANCES]),
         dict(tag='wdth', name='Width', values=[dict(value=v, name=compact_width_label(n) or 'Normal', **({'flags': 0x2} if v == 100 else {})) for v, n in WIDTHS]),
         dict(tag='GRAD', name='Grade', values=[dict(value=0, name='Normal', flags=0x2)]),
         dict(tag='ital', name='Italic', values=[dict(value=1, name='Italic')] if italic else [dict(value=0, name='Roman', flags=0x2, linkedValue=1)]),
