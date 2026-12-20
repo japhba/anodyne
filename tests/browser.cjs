@@ -44,6 +44,15 @@ async function main() {
         tag + ' must change the rendered glyphs');
       await button.click();
     }
+    const opticalPreset = value => page.locator(`[data-for="opsz"] button[data-v="${value}"]`);
+    await opticalPreset('6').click();
+    assert.equal(await page.locator('#opsz').inputValue(), '6');
+    const caption = await page.locator('#sample').screenshot();
+    await opticalPreset('72').click();
+    assert.equal(await page.locator('#opsz').inputValue(), '72');
+    assert.equal(caption.equals(await page.locator('#sample').screenshot()), false,
+      'The optical-size presets must change the rendered glyphs');
+    await opticalPreset('auto').click();
     await page.locator('#stage').screenshot({ path: path.join(output, 'text-defaults.png') });
     const selected = () => page.locator('#mf-comparisons .mf-compare').evaluateAll(nodes => nodes.map(n => n.dataset.font));
     const visibleChoices = () => page.locator('#mf-pick-list .mf-pick:visible').count();
@@ -95,6 +104,10 @@ async function main() {
     assert.deepEqual(errors, []);
 
     await page.setViewportSize({ width: 390, height: 844 });
+    await opticalPreset('6').click();
+    await opticalPreset('14').click();
+    assert.equal(await page.locator('#opsz').inputValue(), '14');
+    await opticalPreset('auto').click();
     await page.getByRole('button', { name: 'Reset comparison', exact: true }).click();
     await page.locator('#mf-tools').scrollIntoViewIfNeeded();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);

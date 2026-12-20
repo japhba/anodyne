@@ -90,6 +90,8 @@ header { display: grid; gap: 14px; padding-top: 24px; }
 .rungs button[style*="left:0%"] { transform: none; }
 .rungs button[style*="left:100%"] { transform: translateX(-100%); }
 .rungs button:hover { color: var(--ink); }
+.rungs[data-for="opsz"] { display: flex; justify-content: space-between; gap: 6px; }
+.rungs[data-for="opsz"] button { position: static; transform: none; }
 .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
 .toggles button { font: inherit; font-size: 14px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 .toggles button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -266,7 +268,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
         <div class="axis">
           <div class="head"><label for="opsz">Optical size</label><output id="opsz-out">auto</output></div>
           <input id="opsz" type="range" min="6" max="72" step="1" value="14">
-          <div class="rungs" data-for="opsz"><button type="button" data-v="6" style="left:0%">Caption</button><button type="button" data-v="14" style="left:12.1%">Text</button><button type="button" data-v="72" style="left:100%">Display</button><button type="button" data-v="auto" style="left:56%">Auto</button></div>
+          <div class="rungs" data-for="opsz"><button type="button" data-v="6">Caption</button><button type="button" data-v="14">Text</button><button type="button" data-v="72">Display</button><button type="button" data-v="auto">Auto</button></div>
         </div>
         <div class="toggles" role="group" aria-label="Style and features">
           <button type="button" id="t-italic" aria-pressed="false">Italic</button>
