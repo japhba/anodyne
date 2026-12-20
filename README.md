@@ -361,4 +361,9 @@ SIL Open Font License 1.1 ([OFL.txt](OFL.txt)), with the copyright notices of No
 Symbols, Noto Sans Math, Lisnoti and Anodyne. "Lisnoti" is a Reserved Font Name of Lisnoti, which is
 why this changed version has a name of its own. Anodyne reserves no name.
 
+For the Heros-based development version, GUST vice president Jerzy Ludwichowski confirmed
+that Anodyne may distribute the adaptation of [TeX Gyre Heros 2.004](https://ctan.org/pkg/tex-gyre-heros),
+combined with Lisnoti and Noto, under the SIL Open Font License 1.1. Unmodified copies of
+the upstream Heros fonts retain their GUST Font License and copyright notices.
+
 Version 0.601, built from Lisnoti 2.006 (commit `6642e5b`, 3 Nov 2026), Noto Sans 2.015 and Noto Sans Math 3.000.
