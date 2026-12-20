@@ -25,6 +25,17 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(metrics, (font['hhea'].ascent, font['hhea'].descent, font['hhea'].lineGap))
         self.assertTrue(font['OS/2'].fsSelection & 0x80)
 
+    def test_desktop_faces_share_windows_clipping_bounds(self):
+        bounds = set()
+        for cohort in ('static', 'variable'):
+            for path in (FONTS / cohort).glob('*.ttf'):
+                with TTFont(path) as font:
+                    os2 = font['OS/2']
+                    bounds.add((os2.usWinAscent, os2.usWinDescent))
+                    self.assertGreaterEqual(os2.usWinAscent, font['head'].yMax, path.name)
+                    self.assertGreaterEqual(os2.usWinDescent, -font['head'].yMin, path.name)
+        self.assertEqual(len(bounds), 1, bounds)
+
     def test_text_subset_clip_envelope_covers_axis_corners(self):
         font = TTFont(FONTS / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf')
         options = subset.Options()

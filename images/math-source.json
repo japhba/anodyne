@@ -15,15 +15,15 @@
     "Anodyne-Regular"
   ],
   "font_sha256": {
-    "Anodyne-Bold.ttf": "5b772f562bd9fea3ff30fc99d75617820d03a6e298413fc1d6dc014a1f118356",
-    "Anodyne-Regular.ttf": "2d065a3ff70da732ec72cf84ae4a5275fae97e84d1b999df36b20a10a343a1b0"
+    "Anodyne-Bold.ttf": "11f0f7db9a567a493cda08f2300f59055f02073eb1a94af5de7dcc40b79f1311",
+    "Anodyne-Regular.ttf": "0ade90ec30ee83c06c88d03b577ffac207a2f8791a9e5bef9e35c73afce0894e"
   },
   "outputs": {
-    "math.pdf": "c9a2a4b5a23fd4bd667d07cbc61e8c001a1d1da24ffe389feee2c68c933c7015",
-    "math.png": "af2cd52c0bcd0471058aaddef372049873cfd6b909ff99ef264ca6827c30036f",
-    "math.svg": "fc5ed9df407b72e3fb8b1c67f83c0e46fe51e202d04eb05f3ed3cd6c0f16005e"
+    "math.pdf": "74f687c8b7cd90e1886f19c5df61eee0e82bcb519e2b2e31cea502afa88dab58",
+    "math.png": "8fff075ded662cb8637f2d8d6306f2092ef3542c5e2988b4649092852f6a489f",
+    "math.svg": "eff39415eb87aeb89a291a4c833d7042e8e1b098f8b8beedece47627c4f5a22e"
   },
   "source_date_epoch": 1794050400,
   "template_sha256": "be9c3d20d00094dfeabada9ea674cd7a0aaf62c966dd2a79d0dccf419edcf281",
-  "version": "0.600"
+  "version": "0.700"
 }

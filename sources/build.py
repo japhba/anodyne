@@ -1122,26 +1122,24 @@ def build_style(lisR, lisB, notoVF, italic, tmp, notoMath=None, masters_dir=None
 # ------------------------------------------------------------------ names, STAT, statics
 
 OFL_URL = 'https://openfontlicense.org'
-LICENSE_TEXT = ('Anodyne\'s own work and the material it inherits from the Noto fonts are licensed under the SIL Open Font License, '
-                'Version 1.1 (https://openfontlicense.org). Letterforms derived from TeX Gyre Heros are distributed under '
-                'the GUST Font License (LPPL 1.3c, https://www.gust.org.pl/projects/e-foundry/licenses); see README.md.')
+LICENSE_TEXT = 'Licensed under the SIL Open Font License, Version 1.1.'
+FONT_COPYRIGHT = ('Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic). '
+                  'Noto Sans Symbols, Noto Sans Math: Copyright 2022 The Noto Project Authors / Google LLC. '
+                  'Lisnoti: Modifications copyright 2024-2026 Tim Gordon with Reserved Font Name "Lisnoti" (https://github.com/Lisnoti/Lisnoti). '
+                  'Anodyne: Modifications copyright 2026 The OverLyX authors (https://overlyx.app). '
+                  'TeX Gyre Heros: Copyright 2006, 2009 B. Jackowski and J. M. Nowacki '
+                  '(on behalf of TeX users groups), based on URW++ Nimbus Sans L.')
 
 
 def set_names(font, style, ps_style, variable):
     nm = font['name']
-    copyright_ = ('Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic). '
-                  'Noto Sans Symbols, Noto Sans Math: Copyright 2022 The Noto Project Authors / Google LLC. '
-                  'Lisnoti: Modifications copyright 2024-2026 Tim Gordon with Reserved Font Name "Lisnoti" (https://github.com/Lisnoti/Lisnoti). '
-                  'Anodyne: Modifications copyright 2026 The OverLyX authors (https://overlyx.app). '
-                  'Latin, Greek and Cyrillic letterforms from TeX Gyre Heros: Copyright 2006, 2009 B. Jackowski and J. M. Nowacki '
-                  '(on behalf of TeX users groups), based on URW++ Nimbus Sans L; GUST Font License (https://www.gust.org.pl/projects/e-foundry/licenses).')
     keep = {}
     for rec in nm.names:
         if rec.nameID >= 256:
             keep.setdefault(rec.nameID, rec.toUnicode())
     nm.names = [r for r in nm.names if r.nameID >= 256]
     vals = {
-        0: copyright_, 1: FAMILY, 2: style, 3: f'{VERSION};OLYX;{FAMILY}-{ps_style}', 4: f'{FAMILY} {style}' if style != 'Regular' else f'{FAMILY} Regular',
+        0: FONT_COPYRIGHT, 1: FAMILY, 2: style, 3: f'{VERSION};OLYX;{FAMILY}-{ps_style}', 4: f'{FAMILY} {style}' if style != 'Regular' else f'{FAMILY} Regular',
         5: f'Version {VERSION}', 6: f'{FAMILY}-{ps_style}', 8: 'OverLyX', 9: 'Noto Project; Tim Gordon (Lisnoti); B. Jackowski, J. M. Nowacki (TeX Gyre Heros); OverLyX (Anodyne)',
         11: 'https://overlyx.app', 13: LICENSE_TEXT,
         14: OFL_URL,
@@ -1313,8 +1311,6 @@ def install(out, repo):
             nm.setName(v, i, 3, 1, 0x409)
         f.save(os.path.join(tex, f'{FAMILY}Variable{"" if style == "Regular" else "-Italic"}.ttf'))
     shutil.copy(os.path.join(out, 'OFL.txt'), os.path.join(repo, 'OFL.txt'))
-    if os.path.exists(os.path.join(out, 'GUST-FONT-LICENSE.txt')):
-        shutil.copy(os.path.join(out, 'GUST-FONT-LICENSE.txt'), os.path.join(repo, 'GUST-FONT-LICENSE.txt'))
 
 
 def main():

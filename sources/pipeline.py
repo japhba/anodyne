@@ -329,7 +329,6 @@ def publish_checkout(dist):
             shutil.rmtree(ROOT / 'fonts' / subdir)
     shutil.copytree(dist / 'fonts', ROOT / 'fonts', dirs_exist_ok=True)
     shutil.copyfile(dist / 'OFL.txt', ROOT / 'OFL.txt')
-    shutil.copyfile(dist / 'GUST-FONT-LICENSE.txt', ROOT / 'GUST-FONT-LICENSE.txt')
     shutil.copyfile(dist / 'build-info.json', ROOT / 'fonts/build-info.json')
 
 
@@ -338,17 +337,25 @@ def finish_release(raws, dist, source_info=None):
     named static faces, web subsets, maths web fonts and build information."""
     import build
     import masters
-    final = ROOT / 'build/final'
+    cache = ROOT / 'build/final'
+    final = cache / 'release'
     final.mkdir(parents=True, exist_ok=True)
-    for italic in (False, True):
-        variable = redraw_style(raws[italic], final / build.VF[italic], italic)
+    variables = {italic: redraw_style(raws[italic], cache / name, italic)
+                 for italic, name in build.VF.items()}
+    # A family needs one Windows clipping envelope. Derive it from both
+    # styles, keeping the typographic line metrics and subset bounds intact.
+    ascent = max(font['OS/2'].usWinAscent for font in variables.values())
+    descent = max(font['OS/2'].usWinDescent for font in variables.values())
+    for italic, variable in variables.items():
+        variable['OS/2'].usWinAscent = ascent
+        variable['OS/2'].usWinDescent = descent
+        variable.save(final / build.VF[italic])
         # Use the same variable MATH data for named and arbitrary instances.
         # The instancer folds VariationIndex values and refreshes geometry.
         for weight, name, ps in ((400, 'Italic' if italic else 'Regular', 'Italic' if italic else 'Regular'),
                                  (700, 'Bold Italic' if italic else 'Bold', 'BoldItalic' if italic else 'Bold')):
             build.static(variable, weight, None, str(final / f'Anodyne-{ps}.ttf'), name, ps)
     write_license(final / 'OFL.txt')
-    shutil.copyfile(HEROS / 'texgyreheros/GUST-FONT-LICENSE.txt', final / 'GUST-FONT-LICENSE.txt')
     distribution = dist / 'fonts'
     for subdir in ('variable', 'static', 'webfonts', 'mathwebfonts'):
         if (distribution / subdir).exists():
@@ -365,7 +372,6 @@ def finish_release(raws, dist, source_info=None):
         shutil.copyfile(file, distribution / 'webfonts' / file.name)
     package_math_web(final, distribution / 'mathwebfonts')
     shutil.copyfile(final / 'OFL.txt', dist / 'OFL.txt')
-    shutil.copyfile(final / 'GUST-FONT-LICENSE.txt', dist / 'GUST-FONT-LICENSE.txt')
     packages = {name: importlib.metadata.version(name) for name in ('fonttools', 'fontmake', 'ufoLib2', 'ufo2ft', 'brotli', 'uharfbuzz')}
     hashes = {str(path.relative_to(dist)): hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(distribution.rglob('*')) if path.is_file()}

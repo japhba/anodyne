@@ -397,21 +397,15 @@ the published demo needs no third-party runtime script or font service.
 
 ## Licence
 
-Two licences apply, and they do not merge cleanly:
+Anodyne is distributed under the SIL Open Font License 1.1 ([OFL.txt](OFL.txt)).
+GUST vice president Jerzy Ludwichowski confirmed that Anodyne may distribute its
+adaptation of TeX Gyre Heros 2.004, combined with Lisnoti and Noto, under OFL 1.1.
+“Lisnoti” is a Reserved Font Name. Anodyne reserves no name.
 
-- Anodyne's own work and everything from Noto Sans, Noto Sans Symbols, Noto Sans Math and Lisnoti:
-  SIL Open Font License 1.1 ([OFL.txt](OFL.txt)). "Lisnoti" is a Reserved Font Name of Lisnoti,
-  which is why this changed version has a name of its own. Anodyne reserves no name.
-- The letterforms derived from TeX Gyre Heros (© 2006, 2009 B. Jackowski and J. M. Nowacki, on behalf
-  of TeX users groups, based on URW++ Nimbus Sans L): GUST Font License
-  ([GUST-FONT-LICENSE.txt](GUST-FONT-LICENSE.txt)), which is the LaTeX Project Public License 1.3c.
-  Its conditions for a derived work are met here: the font has another name, the changes are
-  documented in this README and [sources/heros/README.md](sources/heros/README.md), nobody named
-  here offers support for it, and the unchanged originals are in `sources/heros/texgyreheros/`.
-
-The OFL asks that a font containing OFL material be distributed entirely under the OFL. Until the
-TeX Gyre authors agree to their material being used under the OFL, the Heros-derived parts remain
-under the GUST Font License, and anyone redistributing Anodyne 0.700 should keep both notices.
+The unmodified TeX Gyre Heros 2.004 originals in `sources/heros/texgyreheros/`
+retain their [GUST Font License](sources/heros/texgyreheros/GUST-FONT-LICENSE.txt)
+and original copyright notices. The [Heros build notes](sources/heros/README.md)
+document how Anodyne adapts them.
 
 Version 0.700, built from Anodyne 0.600's compiled fonts (Lisnoti 2.006, commit `6642e5b`; Noto Sans
 2.015; Noto Sans Math 3.000) and TeX Gyre Heros 2.004.
