@@ -1,4 +1,4 @@
-"""Production width masters retain Noto's native designs and math italic angle."""
+"""Check the compiled Noto base and the release's mathematical width behaviour."""
 import os
 from pathlib import Path
 import sys
@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'sources'))
-from build import Outline, single_subst_map
+from build import Outline, RAW_VF, single_subst_map
 from condense import measured_shear, MATH_SIGNS
 
 FONTS = Path(os.environ.get('ANODYNE_FONTS', ROOT/'fonts'))
@@ -64,7 +64,9 @@ class BuiltCondensationTests(unittest.TestCase):
             original = ROOT/'src/noto'/('NotoSans-Italic[wdth,wght].ttf' if italic else 'NotoSans[wdth,wght].ttf')
             if not original.exists():
                 self.skipTest('Pinned reference fonts are available after make prepare')
-            current = FONTS/'variable'/('Anodyne-Italic[GRAD,wdth,wght].ttf' if italic else 'Anodyne[GRAD,wdth,wght].ttf')
+            current = ROOT/'build/compiled'/RAW_VF[italic]
+            if not current.is_file():
+                self.skipTest('The compiled Noto base is available after make build')
             with TTFont(original) as upstream, TTFont(current) as actual:
                 # Include native numeral wrappers: an unchanged component list
                 # can still contain a child with its own real width masters.

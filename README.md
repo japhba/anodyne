@@ -2,13 +2,19 @@
 
 <img alt="Anodyne at weights 100 to 900, widths 87.5 to 62.5, grades −100, 0 and 150, with small capitals, old-style figures, italics and maths alphabets" src="images/specimen.png">
 
-**[Try it in your browser](https://japhba.github.io/anodyne/)**: weight, width, grade and features on your own text (`index.html`).
+**[Try it in your browser](https://japhba.github.io/anodyne/)**: weight, width, grade, optical size and features on your own text (`index.html`).
 
 **Anodyne** is the sans-serif of [OverLyX](https://overlyx.app), a collaborative LaTeX editor: its
 interface font, an editor and slide font, and a font documents can be typeset in, formulas
-included. It is a fork of [Lisnoti](https://github.com/Lisnoti/Lisnoti) by Tim Gordon, which is
+included. Since version 0.700 its letters are those of
+[TeX Gyre Heros](https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros), the TeX users groups'
+edition of URW++'s Nimbus Sans, a Helvetica: Latin, Greek and Cyrillic, figures, punctuation and
+accents, small capitals, IPA, super- and subscripts, and the maths alphabets (bold, italic, bold
+italic, double-struck and monospace, Latin and Greek). See [Version 0.700](#version-0700) below.
+
+The rest is a fork of [Lisnoti](https://github.com/Lisnoti/Lisnoti) by Tim Gordon, which is
 [Noto Sans](https://fonts.google.com/noto) with the characters that get confused in maths, science
-and code redrawn (I l 1, O 0, operators on one maths axis, brackets, α), an OpenType `MATH` table
+and code redrawn (operators on one maths axis, brackets), an OpenType `MATH` table
 from Khaled Hosny's redesign of Noto Sans Math, and many more symbols. All of that is Lisnoti's
 work; Anodyne adds:
 
@@ -54,10 +60,43 @@ work; Anodyne adds:
 It keeps Lisnoti's `ss01` (chancery script capitals for `\mathcal`), fractions, super- and
 subscripts, and Unicode's maths alphanumerics.
 
-Version 0.601 redraws double-struck Latin and Greek around a single doubled stroke.
-The drawings cover digits, the historical letterlike symbols such as ℝ and ℼ,
-and the full Greek alphabet through `ss12` or `\mathbb` in the playground.
-Greek accents, including polytonic combinations, use the same letter bodies.
+## Version 0.700
+
+Version 0.700 gives Anodyne the design of TeX Gyre Heros and an optical-size axis. Weight, width
+and grade behave as before, the formula machinery is unchanged, and so are the file layout and the
+family name, so documents and OverLyX pick it up without changes.
+
+- **Heros' letters at every master.** The eight Heros styles (Regular, Bold, Italic, Bold Italic and
+  their Condensed versions) are made point-compatible and drawn at each of Anodyne's masters:
+  weights 400 and 700 and the condensed width are Heros' own drawings, Thin, Black and the grades
+  are derived from them, calibrated on Anodyne's measured stems so Heros keeps pace with
+  everything else on every axis. Heros' kerning, figure sets, small capitals and accents come with it.
+- **Cyrillic drawn from Heros' parts.** Heros has no Cyrillic. Б Д Ж З И Л П У Ф Ц Ч Ш Щ Ъ Ы Ь Э Ю Я
+  and their lowercase, the Ukrainian, Belarusian, Serbian and Macedonian letters and the common
+  Kazakh, Tatar and other additions (Ґ Ғ Җ Ҙ Қ Ң Ҫ Ү Ұ Ҳ Ҷ Һ Ә Ө …) are built in each Heros
+  style from its own stems, bars, bowls and arms (lowercase from Heros' small capitals, which are
+  x-height letters at lowercase weight), joined and made compatible like the originals. Accented
+  letters are Anodyne's composites, re-seated on the new bases at every master.
+- **Greek respaced.** Heros' Greek lowercase is wide and loosely spaced; it is narrowed where it
+  needs it and respaced with a model fitted on Heros' own Latin. α and η are rebuilt from
+  Heros' d and n, μ is Heros' micro sign and ε is brought to the x-height. Monotonic and polytonic accents use Heros' marks and new breathings.
+- **Maths alphabets and phonetics.** Bold, italic and bold italic Latin and Greek maths letters,
+  double-struck letters (the main stroke drawn twice) and monospace letters (fitted into the
+  same cell as before) are Heros', as are the turned, barred and small-capital IPA letters and the
+  super- and subscript letters. Script, fraktur, other scripts and every glyph with mathematical
+  size variants keep their designs.
+- **Optical size, 6 to 72** (`opsz`, default 14). Small sizes get sturdier strokes, looser
+  spacing and a taller x-height; display sizes get finer strokes and tighter spacing. The default
+  and the static faces are the text size, which is Heros as drawn. Glyphs that keep Anodyne's
+  drawings take part through their grade and spacing. Browsers set the axis from the font size
+  (`font-optical-sizing: auto`, the default).
+- **I and l as Heros draws them.** Heros' capital I and lowercase l are the same plain bar, as
+  Helvetica's are; 0.700 drops the told-apart forms as the default. Stylistic set 15 (`ss15`) gives
+  a serifed I and a tailed l in Heros' style. The 0.600 alternates `cv03` and `cv04` remain in the
+  font but now select the same drawings as the defaults.
+
+How the step works is described in [sources/heros/README.md](sources/heros/README.md). Some images
+on this page and the demo still show version 0.600.
 
 Version 0.600 makes the native baseline J and square upper-left t shoulder the defaults
 in Roman and Italic, throughout weight, width and grade. Accented text forms follow the
@@ -147,7 +186,7 @@ The explanatory wording, layout and extra Anodyne examples are new. The adapted 
 
 | Folder | What |
 |:--|:--|
-| `fonts/variable/` | `Anodyne[GRAD,wdth,wght].ttf` and `Anodyne-Italic[GRAD,wdth,wght].ttf`: every weight, width and grade |
+| `fonts/variable/` | `Anodyne[GRAD,opsz,wdth,wght].ttf` and `Anodyne-Italic[GRAD,opsz,wdth,wght].ttf`: every weight, width, grade and optical size |
 | `fonts/static/` | Regular, Bold, Italic and Bold Italic at normal width and grade 0, each with the `MATH` table: for desktop apps and LuaLaTeX |
 | `fonts/webfonts/` | the variable fonts as woff2 by Unicode range (Latin, Latin extended, Greek, Cyrillic, symbols, maths, maths alphabets) and `anodyne.css` |
 | `fonts/mathwebfonts/` | complete variable WOFF2 fonts retaining MATH and variable positioning, with `anodyne-math.css`, for MathML |
@@ -167,7 +206,8 @@ body { font-family: Anodyne, sans-serif; }
 ```
 
 Any weight from 100 to 900 works with `font-weight`, any width from 62.5 % to 100 % with `font-stretch`;
-grade with `font-variation-settings: "GRAD" <n>`.
+grade with `font-variation-settings: "GRAD" <n>`. The optical size follows the font size by itself;
+`font-variation-settings: "opsz" <n>` fixes it, and `font-optical-sizing: none` keeps the text design.
 
 For browser formulas, also copy `fonts/mathwebfonts/` and link its stylesheet. The regular text
 subsets omit the MATH table; use the dedicated math family for actual MathML layout:
@@ -357,13 +397,15 @@ the published demo needs no third-party runtime script or font service.
 
 ## Licence
 
-SIL Open Font License 1.1 ([OFL.txt](OFL.txt)), with the copyright notices of Noto Sans, Noto Sans
-Symbols, Noto Sans Math, Lisnoti and Anodyne. "Lisnoti" is a Reserved Font Name of Lisnoti, which is
-why this changed version has a name of its own. Anodyne reserves no name.
+Anodyne is distributed under the SIL Open Font License 1.1 ([OFL.txt](OFL.txt)).
+GUST vice president Jerzy Ludwichowski confirmed that Anodyne may distribute its
+adaptation of TeX Gyre Heros 2.004, combined with Lisnoti and Noto, under OFL 1.1.
+“Lisnoti” is a Reserved Font Name. Anodyne reserves no name.
 
-For the Heros-based development version, GUST vice president Jerzy Ludwichowski confirmed
-that Anodyne may distribute the adaptation of [TeX Gyre Heros 2.004](https://ctan.org/pkg/tex-gyre-heros),
-combined with Lisnoti and Noto, under the SIL Open Font License 1.1. Unmodified copies of
-the upstream Heros fonts retain their GUST Font License and copyright notices.
+The unmodified TeX Gyre Heros 2.004 originals in `sources/heros/texgyreheros/`
+retain their [GUST Font License](sources/heros/texgyreheros/GUST-FONT-LICENSE.txt)
+and original copyright notices. The [Heros build notes](sources/heros/README.md)
+document how Anodyne adapts them.
 
-Version 0.601, built from Lisnoti 2.006 (commit `6642e5b`, 3 Nov 2026), Noto Sans 2.015 and Noto Sans Math 3.000.
+Version 0.700, built from Anodyne 0.600's compiled fonts (Lisnoti 2.006, commit `6642e5b`; Noto Sans
+2.015; Noto Sans Math 3.000) and TeX Gyre Heros 2.004.

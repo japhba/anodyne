@@ -34,37 +34,6 @@
       "drawing_method": "Canonical bounded emboldening fallback, followed by the same condensed and grade construction used by the generator. These overrides make already prepared sources match the corrected generator without rerunning all matching.",
       "validation": "Every glyph in all 24 masters of both styles passed the full contour, on-curve and component compatibility gate after applying the repaired GLIFs. Each repaired GLIF also records the migration reason in its glyph lib.",
       "grid_migration": "0.500: all 48 drawings regenerated from the same integer anchors with the shared calibrated condensed/grade grid; the three original topology repairs and their provenance remain."
-    },
-    {
-      "styles": [
-        "Roman",
-        "Italic"
-      ],
-      "glyphs": [
-        "bullet"
-      ],
-      "locations": {
-        "wght": [
-          100,
-          400,
-          700,
-          900
-        ],
-        "wdth": [
-          62.5,
-          100
-        ],
-        "GRAD": [
-          -100,
-          0,
-          150
-        ]
-      },
-      "source_revision": "6642e5b5783d4e42eb6f447e6215138662b8e53d",
-      "reason": "U+2022 is Noto Sans's own drawing, kept by Lisnoti: an upright oval 10 % taller than wide (222 x 248 units at Regular, 107 x 132 at Thin, 320 x 352 at Black, 244 x 270 condensed). Bullets set as glyphs (list labels, typed bullets, \\textbullet) looked elliptical next to round CSS disc markers.",
-      "drawing_method": "sources/round_bullet.py: in each master a circle with the prepared drawing's bounding-box centre (to half a unit) and advance, diameter round(sqrt(width * height)) with integer extremes: the area of the ellipse in the oval's box, 4-5 % less ink than Noto's fuller oval. One 16-point quadratic contour in all masters: on-curve extremes, three off-curve points per quadrant at 15, 45 and 75 degrees on the circumscribed radius, so every interpolated instance is a circle. Italic is upright. No other glyph is built from the bullet; period, colon, i/j dots and periodcentered keep Noto's ovals.",
-      "validation": "tests/test_bullet_built.py on the compiled fonts: width equals height (exactly in the variable fonts, to one unit in the rounded static faces) and the area is within 1 % of the circle's at 72 locations per style, in the variable fonts, static faces and Latin web subsets.",
-      "review": "Geometric redraw, checked by measurement and a 150 px rendering against 0.500; awaiting the owner's review."
     }
   ]
 }

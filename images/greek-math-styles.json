@@ -1,6 +1,5 @@
 {
   "all_glyphs_drawn_from_font": true,
-  "blackboard_drawings_sha256": "b0ac20f278572214ed8fed8154b68084f0e412bfe9e047a19fe450d46b7b216c",
   "features": {
     "ss08": {
       "family": "Anodyne Greek Script",
@@ -38,8 +37,8 @@
       "style": "chancery"
     }
   },
-  "font_sha256": "3ebf0400eab00dae8db48f032632f64622afd8f8469c9c6ea9403959189efdf0",
-  "generator_sha256": "fbb044a6eb41155e0510a428f9a4c33b46d2126a2df93870b4d11a72cdd14a4c",
+  "font_sha256": "1d52a083218a0ca4149f25ef86262a87f6ef92da46eb4590992d55d22d89df3d",
+  "generator_sha256": "6c31dd11ca6e6733b7659e4463a49607f909c6812320bac1315f0cbd27db191b",
   "greek_sources_sha256": "5257e6101cd7db942dbbceaa459ab7b3a63130255c05be62dd628a5cae25ca7c",
   "location": {
     "GRAD": 0,
@@ -49,12 +48,12 @@
   "missing_glyphs": false,
   "native_accented_characters_per_family": 237,
   "outputs": {
-    "greek-math-styles.pdf": "ba0a0defb8c225180314e464fa56161863f735f651568df9ddcf2c35e9d854ac",
-    "greek-math-styles.png": "ddd03d11bfe7dde033d158ac50594521ce0cc807e6ee68f7b69f94e726e70a4e",
-    "greek-math-styles.svg": "48bb1a321b00a41396d3d5cacad3bdecc35253655b9754b9881b7b9dbcf64880"
+    "greek-math-styles.pdf": "16180409794e2efbc93467cb3864690d81fa3a109367b62c956b1af1d6a7136c",
+    "greek-math-styles.png": "e106a61f1a743f6f63b1be808e6e3d7da74d879fbe5aff898cd445ab862503f6",
+    "greek-math-styles.svg": "7bb6e2c6772d015143542abe3d31f556be5363dd054a5f40c9610d23a178ce78"
   },
   "pixels": 3200,
   "source_characters_per_family": 303,
   "source_date_epoch": 1794050400,
-  "version": "0.601"
+  "version": "0.700"
 }

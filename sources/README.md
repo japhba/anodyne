@@ -31,6 +31,19 @@ fixes font and source archive timestamps. Font builds run with
 `PYTHONHASHSEED=0`; the distribution includes `build-info.json` with source,
 dependency and output checksums.
 
+## The TeX Gyre Heros step
+
+Since 0.700 every compiled style goes through `sources/heros/` before the static faces and web
+subsets are made: it draws TeX Gyre Heros' letters at Anodyne's masters, adds the optical-size
+axis and re-seats the composites (see [heros/README.md](heros/README.md)). Its result is cached
+in `build/final/` by the compiled font, the step's code and fonts and the dependency versions.
+To rebuild the distribution from already compiled variable fonts (before Heros), without
+preparing or compiling sources:
+
+```sh
+build/venv/bin/python sources/pipeline.py finish --compiled path/to/compiled-fonts
+```
+
 ## Editable source preparation
 
 The first `make build` runs `make prepare`: it imports the pinned upstream
@@ -70,9 +83,7 @@ overrides and licenses. Generated full masters are build/release artifacts;
 intentional drawing changes belong in tracked partial UFOs under
 `sources/overrides/{Roman,Italic}/{master-name}.ufo`. A partial UFO replaces only
 the glyphs it contains during compilation. Record the reason, location and
-review status in `sources/overrides/manifest.json`. The circular bullet (U+2022)
-is such an override in all 48 masters; `round_bullet.py` regenerates it from
-the prepared masters.
+review status in `sources/overrides/manifest.json`.
 
 `master-plan.json` documents the source contract and its limits. Generated
 Thin/Black/condensed drawings for Lisnoti additions are compatible starting
@@ -101,15 +112,6 @@ The image generators retain separate proof provenance: `images/math-source.json`
 `images/greek-math-styles.json` and the specimen JSON sidecars identify the actual
 font hashes used for rendering. `make specimen FONTS=build/dist/fonts` reproduces
 the text, mathematical and Greek specimens with the documented rendering tools.
-
-The editable double-struck artwork is in `blackboard-drawings.json`, with one
-SVG outline per base character in font coordinates. The text outlines come
-from the pinned Noto Sans 2.015 Roman at weight 280. Selected mathematical
-forms, including figures and dot shapes, use Noto Sans Math 3.000. Both are
-covered by the existing OFL notices. Greek accents use components of these
-bases. At compile time `blackboard.py` fits the outlines to each
-master’s metrics and adjusts the stroke weight while retaining compatible points.
-The math script sizes have slightly heavier strokes to survive reduction.
 
 ## Text, math and arbitrary instances
 

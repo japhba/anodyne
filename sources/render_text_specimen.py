@@ -101,7 +101,7 @@ def main():
     parser.add_argument('--fonts', type=Path, default=ROOT/'fonts')
     parser.add_argument('--out', type=Path, default=ROOT/'images')
     args = parser.parse_args()
-    source = args.fonts/'variable/Anodyne[GRAD,wdth,wght].ttf'
+    source = args.fonts/'variable/Anodyne[GRAD,opsz,wdth,wght].ttf'
     render(source, args.out/'specimen.png')
     render(source, args.out/'specimen-dark.png', dark=True)
     print(args.out/'specimen.png')

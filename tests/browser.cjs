@@ -32,10 +32,10 @@ async function main() {
     const errors = [];
     page.on('pageerror', error => errors.push(String(error)));
     await page.goto(base, { waitUntil: 'networkidle' });
-    await page.locator('#sample').fill('Junction · Ĵ · total · ţ ť ŧ');
+    await page.locator('#sample').fill('Illinois · Il1 · 0O · total');
     await page.evaluate(() => document.fonts.ready);
     const defaults = await page.locator('#sample').screenshot();
-    for (const tag of ['cv03', 'cv04']) {
+    for (const tag of ['ss15', 'zero']) {
       const button = page.locator('#t-' + tag);
       assert.equal(await button.getAttribute('aria-pressed'), 'false');
       await button.click();

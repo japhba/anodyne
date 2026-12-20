@@ -160,22 +160,13 @@ def export_designspace(designspace, folder, math_regular=None, math_bold=None):
 def compile_designspace(path, overrides_root=ROOT / 'sources/overrides'):
     """Build the release variable font from persisted, optionally edited UFOs."""
     import build
-    import blackboard
     document = DesignSpaceDocument.fromfile(path)
     style = Path(path).parent.name
     clip_bounds = [0, 0]
     with tempfile.TemporaryDirectory(prefix='anodyne-compile-') as directory:
         for source in document.sources:
             target = Path(directory) / f'{source.name}.ttf'
-            overrides = Path(overrides_root) / style / f'{source.name}.ufo'
-            font = compile_font(source.path, overrides)
-            # Weight locations in the designspace are mapped (e.g. 705 at Bold).
-            location = document.map_backward(source.location)
-            replaced = set()
-            if overrides.exists():
-                with Font.open(overrides) as custom:
-                    replaced.update(custom.keys())
-            blackboard.apply(font, location.get('Weight', 400), location.get('Grade', 0), replaced)
+            font = compile_font(source.path, Path(overrides_root) / style / f'{source.name}.ufo')
             # GLIF edits can change a delimiter variant or assembly part while
             # its editable TTX sidecar still contains the bootstrap extent.
             # Refresh construction geometry; retain explicitly edited MATH

@@ -230,12 +230,6 @@ def build_grid(normal, regular, bold, noto, noto_c, italic, directory,
         masters.export_designspace(document, os.path.join(masters_dir, style), math_regular=regular, math_bold=bold)
     if prepare_only:
         return None, regular, bold
-    # Legacy direct build skips the editable-source compiler.
-    from blackboard import apply as apply_blackboard
-    for (weight, width, grade), path in paths.items():
-        font = build.TTFont(path)
-        apply_blackboard(font, weight, grade)
-        font.save(path)
     variable, model, master_paths = varLib.build(document, exclude=['MVAR'], optimize=True)
     build.add_math_variations(variable, model, master_paths)
     return variable, regular, bold

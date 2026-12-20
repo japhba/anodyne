@@ -156,7 +156,7 @@ def main():
     args = parser.parse_args()
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
-    source = args.fonts / 'variable/Anodyne[GRAD,wdth,wght].ttf'
+    source = args.fonts / 'variable/Anodyne[GRAD,opsz,wdth,wght].ttf'
     svg_proofs(source, args.out)
     if not args.svg_only:
         if not shutil.which('lualatex'):

@@ -24,12 +24,14 @@ class ReleasedZeroTests(unittest.TestCase):
 
     def test_variable_text_zero_family_matches_native_at_weight_width_corners(self):
         for italic in (False, True):
-            path = FONTS / 'variable' / ('Anodyne-Italic[GRAD,wdth,wght].ttf' if italic else 'Anodyne[GRAD,wdth,wght].ttf')
+            path = FONTS / 'variable' / ('Anodyne-Italic[GRAD,opsz,wdth,wght].ttf' if italic else 'Anodyne[GRAD,opsz,wdth,wght].ttf')
             if not path.exists():
                 self.skipTest('Release fonts are built by make build')
             with TTFont(path) as actual:
                 if actual['head'].fontRevision < .499:
                     self.skipTest('Native-zero restoration is released in version 0.500')
+                if actual['head'].fontRevision >= .699:
+                    self.skipTest('Since 0.700 the figures are TeX Gyre Heros\u2019 (tests/test_heros_built.py)')
                 with TTFont(ROOT / 'src/noto' / ('NotoSans-Italic[wdth,wght].ttf' if italic else 'NotoSans[wdth,wght].ttf')) as native:
                     names = [name for name in TEXT_NAMES if name in native.getGlyphOrder()]
                     for weight in (100, 400, 700, 900):
@@ -60,6 +62,8 @@ class ReleasedZeroTests(unittest.TestCase):
             with TTFont(path) as font:
                 if font['head'].fontRevision < .499:
                     self.skipTest('Native-zero restoration is released in version 0.500')
+                if font['head'].fontRevision >= .699:
+                    self.skipTest('Since 0.700 the figures are TeX Gyre Heros\u2019 (tests/test_heros_built.py)')
                 with TTFont(ROOT / 'src/noto' / ('NotoSans-Italic[wdth,wght].ttf' if italic else 'NotoSans[wdth,wght].ttf')) as native:
                     actual, expected = zero_shaper(font), zero_shaper(native)
                     for features in ({}, {'onum': True}, {'pnum': True}, {'case': True}, {'zero': True},
