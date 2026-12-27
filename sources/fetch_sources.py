@@ -15,9 +15,16 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fetch(root=REPO / 'src', verify_only=False):
+def fetch(root=REPO / 'src', verify_only=False, only=None):
     lock = json.loads(LOCK.read_text())
+    if only is not None:
+        only = set(only)
+        missing = only.difference(item['path'] for item in lock['files'])
+        if missing:
+            raise ValueError(f'No pinned source for {sorted(missing)}')
     for item in lock['files']:
+        if only is not None and item['path'] not in only:
+            continue
         destination = root / item['path']
         if destination.exists():
             if digest(destination) != item['sha256']:

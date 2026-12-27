@@ -9,7 +9,9 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{unicode-math}
-\usepackage{hyperref}
+\usepackage[bookmarks=false]{hyperref}
+% Limit transient copies while loading several full math versions.
+\directlua{collectgarbage('setpause',115) collectgarbage('setstepmul',300)}
 \pdfvariable suppressoptionalinfo 767\relax
 \definecolor{ink}{HTML}{15343A}
 \definecolor{muted}{HTML}{637174}
@@ -19,17 +21,20 @@
 \urlstyle{same}
 \tracinglostchars=3
 \setmainfont{Anodyne-Regular.ttf}[
+  Renderer=HarfBuzz,
   Path={@@FONT_DIRECTORY@@/},
   BoldFont=Anodyne-Bold.ttf,
   ItalicFont=Anodyne-Regular.ttf,
   BoldItalicFont=Anodyne-Bold.ttf]
-\setmathfont{Anodyne-Regular.ttf}[Path={@@FONT_DIRECTORY@@/}]
-\setmathfont{Anodyne-Bold.ttf}[Path={@@FONT_DIRECTORY@@/},version=bold]
+% TeX applies math spacing, italic corrections and MATH kerns itself.
+% Avoid copying the text pair table into every math size and version.
+\setmathfont{Anodyne-Regular.ttf}[Path={@@FONT_DIRECTORY@@/},Kerning=Off]
+\setmathfont{Anodyne-Bold.ttf}[Path={@@FONT_DIRECTORY@@/},Kerning=Off,version=bold]
 \setmathfont{Anodyne-Regular.ttf}[
-  Path={@@FONT_DIRECTORY@@/},version=choices,
+  Path={@@FONT_DIRECTORY@@/},Kerning=Off,version=choices,
   StylisticSet={2,3,4,5},RawFeature={+cv01,+cv02}]
 \setmathfont{Anodyne-Regular.ttf}[
-  Path={@@FONT_DIRECTORY@@/},version=greekscript,StylisticSet=8]
+  Path={@@FONT_DIRECTORY@@/},Kerning=Off,version=greekscript,StylisticSet=8]
 \DeclareMathOperator\Res{Res}
 \newcommand*\diff{\mathop{}\!\symup{d}}
 \newcommand*\parttitle[2]{\par\vspace{13pt}{\color{rule}\hrule height .6pt}\vspace{9pt}
@@ -56,8 +61,8 @@ delimiters, mathematical alphabets and named stylistic choices.}
 {\bfseries Residue-theorem specimen.}
 Suppose $f$ is holomorphic throughout $G$ apart from finitely many isolated
 singularities $a_1,a_2,\dots,a_m$. A rectifiable closed path $\gamma$ avoids
-these points and is null-homologous, $\gamma\approx0$, in $G$. The test deliberately nests a bold
-letter and a double-struck space inside the exponent:
+these points and is null-homologous, $\gamma\approx0$, in $G$. The sample puts a bold letter
+and a double-struck capital in the exponent to test nested scripts.
 \[
   \frac{1}{2\pi i}\int\limits_\gamma
   f\Bigl(x^{\mathbf{N}\in\mathbb{C}^{N\times10}}\Bigr)
@@ -65,7 +70,7 @@ letter and a double-struck space inside the exponent:
 \]
 {\bfseries Maximum modulus.}
 On a bounded domain $G\subset\mathbb{C}$, let $f$ extend continuously to the
-closure $G^-$ and be holomorphic inside. Its maximum occurs on the boundary:
+closure $G^-$ and be holomorphic inside. The boundary determines its maximum modulus.
 \[
   \max\{\,|f(z)|:z\in G^-\,\}
   =\max\{\,|f(z)|:z\in\partial G\,\}\,.
@@ -75,7 +80,7 @@ closure $G^-$ and be holomorphic inside. Its maximum occurs on the boundary:
 At text size,
 $\iiint\limits_Q f(x,y,z)\diff x\diff y\diff z$
 and $\prod_{\gamma\in\Gamma_{\bar C}}\partial(\tilde X_\gamma)$
-stay part of the sentence. A display brings out the larger drawings:
+stay part of the sentence. The display uses larger drawings.
 \[
   \iiiint\limits_Q f(w,x,y,z)\diff w\diff x\diff y\diff z
   \leq\oint_{\partial Q}f'\Biggl(\max\Biggl\{
@@ -99,7 +104,7 @@ stay part of the sentence. A display brings out the larger drawings:
  \mathcal{ABCL}\qquad\mathbb{RNC}\qquad\mathfrak g\qquad
  \boldsymbol\alpha\cdot\mathbf v\qquad\symbfsf{ABCxyz}\qquad\symtt{01Il}
 \]
-{\color{muted}\fontsize{9}{12}\selectfont Greek roundhand, with accents attached by the font's MATH data:}
+{\color{muted}\fontsize{9}{12}\selectfont Greek roundhand uses the accent positions in the font’s MATH table.}
 \begingroup\mathversion{greekscript}
 \[
  \hat\iota\quad\ddot\iota\qquad
@@ -124,8 +129,8 @@ stay part of the sentence. A display brings out the larger drawings:
 
 \parttitle{05}{Six choices, one consistent style}
 {\color{muted}\fontsize{9}{12}\selectfont
-Default above; upright integrals, slanted inequalities, compact sets, vertical
-negations, oval empty set and lowered-bar $\hbar$ below.}
+The second line uses upright integrals, slanted inequalities, compact sets, vertical
+negations, an oval empty set and a lower bar on $\hbar$.}
 \[
  \int_0^1 x^2\diff x\qquad a\leq b\qquad x\in A\qquad A\ne B\qquad
  A\cap B=\varnothing\qquad E=\hbar\omega
@@ -141,11 +146,11 @@ negations, oval empty set and lowered-bar $\hbar$ below.}
 {\color{muted}\fontsize{8}{11}\selectfont
 Mathematical test expressions adapted from Henri Menke,
 \href{https://tex.stackexchange.com/q/425098}{Which OpenType math fonts are available?}
-(TeX--LaTeX Stack Exchange, 2018;
+(TeX--LaTeX Stack Exchange, 2018,
 \href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}), as used by OverLyX.
-Explanatory wording and layout changed; Anodyne examples added.
-Source: \url{https://tex.stackexchange.com/q/425098}.
-Adapted specimen: \url{https://creativecommons.org/licenses/by-sa/4.0/}.
-Typeset with LuaLaTeX and unicode-math. Font software: SIL OFL 1.1.}
+The adaptation includes new text, layout and Anodyne examples.\par
+Original at \url{https://tex.stackexchange.com/q/425098}.\quad
+Adaptation under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.\quad
+Typeset with LuaLaTeX and unicode-math.\quad Font under SIL OFL 1.1.}
 \end{minipage}
 \end{document}

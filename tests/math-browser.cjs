@@ -39,6 +39,8 @@ async function main() {
       }));
     }
     await page.goto(base, {waitUntil: 'networkidle'});
+    await page.locator('#math-live').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => window.AnodyneTeX && !document.getElementById('math-render-button').disabled);
     assert.equal(await page.evaluate(() => window.AnodyneTeX.version), '4.1.3');
     await page.evaluate(async () => {
@@ -77,9 +79,10 @@ async function main() {
       await page.waitForFunction(() => document.getElementById('math-editor-status').dataset.error === 'true');
       assert.equal(await page.locator('#math-render').innerHTML(), lastGood);
     }
-    for (const preset of ['sets', 'quantum', 'delimiters', 'calculus', 'fullfont']) {
+    for (const preset of ['sets', 'quantum', 'delimiters', 'calculus', 'alphabets', 'fullfont']) {
       await page.locator('#math-preset').selectOption(preset);
-      await page.waitForFunction(() => document.getElementById('math-editor-status').dataset.error === 'false');
+      await page.waitForFunction(() => !document.getElementById('math-render').hasAttribute('aria-busy'));
+      assert.equal(await page.locator('#math-tex').getAttribute('aria-invalid'), 'false', preset);
       assert.equal(await page.locator('#math-render math').count(), 1);
       if (preset === 'sets') {
         const text = await page.locator('#math-render').textContent();
@@ -89,6 +92,21 @@ async function main() {
         await page.evaluate(() => document.fonts.ready);
         const after = await page.locator('#math-render').screenshot({path: path.join(output, 'math-tex-chancery.png')});
         assert.equal(before.equals(after), false, 'Chancery must change actual mathcal glyphs produced from TeX');
+        await page.locator('[data-math-feature="ss01"]').click();
+      }
+      if (preset === 'alphabets') {
+        const pane = page.locator('#math-render');
+        const text = await pane.textContent();
+        for (const pair of ['𝒜𝒶𝒢ℊ', '𝓐𝓪𝓖𝓰', '𝔄𝔞𝔊𝔤', '𝕬𝖆𝕲𝖌', '𝔸𝕒𝔾𝕘', '𝙰𝚊𝙶𝚐']) {
+          assert.ok(text.includes(pair), 'Missing Latin pair ' + pair);
+        }
+        assert.ok(await pane.locator('msub msub').count() > 0);
+        const greek = pane.locator('[data-anodyne-greek-style="script"]');
+        assert.match((await greek.allTextContents()).join(''), /ΑαΓγ.*ἄᾧ/);
+        await page.locator('[data-math-feature="ss01"]').click();
+        assert.ok(await greek.evaluateAll(nodes => nodes.every(node => node.style.fontFamily.includes('Anodyne Greek Chancery'))));
+        assert.equal(await pane.textContent(), text, 'Alternate alphabets must preserve the formula text');
+        await pane.screenshot({path: path.join(output, 'math-tex-pairs.png')});
         await page.locator('[data-math-feature="ss01"]').click();
       }
       if (preset === 'fullfont') {
@@ -106,10 +124,14 @@ async function main() {
     await page.locator('#math-tex').fill(String.raw`\mathcal{A}+\mathcal{a}`);
     await page.locator('#math-render-button').click();
     await page.waitForFunction(() => document.getElementById('math-render').textContent.includes('𝒜') && document.getElementById('math-render').textContent.includes('𝒶'));
+    const scripts = page.locator('#math-render mi');
+    assert.equal(await scripts.count(), 2);
+    const roundhand = [await scripts.first().screenshot(), await scripts.last().screenshot()];
     await page.locator('[data-math-feature="ss01"]').click();
-    const scriptFamilies = await page.locator('#math-render mi').evaluateAll(nodes => nodes.map(node => node.style.fontFamily));
-    assert.match(scriptFamilies[0], /Anodyne Math Chancery/);
-    assert.equal(scriptFamilies[1], '', 'The capital-only adapter must not replace lowercase script letters');
+    for (const i of [0, 1]) {
+      assert.match(await scripts.nth(i).evaluate(node => node.style.fontFamily), /Anodyne Math Chancery/);
+      assert.ok(!roundhand[i].equals(await scripts.nth(i).screenshot()), 'Chancery must change ' + (i ? 'lowercase' : 'uppercase') + ' script');
+    }
     await page.locator('[data-math-feature="ss01"]').click();
     await page.locator('#math-tex').fill(String.raw`\mathcal{ABC}+\mathbb{AHC}+\mathfrak{g}+\mathbf{A}+\mathit{h}+\mathrm{ABC}`);
     await page.locator('#math-render-button').click();
@@ -143,13 +165,13 @@ async function main() {
     // A style declaration can be accepted while the wrong face is rendered.
     // Compare actual formula pixels for every axis in the final variable fonts.
     if (!process.env.ANODYNE_DIAGNOSTIC_FONTS) {
-      await setAxis('wght', 400); await setAxis('wdth', 100); await setAxis('grad', 0);
+      const defaults = {wght: 400, wdth: 100, grad: 0, opsz: 14};
       const regular = await page.locator('#math-render').screenshot();
-      for (const [axis, value] of [['wght', 800], ['wdth', 75], ['grad', 150]]) {
+      for (const [axis, value] of [['wght', 800], ['wdth', 75], ['grad', 150], ['opsz', 72]]) {
         await setAxis(axis, value);
         const changed = await page.locator('#math-render').screenshot({path: path.join(output, 'math-axis-' + axis + '.png')});
         assert.equal(regular.equals(changed), false, axis + ' must change actual rendered mathematics');
-        await setAxis(axis, axis === 'wght' ? 400 : axis === 'wdth' ? 100 : 0);
+        await setAxis(axis, defaults[axis]);
       }
     }
     await page.locator('#math-wght').evaluate(input => {input.value = '800'; input.dispatchEvent(new Event('input'));});
@@ -158,6 +180,9 @@ async function main() {
     await page.locator('#math-editor').scrollIntoViewIfNeeded();
     await page.locator('#math-live').screenshot({path: path.join(output, 'math-live-desktop.png')});
     await page.setViewportSize({width: 390, height: 844});
+    await page.locator('#math-preset').selectOption('fullfont');
+    await page.waitForFunction(() => document.querySelectorAll('#math-render mfrac').length >= 6);
+    assert.ok(await page.locator('#math-render').evaluate(node => node.scrollWidth > node.clientWidth), 'Wide formulas scroll inside the editor');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.locator('#math-editor').screenshot({path: path.join(output, 'math-editor-mobile.png')});
     assert.deepEqual(errors, []);

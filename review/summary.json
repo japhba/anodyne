@@ -1,0 +1,1020 @@
+{
+  "axes": [
+    "wght",
+    "wdth",
+    "GRAD",
+    "opsz"
+  ],
+  "masters": 72,
+  "notes": 4775,
+  "samples": [
+    [
+      400,
+      100,
+      0,
+      14
+    ],
+    [
+      400,
+      100,
+      0,
+      6
+    ],
+    [
+      400,
+      100,
+      0,
+      72
+    ],
+    [
+      400,
+      100,
+      -100,
+      14
+    ],
+    [
+      400,
+      100,
+      -100,
+      6
+    ],
+    [
+      400,
+      100,
+      -100,
+      72
+    ],
+    [
+      400,
+      100,
+      150,
+      14
+    ],
+    [
+      400,
+      100,
+      150,
+      6
+    ],
+    [
+      400,
+      100,
+      150,
+      72
+    ],
+    [
+      400,
+      62.5,
+      0,
+      14
+    ],
+    [
+      400,
+      62.5,
+      0,
+      6
+    ],
+    [
+      400,
+      62.5,
+      0,
+      72
+    ],
+    [
+      400,
+      62.5,
+      -100,
+      14
+    ],
+    [
+      400,
+      62.5,
+      -100,
+      6
+    ],
+    [
+      400,
+      62.5,
+      -100,
+      72
+    ],
+    [
+      400,
+      62.5,
+      150,
+      14
+    ],
+    [
+      400,
+      62.5,
+      150,
+      6
+    ],
+    [
+      400,
+      62.5,
+      150,
+      72
+    ],
+    [
+      100,
+      100,
+      0,
+      14
+    ],
+    [
+      100,
+      100,
+      0,
+      6
+    ],
+    [
+      100,
+      100,
+      0,
+      72
+    ],
+    [
+      100,
+      100,
+      -100,
+      14
+    ],
+    [
+      100,
+      100,
+      -100,
+      6
+    ],
+    [
+      100,
+      100,
+      -100,
+      72
+    ],
+    [
+      100,
+      100,
+      150,
+      14
+    ],
+    [
+      100,
+      100,
+      150,
+      6
+    ],
+    [
+      100,
+      100,
+      150,
+      72
+    ],
+    [
+      100,
+      62.5,
+      0,
+      14
+    ],
+    [
+      100,
+      62.5,
+      0,
+      6
+    ],
+    [
+      100,
+      62.5,
+      0,
+      72
+    ],
+    [
+      100,
+      62.5,
+      -100,
+      14
+    ],
+    [
+      100,
+      62.5,
+      -100,
+      6
+    ],
+    [
+      100,
+      62.5,
+      -100,
+      72
+    ],
+    [
+      100,
+      62.5,
+      150,
+      14
+    ],
+    [
+      100,
+      62.5,
+      150,
+      6
+    ],
+    [
+      100,
+      62.5,
+      150,
+      72
+    ],
+    [
+      700,
+      100,
+      0,
+      14
+    ],
+    [
+      700,
+      100,
+      0,
+      6
+    ],
+    [
+      700,
+      100,
+      0,
+      72
+    ],
+    [
+      700,
+      100,
+      -100,
+      14
+    ],
+    [
+      700,
+      100,
+      -100,
+      6
+    ],
+    [
+      700,
+      100,
+      -100,
+      72
+    ],
+    [
+      700,
+      100,
+      150,
+      14
+    ],
+    [
+      700,
+      100,
+      150,
+      6
+    ],
+    [
+      700,
+      100,
+      150,
+      72
+    ],
+    [
+      700,
+      62.5,
+      0,
+      14
+    ],
+    [
+      700,
+      62.5,
+      0,
+      6
+    ],
+    [
+      700,
+      62.5,
+      0,
+      72
+    ],
+    [
+      700,
+      62.5,
+      -100,
+      14
+    ],
+    [
+      700,
+      62.5,
+      -100,
+      6
+    ],
+    [
+      700,
+      62.5,
+      -100,
+      72
+    ],
+    [
+      700,
+      62.5,
+      150,
+      14
+    ],
+    [
+      700,
+      62.5,
+      150,
+      6
+    ],
+    [
+      700,
+      62.5,
+      150,
+      72
+    ],
+    [
+      900,
+      100,
+      0,
+      14
+    ],
+    [
+      900,
+      100,
+      0,
+      6
+    ],
+    [
+      900,
+      100,
+      0,
+      72
+    ],
+    [
+      900,
+      100,
+      -100,
+      14
+    ],
+    [
+      900,
+      100,
+      -100,
+      6
+    ],
+    [
+      900,
+      100,
+      -100,
+      72
+    ],
+    [
+      900,
+      100,
+      150,
+      14
+    ],
+    [
+      900,
+      100,
+      150,
+      6
+    ],
+    [
+      900,
+      100,
+      150,
+      72
+    ],
+    [
+      900,
+      62.5,
+      0,
+      14
+    ],
+    [
+      900,
+      62.5,
+      0,
+      6
+    ],
+    [
+      900,
+      62.5,
+      0,
+      72
+    ],
+    [
+      900,
+      62.5,
+      -100,
+      14
+    ],
+    [
+      900,
+      62.5,
+      -100,
+      6
+    ],
+    [
+      900,
+      62.5,
+      -100,
+      72
+    ],
+    [
+      900,
+      62.5,
+      150,
+      14
+    ],
+    [
+      900,
+      62.5,
+      150,
+      6
+    ],
+    [
+      900,
+      62.5,
+      150,
+      72
+    ],
+    [
+      200,
+      80,
+      -80,
+      48
+    ],
+    [
+      320,
+      87.5,
+      65,
+      9
+    ],
+    [
+      550,
+      75,
+      0,
+      22
+    ],
+    [
+      575,
+      92,
+      130,
+      10
+    ],
+    [
+      800,
+      82,
+      -60,
+      36
+    ],
+    [
+      850,
+      68,
+      105,
+      8
+    ],
+    [
+      250,
+      81.25,
+      -50,
+      10
+    ],
+    [
+      250,
+      81.25,
+      -50,
+      43
+    ],
+    [
+      250,
+      81.25,
+      75,
+      10
+    ],
+    [
+      250,
+      81.25,
+      75,
+      43
+    ],
+    [
+      550,
+      81.25,
+      -50,
+      10
+    ],
+    [
+      550,
+      81.25,
+      -50,
+      43
+    ],
+    [
+      550,
+      81.25,
+      75,
+      10
+    ],
+    [
+      550,
+      81.25,
+      75,
+      43
+    ],
+    [
+      800,
+      81.25,
+      -50,
+      10
+    ],
+    [
+      800,
+      81.25,
+      -50,
+      43
+    ],
+    [
+      800,
+      81.25,
+      75,
+      10
+    ],
+    [
+      800,
+      81.25,
+      75,
+      43
+    ]
+  ],
+  "sourceFiles": {
+    "heros/accents-notes.md": "cf8cabd41591b68a45ab678fe772b69632dd8f609d4c1c0e61033895dbdd1071",
+    "heros/accents.py": "4f08df5ebc297eacafca4c138b60d743a422b2de798dc0900e07e0b6e71522b7",
+    "heros/additional.py": "12fc2437f589f984803284956899931a6c2d9fe1bd74f6dcb7a02071c351aee8",
+    "heros/additional_transcription.py": "e6a1b481763557daac41bd2ec843fe6cd49c5fe148a2d6461162e06126322536",
+    "heros/alphabet.py": "c654fde81ccc95ce57f4d7e917bba7c7482c955f6281399c2259b9264005b55c",
+    "heros/arabicsigns-notes.md": "63def87d1138155cb571b30d4f91c4a3d7598621ebc16fa227abfb4f4bd934ce",
+    "heros/arabicsigns.py": "80fac8d3c863dd26059759ec6ec4a09c47a347ab91d9d60db3248c33ce36b958",
+    "heros/arabicsigns_digits.py": "7ce66135589387a41c6ec5d19e5998ffe3e3d7e38ee1a0cfa644698122661e16",
+    "heros/arabicsigns_marks.py": "d60ce1d5d07638d54725ac48f20d6f8f25e605d190aeb44eeae7913f580346c7",
+    "heros/arabicsigns_operators.py": "7d4ff0751e1953baf78094717dad383af147067caf8a716ded4a5b8f0782918c",
+    "heros/arrows-notes.md": "19964a0dbdb2b388aff83cc3472170c9b826e516fa75bdf4561139508d1af044",
+    "heros/arrows.py": "270acc6365c6eebfadee0fe420549ef5c73d9a926106b4d435d63f807681a5b4",
+    "heros/arrows_assembly.py": "d04a547bf551b27a28712d1839aa69a15d1ca3a0c6309edccb7c92406b50e8f2",
+    "heros/arrows_marks.py": "5b79977993f35be1843d77abb0dbc411ff4928a96b11f3641849471f41344526",
+    "heros/arrows_signs.py": "eb61f8a7d14938cf8e4e7a4d5d55ee6b1d193925245cccc74efe171537f47d6b",
+    "heros/blackboard-notes.md": "a1211dc67ceadf23948dfb5578b678dae7c0419fe1f72829c3fcc403ca42b1e3",
+    "heros/blackboard.py": "89dd8c8671cb31b1128e09aac136eed1fe84629784affcb21894a153b3eca729",
+    "heros/blackboard_caps.py": "465beb34ff0e0f06f643104a1a105b8ae7de8986c6573896f757f51fbcfdcdb2",
+    "heros/blackboard_figures.py": "84aedfdc2512bb902d1e3b3ded788f2bbccf1aedca1c5cb2e9c39de53700cc75",
+    "heros/blackboard_greek.py": "f99d54730fcc7bd1f13b53e3e7553a4b2ecf2d7ab0ced61e47fcccf61cc0899b",
+    "heros/blackboard_lower.py": "9a761d87f16bb9516a5fee97cfcbc54cba2e4816baa2ca49da13fed9f63b94f1",
+    "heros/blackboard_symbols.py": "6dd900f9b972e7bf4a360da6d4acdb4512a277c1b3f1c51f6793c500ae42eaa2",
+    "heros/blackletter-notes.md": "f8c9fff322318df052c5492cced4e21c7b1965dc55a502b69517662da886ca8f",
+    "heros/blackletter.py": "ca22b74c258599ea11ff06fc5e79b8faf2b34c86c6eaaa9bc743aaf160fad38c",
+    "heros/boxrules-notes.md": "db1c2f779775284273dce13a0ef7ef61fca47152aea3547d70dbaa762b9e10a9",
+    "heros/boxrules.py": "8272f6cf5ebc638ead75232265bc584f3bce3ee3a7e9a1bf1c2bcd014c2b9367",
+    "heros/clearance.py": "084def43622a7267dbb2da2b8e6883b6615c3996c008e40d3a6dca839b63a5b8",
+    "heros/controls-notes.md": "beb31834c202216be8843a391daa5d41f4f4663bbe4b47f697f4cc2801ef3616",
+    "heros/controls.py": "16448e6d4f33d79fda028a0b0ae1d0bceecdc48c34a575775dbc7deb23c483b0",
+    "heros/cyrillic-notes.md": "6c0aadb68540541885e0bf4b25e7272c30e061214c627c5516c8d4ba10b106ae",
+    "heros/cyrillic.py": "a711eb137ec46d1c49a61c60a101178738194c2bf36df767bc7db30c1ffc1f19",
+    "heros/delimiters-notes.md": "966a003ec26ef3c6c220f64cfdc48b07f65e511849007a6e2c9b48725eb76498",
+    "heros/delimiters.py": "78d16b8816360189fb274883a0b879b433ea544e0835585b0d31c1b061e310cf",
+    "heros/delimiters_diagonal.py": "f6dda9f01e0a92876caf69bde613477a5c49ae7710255a2898168baaf953de9b",
+    "heros/delimiters_layout.py": "f3776ff7f9ef5b0690532afac3ec1655ad38b079f6a9f2146200916946838a0d",
+    "heros/delimiters_round.py": "5a9268b3301b6e44411ca9ce720f1f67e127923f10493f8a88ccae4fae407697",
+    "heros/delimiters_square.py": "973cdf8b2443ba75a4df4f890f1cb25cef11b6df73b7d371c5ff59a6f8864e29",
+    "heros/devanagari-notes.md": "3e0fe217e01fb5e28eeb88015a292ed1b6afcd1afade0b672b32403b988e4659",
+    "heros/devanagari.py": "e08f208ca4b6ef52cd7adc402d607e7967b563e8f65c54c821f345f1585e7e48",
+    "heros/devanagari_design.py": "855c8936810ebd7429a7e265536927f6db529eac41be082034c953281a76ca09",
+    "heros/devanagari_details.py": "89829946e7bc624f65812a5bc03b3f241e3857a35fe9ee29374070cc2306dcde",
+    "heros/devanagari_gpos.py": "32ab7822506801e9d8c56b451a81772de025072097e9b0eb166b52a6723bccb1",
+    "heros/diacritics-notes.md": "138bc318875237ba2df601d482ea0fe75d7c4625274d672ee45136e5a2e26eb4",
+    "heros/diacritics.py": "f39c7912fcfeafd2fb2bc8e61474d75def714f519960fb68548e9ff2d2dba31f",
+    "heros/diacritics_letters.py": "9b88cdc41cca49818584892849a38cfedd97fd9e506f79b5ea3aa1f8672f7062",
+    "heros/diacritics_overlay.py": "d32466bd6ebd9522b96535a8e70f1c1b0e86ac3e7881737b76a902f3b1e3444f",
+    "heros/diacritics_simple.py": "a9f18a327563f01310f6b35d0907c27b184af8b80e667552d5e94c78bb78ae51",
+    "heros/diacritics_span.py": "e71b8712a9c71683ea6e7a2f587fa93e31a5a66c1999bbe98aa51a7f479decd1",
+    "heros/diacritics_special.py": "978861259059d5d3071192db2a2e83a97daf5c1f8e67a6fc500480b94288fce0",
+    "heros/drawing.py": "64a2cb6021f1c5b0fa1741bf447ad2c7dbbdf2db84f257b147b972afdde00089",
+    "heros/editing.py": "b5b4d29c1e785a681eff89225db7f0516e21acdb94f3398a57173f63e8095e7b",
+    "heros/extended-notes.md": "c9493c7a55a838bcd31b6071dd0dd72dc573089940a2e6fa855cab763a7b813b",
+    "heros/extended.py": "0d4b0ecf548ca14445173964d4d297cfdcfadd8b727c0e657cd428b19bda3386",
+    "heros/extended_strokes.py": "9d9682f873c3e99fa14c9a33d8dff87bc7ee800c157530bb22927b370b4d690a",
+    "heros/extensions-notes.md": "4bab5d9aad8707d15644d78482d73941cbcc15543dffdc6011bb85f727eb2b2e",
+    "heros/extensions.py": "9711571174742396a20f82cfa172351875c3b9a7cc8983fc9806329f8edd260e",
+    "heros/figures.py": "1b6100ddf30d05ee50db4d5a914a8498be1a3f104dafc5d2e9c8882eacc60d18",
+    "heros/finishing.py": "09fa112a00d9699b02b1db94936352c5561d51d2ffcafc5ed192a39982d68a97",
+    "heros/geom.py": "672cf9616016ff00455142907c02469f7f482f56392fa6e9ae215b5317425b8f",
+    "heros/greek-notes.md": "239047f26fef13b09c1650a4bbb369125123c44e6f1d66657257ede3a9f8297c",
+    "heros/hellenic.py": "a7bb623f159eae1a3af42c03caea75384cbf7691dfbda58ad0b316ba209f8707",
+    "heros/heros_anodyne.py": "fe83e431e690cabee805f574510d39cb983335b61b13f7676340df56e8c22746",
+    "heros/historical-notes.md": "01c1180657493434db84002e7844e73dcd45844d346369d87362bb6895558c3b",
+    "heros/historical.py": "ddacec11326792f8e5943f6b1bc56912a90fd94a8bdd96e578095e347a770639",
+    "heros/historical_book.py": "e6d2d39f80316b2de8cf618a29e17dad866f7f50ec5c8d32cd30825df42c9092",
+    "heros/historical_modern.py": "7a8e312d9521dffb95b54689e35fbec41492c0057aa59038d0891d7a98358090",
+    "heros/historical_strokes.py": "d0cf21531275c7a0023b646238c9fb2eaa6dfebf9a46cce79c163be05aad0e0b",
+    "heros/historicalgreek-notes.md": "e9ab269907e5ed400cb6f2525fdf930e06f6d28ecc96eab09e309155bf0dfc4c",
+    "heros/historicalgreek.py": "ca93e9f6a9e9ad24b2df8a85bf84aa5a908271560e19745ea11f1b0c33d48e23",
+    "heros/historicalgreek_letters.py": "3ded1371e3fff851780b986dc25e2b02852ff745206b05c40e7fdcae36a9bd7e",
+    "heros/historicalgreek_numerals.py": "3c92d80600cbf36b33651769b56d690361295d52d99817c2b842df8399797cf8",
+    "heros/identifiers-notes.md": "858e2dd853df5bf6fd28195f08cad5d6cde4a1a5eeaeebcee21d30afee7a8f2a",
+    "heros/integrals-notes.md": "7f822c7fa4fd04504e6b9723823138de55efff40752fd7d064f3d9ea962d908d",
+    "heros/integrals.py": "7283bbabb4b4955407951f4bf93c6b41a848f375dfacf11168fbca240fe4d631",
+    "heros/integrals_forms.py": "04b8133f610f8578a3ff6bbfc7fb7f46c09c87b26a5d342336a2cab6a00b84c3",
+    "heros/integrals_marks.py": "fe65ce3fd4e244f94c057aba1e3ed7319f2743c6939126280b859375fab60179",
+    "heros/kerning.py": "27004566c871829d0c26a04959d00ec7f46fe87d4c77f34ed5d359f90c589c4f",
+    "heros/largeops-notes.md": "62224696f1788463582f5d2f4c1a272b9cb2eae06fe56c2f0c92dc4416d6ecad",
+    "heros/largeops.py": "df62a70ed9f3868e97c5aaff2ada76c1e0bdc722c43c23e79381522dab88c663",
+    "heros/latin-notes.md": "1e86a0f0b7900d4cf9d0194a925f3c01383a05c3107cd66f961e7211ce87ec5a",
+    "heros/latin.py": "9c91a87290fc16999b89cc2837b140598ee51be761ff86e7746a3afeb4cc5077",
+    "heros/lattice.py": "7ac41324463044393619b57c0ec76dd1e28cbbcf3f9fdeeb19b0990a09adb7a7",
+    "heros/matharabic-notes.md": "681e47214134b49aef9b80768c2d55591a3bac27d9266be6184ad438a98bb30e",
+    "heros/matharabic.py": "29b3398efebae0feb7ab797efc57122b87db91d4b78a2d9456adefd54691b4fb",
+    "heros/matharabic_bowls.py": "35762159daa6f9a54a88d35628d04cdec2bbbbc13167ac9b5a471a56223d5433",
+    "heros/matharabic_heads.py": "89a1e9be4d8eb6bc194604d2d39899d5c36e4efdc183ccd2d0f2a10deeea8524",
+    "heros/modsigns-notes.md": "bcf7b3c8a7ef3aeb38f2f55ab4b5dce670cdc4866932fe9c069915ca6fa42956",
+    "heros/modsigns.py": "f962ead3a5368bc022bf333054692ed1bf69a8203703cf89eb0d53725948063b",
+    "heros/modsigns_marks.py": "70ed9dea477d8b9f7416c76b25435b759e871ea55fbfbb3d406d7e3473378d00",
+    "heros/modsigns_tones.py": "3fbfe1eea80eb123375332519f6f9b9d690361b6433b61ce7cbed98128966ddd",
+    "heros/operators.py": "6aee5907c60743c646c49a4f1e5b2ab910a397982a34c74e1886e34ca4bad767",
+    "heros/phonetics-notes.md": "8be0b66081f92597b4a1c89caea2558221266445fe00342e83517901e38e6d73",
+    "heros/phonetics.py": "6ffbfb9f303706c93d3d5357e08878293a2778cb4d3df7c446e9676c93de64e9",
+    "heros/pictorial-notes.md": "150b6fd61c846fdeda85eaf242455a4d26e415b731d8bf22fa0e4a97fc4ebb42",
+    "heros/pictorial.py": "c267985a8ef6d2ef05905fd3146dc8797141ecae45ed4abb5438efc597b37deb",
+    "heros/pictorial_chess.py": "8490a319fa5df325c49b1bf67434291af4d0e103baa0442dc88b5769b2319c1b",
+    "heros/pictorial_circles.py": "7094e656797693416b7ddbfd4f669783c7a7ab1401665dfa227e527f3a7ea06f",
+    "heros/pictorial_games.py": "24beeb9c452db260e6de3fdbad39baa69a3b36b13a43f98e916c0dffe991dbf6",
+    "heros/pictorial_layout.py": "8001455e556284f64cf07a40980d93de53f26e43a9b87ab380cdd5d6841d8607",
+    "heros/pictorial_misc.py": "08ba1188da8391e22a02dc49d2934b6271d4d82c2b751443074ae10002ee773f",
+    "heros/pictorial_signs.py": "7f27c04fd989f854ee582f7adda515a31842a04b0b6cb6f6d2497b57fbc69497",
+    "heros/pictorial_squares.py": "ea11242098701a767df2ecae6273c32f5e53f4276d9de349deaaa82fb44d4e8b",
+    "heros/pictorial_stars.py": "2b4e3df7aac72b3af51d4939520164a8126d02164c37077b4715bf5880041911",
+    "heros/pictorial_triangles.py": "e0fdb6c032c5a5c05a15ede8156f9e32de3890268c2a87a00b76d574eac71c5f",
+    "heros/placement.py": "0916df5f165c5ab348688eb1672767e3f72b341bf62561cd1cee798046328778",
+    "heros/positioning.py": "219895718f54fe8637314e30f90f4944d61b514f71258ff7a6fed8be0b56cbe8",
+    "heros/postscript.py": "54568fb35df1c3b916ce9dcce817c8fdb9bd55ce3a14ce2e3d9623f93ed4ceba",
+    "heros/proportions.py": "26639af7d9242d866a0a6317ecf316d45655633b9bf06d8567138b58e39d02fc",
+    "heros/punctuation-notes.md": "a2b76cc7f9c0ddfb51ba6f56a0ae482e7bb3a26249798d225b52af18046664f8",
+    "heros/punctuation.py": "10d84a2d9ed7b285ab193e0ae705102adfbbe0419a92f2a4aa980dd25b2c5b13",
+    "heros/punctuation_currency.py": "46ed3020a78424bbc781ef62c4078fe419f8c5fdf5ced377f029ffcb140630a1",
+    "heros/punctuation_details.py": "f6d72a28e613530eb4bcc69c713605ec02ddc3b84b512ddc339455bd9e8a6208",
+    "heros/relations-notes.md": "64dede1d310b0761b0dedf243c5fdf0a3b8aea9706ecb9ecf9b09dd2c68df184",
+    "heros/relations.py": "494a2b23a9ff29302785aab436418ef89422ff9008e272cf58afb942fb869a5f",
+    "heros/relations_arrowforms.py": "a5c31f4efc300aeb9946eeb2f811b5415ec324e40adc2d5006eeb9ff5a7a86a7",
+    "heros/relations_arrows.py": "860636a8a54f31f43fcf84e7682fad4be39b6156c02b373f0519ee7a4f875bee",
+    "heros/relations_compare.py": "e339dcd4e21c7d60058b5d77128b1cd1ab97a9337f10bb22aaef28c6b7813734",
+    "heros/relations_curved.py": "ef197ed40c9afedf34cea82589cdb9edb2b06398a8b002c15b82f544b2200e7c",
+    "heros/relations_enclosed.py": "a9f71be8b1984d1f6acada3c207ea4dcbc26e04e10a4214d94405bd73d6b80a8",
+    "heros/relations_geometry.py": "04f5ce858d2a6d593b0bd9f4b0b117302b94a29f25d19a66adbba833cf2df08c",
+    "heros/relations_layout.py": "fb81c13d5b22bc55b34149696d6a2051128d03a214fc24be27617f6e916887e1",
+    "heros/relations_logic.py": "3df203b67b4a55d9ec6a331045ad87717b45c2858a5af67b780adb4dc4bcec7d",
+    "heros/relations_marks.py": "38db60b98c80d40b617da76251b33f95ea3e1a92dd5a8334a093b9f9ccbcb6fd",
+    "heros/relations_ops.py": "e1a6f254995d3af93ef517ed153a314c98ee8af333fb6c1d0278e9c069d33763",
+    "heros/relations_sets.py": "0bd31615282526c5175e6eba3741a21dacd32056065708e06b81d91ff6e8dbc1",
+    "heros/roundhand-notes.md": "05fd912bf7f15711bf18d487febf1bbf8f21a4bb8571b1dbf85bbba41f592d72",
+    "heros/roundhand.py": "cafdbcbead7cb284252c674f38439f618892658edf4c641a107c03d1e8aff472",
+    "heros/roundhand_caps.py": "332bbe878b3eb93d04e0067c8d0de1dcaacaf535680557915de23d28c4378efa",
+    "heros/roundhand_greek.py": "2363cc31259d3a6bfa9960511e6f14af2d09d2ea30b8195285592eea28931488",
+    "heros/roundhand_small.py": "ded8338e16c06b9c8fb56717c5a826e69d90b540badaba7f611d251b85d53333",
+    "heros/selection.py": "a00651fb33cb4598aac498770ef943473e18e9b05599845dbb86b066012dfaa3",
+    "heros/shaping.py": "85920a204f72168b46e8d0e53a21f642ac77afa33ec806b21bfe4cc842f8927c",
+    "heros/slavonic-notes.md": "3863d9188f5038edc2fda4fac898fe8e16d64bcac324c3ba00b2538e9667056f",
+    "heros/slavonic.py": "e87c4efd5ad52209246916b1a8960c3fe62df6d7506a50dcf5c62075da9aa327",
+    "heros/slavonic_curved.py": "d400f279e9e7a363c547bf0b6860c17ff780401f1b17bc8fb09373d1642ae190",
+    "heros/slavonic_early.py": "8e3b4036936337d01cdbad8a1b0bdfde9a1ae72bf58b5dec4e7bd852b1f8a6b8",
+    "heros/slavonic_historical.py": "cf8cfa458591e22d97b473eec54dc11353995111fb003b4e783aae1a4a3f2b79",
+    "heros/slavonic_komi.py": "6cc4e2bbb8717cf5f23bfb1399ac5d908622778f420403b8af951a57f611eebf",
+    "heros/slavonic_ligatures.py": "338571a9ad9630dfab58d65b258fc43dac57a7a36346a530490ec83166faf789",
+    "heros/slavonic_omega.py": "1a87ac21b8f7eda81f1a8be3cbd6ce74004d659db859173579f2b47fc6b14ee8",
+    "heros/slavonic_regional.py": "a75bee9afa35a7a0fe2e4afa808de051e42318c32358fb571276be531d70e3fb",
+    "heros/slavonic_signs.py": "aa9a4ea3e9bb99aeb0a4786b8430ca797e071c346c3984869400e5690a5918c2",
+    "heros/slavonic_yer.py": "a63263d72315213d70f75ce6082dba369d555ee8e7c8109e963510078b2b3663",
+    "heros/slavonic_yus.py": "ce960b568892de8ecabd5a656f26d0b4461932356a20ba20a47a87c7cc03543a",
+    "heros/special-notes.md": "e3ffd502ca9c439fe5e22efc831ac648d60a9eaa42e5bafc4cbb7ac44d51e62f",
+    "heros/special.py": "9cf40f063ab7c793a3af085e9cb50e3768446f3f5763fd5963455f9353f40dbd",
+    "heros/stretch-notes.md": "1f37893eeedcc9e240362f19b5ea4bccba3a4bd60cb719721c749926fbcb1bc4",
+    "heros/stretch.py": "3092695780c076dd5b492797bf091eea6cd4104173749380a7e4b93755bcec66",
+    "heros/stretch_accents.py": "273f8be2194aefd9508ac8e11571375f76cd716333c85372704e9e4e2a1a3382",
+    "heros/stretch_brackets.py": "486ac799b84ff9d8aa572757d3df3fbee94f200eb6e94464f7b40981036576ed",
+    "heros/stretch_roots.py": "54788a6820d9efec910c2a0ba6b74d24f0663dc7784de5f5fdbd7cb47b4e0711",
+    "heros/supplements-notes.md": "3b23b2ca49de9651d12d6cc5bc7bdf2cc4e172bfe4a2bbf86c5396e32acb74ae",
+    "heros/supplements.py": "7fb820600ca379711218e634c454e12349ae2260effcf782febdc9c23ffea9c5",
+    "heros/supplements_editorial.py": "d22924cbf7bd2022f02e0e51002e24cc221c923aba3c0235cdaabd3962eda29f",
+    "heros/supplements_hebrew.py": "4678812002aaa4f72c96c802a22a2fe35f22534e32a42f90bbd1313dd21c49c7",
+    "heros/supplements_historic.py": "2161b4c376b6c82c1a84bebd3ec8d0a9767ae9e3fc2122de22112a93ae9142c1",
+    "heros/supplements_layout.py": "5a2a7aa0d3939935fb443b6dcd225a9112081a9d781338973e9a8ce6bb310e60",
+    "heros/supplements_lettermarks.py": "b7054f344e95e692dbe4828dd08b356ef2fa1fcc8c048a1e861432ed773d67be",
+    "heros/supplements_letters.py": "92a191732d76e59ddcb8026ce456fd9c31dae85e440fdf892ff8006865eb899c",
+    "heros/supplements_marks.py": "62111665a430e453a75d3f9e48aa8ae1187be49ff27f2b2355938eb4427da81a",
+    "heros/supplements_other.py": "470f32e77c904e01dfbb1e8887d73825baa280f5dd1e5510e9a99e98d57a2439",
+    "heros/supplements_points.py": "3699dbebf0ca719145af5f69b70c9886f8a3bcc213e3958590004176175bd5f5",
+    "heros/technical-notes.md": "0a87126bb97a96f2bc1e7108c59cb1524af4d1aed91e35d7c44b141df81a5f71",
+    "heros/technical.py": "4acceb8bb731377556f5bb3054d2bd5ee7aa126e9de009f3672db4ba7c807664",
+    "heros/technical_apl.py": "d2f9276e475f85887520ce1e9cd8a4eca602eaee97f0cce65629ac14601b6a18",
+    "heros/technical_arrows.py": "cc8eac85c87a1c1f9a4eaea6fc394f52f89c05032e39290df008025d0ba77747",
+    "heros/technical_engineering.py": "f52f8fba83472b91b04246f15d306393cef259e4ac073c527265e47815030915",
+    "heros/technical_layout.py": "106fff4fb22d6315c50d7542cf22d6ae49a2646384332183bb16c3b644564400",
+    "heros/technical_letters.py": "0533bef4e9cf1f1017465431372e78b19935866f0bfd3aebb59a88d620a9806f",
+    "heros/technical_marks.py": "9a7e37643bb0f9d518fdc168cea44d94d8fda1454682993adee1af1842d2d603",
+    "heros/technical_parts.py": "67d95a72da91a7d2d9731197156cc059411933611027894fcbb8960c0614518a",
+    "heros/technical_quad.py": "e7262be372a60c029571b20e8e2450ccd7a9773bcdcf7136611b472d2095246c",
+    "heros/titlo-notes.md": "bc104dcfbf2fbeca7ee513a39ef060baaff0b661a41dfff7e8e0a91e31d7f633",
+    "heros/titlo.py": "e671cc22a6c48664d94c52035610cea70b0602a0132324c485185ce2319a0073",
+    "heros/titlo_enclosing.py": "0d56a5e5699a41b10c32e3dcf69b1cc696b06de7013c57184844c85fbda4fd6c",
+    "heros/titlo_italic.py": "8e33f93aca3f701a9862ffa9d951029a2cf7eb344483571f1aa6ad2c6a667602",
+    "heros/titlo_letters.py": "555b530b391e3ed06a4ea5883af72753dc40eccb35045af8da2d6a8cfb1fe86e",
+    "heros/titlo_signs.py": "5c9cc0e11d0d52655d2ceeb2809a55deb3fd471d1bd531302a6c6db13e649480",
+    "heros/variation.py": "fd546f060fa739f1c2bf5f264972e389738bc24105b47dfce01ebf5a2309a792",
+    "relations-review.tsv": "9cacb3d52d14eeac59a461e6d20060b4b6ca30062c531a36e82c39bf541d93e4"
+  },
+  "styles": {
+    "Italic": {
+      "added": 8667,
+      "aliases": 7831,
+      "bytes": 89706492,
+      "capHeight": 729,
+      "codepoints": 5769,
+      "file": "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf",
+      "glyphs": 20024,
+      "hands": {
+        "additional": 92,
+        "arabicsigns": 41,
+        "arrows": 148,
+        "bold-fraktur": 1170,
+        "bold-script": 1170,
+        "boxrules": 24,
+        "chancery": 1170,
+        "control": 15,
+        "delimiters": 932,
+        "devanagari": 630,
+        "diacritics": 192,
+        "double-struck": 1219,
+        "double-struck-italic": 21,
+        "extended": 257,
+        "fraction": 20,
+        "fraktur": 1170,
+        "historical": 258,
+        "historicalgreek": 49,
+        "integrals": 254,
+        "largeops": 60,
+        "mark": 934,
+        "math-bold": 373,
+        "math-bolditalic": 337,
+        "math-italic": 346,
+        "math-upright": 207,
+        "matharabic": 423,
+        "modsigns": 223,
+        "monospace": 1200,
+        "phonetics": 169,
+        "pictorial": 311,
+        "punctuation": 146,
+        "relations": 1098,
+        "script": 1176,
+        "separator": 1,
+        "slavonic": 308,
+        "smallcaps": 825,
+        "spaces": 43,
+        "special": 28,
+        "stretch": 146,
+        "supplements": 192,
+        "technical": 106,
+        "text": 2485,
+        "titlo": 55
+      },
+      "kinds": {
+        "composite": 8107,
+        "empty": 43,
+        "outline": 11874
+      },
+      "linkedNotes": 4775,
+      "observations": {
+        "constant ink area": 8
+      },
+      "previous": {
+        "codepoints": 5766,
+        "commit": "12a0a72721bb052c6afa344551d18c0a28a408d9",
+        "file": "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf",
+        "glyphs": 11357,
+        "kinds": {
+          "composite": 2873,
+          "empty": 37,
+          "outline": 8447
+        },
+        "observations": {
+          "constant ink area": 14,
+          "counter closes": 544,
+          "extra counter": 1396,
+          "islands merge": 1009,
+          "islands separate": 1563,
+          "winding changes": 82
+        },
+        "reference": "Anodyne-Italic.ttf.gz",
+        "referenceSha256": "920975b088bf29a7760bdf3827778bd5831473b57e47d6c1bb69c4d856afe62e",
+        "samples": 90,
+        "sha256": "c1ca8c4d4ba42cec9cdbc21a99c2f3ccae6f29a9be120f94f807b874ac648ddc",
+        "staticSha256": "638714be3088f870b158bf22fb8e9d761700fcb497da3b8e7f20e357f8bc7924",
+        "variableBytes": 27448440,
+        "variableReference": "Anodyne-Italic.ttf.bin",
+        "version": "0.700"
+      },
+      "removed": [],
+      "settings": 1802160,
+      "sha256": "08cfc50dca8e1f0588f338ad307b85f42030d10a647fb2c0045c5f2dd923b353",
+      "sourceChecks": 1441728,
+      "sourceGroups": {
+        "additional": 92,
+        "arabicsigns": 41,
+        "arrows": 148,
+        "bold-fraktur": 363,
+        "bold-script": 363,
+        "boxrules": 24,
+        "chancery": 363,
+        "composites": 7881,
+        "control": 15,
+        "delimiters": 932,
+        "devanagari": 630,
+        "diacritics": 192,
+        "double-struck": 412,
+        "double-struck-italic": 21,
+        "extended": 257,
+        "fraction": 20,
+        "fraktur": 363,
+        "historical": 258,
+        "historicalgreek": 49,
+        "integrals": 254,
+        "largeops": 60,
+        "mark": 934,
+        "math-bold": 373,
+        "math-bolditalic": 337,
+        "math-italic": 346,
+        "math-upright": 207,
+        "matharabic": 423,
+        "modsigns": 223,
+        "monospace": 393,
+        "phonetics": 169,
+        "pictorial": 311,
+        "punctuation": 146,
+        "relations": 1098,
+        "script": 369,
+        "separator": 1,
+        "slavonic": 308,
+        "smallcaps": 143,
+        "spaces": 43,
+        "special": 28,
+        "stretch": 146,
+        "supplements": 192,
+        "technical": 106,
+        "text": 935,
+        "titlo": 55
+      },
+      "xHeight": 524
+    },
+    "Roman": {
+      "added": 8662,
+      "aliases": 7831,
+      "bytes": 86303240,
+      "capHeight": 729,
+      "codepoints": 5769,
+      "file": "Anodyne[GRAD,opsz,wdth,wght].ttf",
+      "glyphs": 20005,
+      "hands": {
+        "additional": 92,
+        "arabicsigns": 41,
+        "arrows": 148,
+        "bold-fraktur": 1170,
+        "bold-script": 1170,
+        "boxrules": 24,
+        "chancery": 1170,
+        "control": 15,
+        "delimiters": 932,
+        "devanagari": 630,
+        "diacritics": 191,
+        "double-struck": 1219,
+        "double-struck-italic": 21,
+        "extended": 257,
+        "fraction": 20,
+        "fraktur": 1170,
+        "historical": 257,
+        "historicalgreek": 49,
+        "integrals": 254,
+        "largeops": 60,
+        "mark": 930,
+        "math-bold": 373,
+        "math-bolditalic": 337,
+        "math-italic": 346,
+        "math-upright": 207,
+        "matharabic": 423,
+        "modsigns": 223,
+        "monospace": 1200,
+        "phonetics": 169,
+        "pictorial": 311,
+        "punctuation": 145,
+        "relations": 1098,
+        "script": 1176,
+        "separator": 1,
+        "slavonic": 308,
+        "smallcaps": 825,
+        "spaces": 43,
+        "special": 28,
+        "stretch": 146,
+        "supplements": 192,
+        "technical": 106,
+        "text": 2473,
+        "titlo": 55
+      },
+      "kinds": {
+        "composite": 8105,
+        "empty": 43,
+        "outline": 11857
+      },
+      "linkedNotes": 4769,
+      "observations": {
+        "constant ink area": 8
+      },
+      "previous": {
+        "codepoints": 5769,
+        "commit": "12a0a72721bb052c6afa344551d18c0a28a408d9",
+        "file": "Anodyne[GRAD,opsz,wdth,wght].ttf",
+        "glyphs": 11343,
+        "kinds": {
+          "composite": 2849,
+          "empty": 37,
+          "outline": 8457
+        },
+        "observations": {
+          "constant ink area": 14,
+          "counter closes": 548,
+          "extra counter": 1379,
+          "islands merge": 1051,
+          "islands separate": 1511,
+          "winding changes": 75
+        },
+        "reference": "Anodyne-Regular.ttf.gz",
+        "referenceSha256": "24ed5ab6fdadaa243b5f1c0ff9ca9d2671fc24335f73d022f64dab1d63956cb9",
+        "samples": 90,
+        "sha256": "1d52a083218a0ca4149f25ef86262a87f6ef92da46eb4590992d55d22d89df3d",
+        "staticSha256": "0ade90ec30ee83c06c88d03b577ffac207a2f8791a9e5bef9e35c73afce0894e",
+        "variableBytes": 26281508,
+        "variableReference": "Anodyne-Roman.ttf.bin",
+        "version": "0.700"
+      },
+      "removed": [],
+      "settings": 1800450,
+      "sha256": "f3787dd91ae3be48e7cc720d881a2d82ca26b78b4b0171b8a127a21f64a75fbe",
+      "sourceChecks": 1440360,
+      "sourceGroups": {
+        "additional": 92,
+        "arabicsigns": 41,
+        "arrows": 148,
+        "bold-fraktur": 363,
+        "bold-script": 363,
+        "boxrules": 24,
+        "chancery": 363,
+        "composites": 7879,
+        "control": 15,
+        "delimiters": 932,
+        "devanagari": 630,
+        "diacritics": 191,
+        "double-struck": 412,
+        "double-struck-italic": 21,
+        "extended": 257,
+        "fraction": 20,
+        "fraktur": 363,
+        "historical": 257,
+        "historicalgreek": 49,
+        "integrals": 254,
+        "largeops": 60,
+        "mark": 930,
+        "math-bold": 373,
+        "math-bolditalic": 337,
+        "math-italic": 346,
+        "math-upright": 207,
+        "matharabic": 423,
+        "modsigns": 223,
+        "monospace": 393,
+        "phonetics": 169,
+        "pictorial": 311,
+        "punctuation": 145,
+        "relations": 1098,
+        "script": 369,
+        "separator": 1,
+        "slavonic": 308,
+        "smallcaps": 143,
+        "spaces": 43,
+        "special": 28,
+        "stretch": 146,
+        "supplements": 192,
+        "technical": 106,
+        "text": 925,
+        "titlo": 55
+      },
+      "xHeight": 524
+    }
+  },
+  "threshold": 25,
+  "version": "0.800"
+}

@@ -1,275 +1,362 @@
-# Anodyne
+# Anodyne 0.800
 
-<img alt="Anodyne at weights 100 to 900, widths 87.5 to 62.5, grades −100, 0 and 150, with small capitals, old-style figures, italics and maths alphabets" src="images/specimen.png">
+[Try the typeface](https://japhba.github.io/anodyne/) · [Compare masters](https://japhba.github.io/anodyne/review/studies.html) · [Heros overlays](https://japhba.github.io/anodyne/review/heros.html) · [Inspect a glyph](https://japhba.github.io/anodyne/review/) · [Print the 28-page proof](images/Anodyne-proof.pdf) · [Edit the masters](sources/README.md)
 
-**[Try it in your browser](https://japhba.github.io/anodyne/)**: weight, width, grade, optical size and features on your own text (`index.html`).
+Anodyne is a sans serif for text and mathematics, designed for the
+[OverLyX](https://overlyx.app) editor and the documents made with it.
+Roman and Italic each have four variable axes. The desktop fonts include
+OpenType `MATH` tables. The same family can set a paragraph, label a
+diagram and typeset an equation.
 
-**Anodyne** is the sans-serif of [OverLyX](https://overlyx.app), a collaborative LaTeX editor: its
-interface font, an editor and slide font, and a font documents can be typeset in, formulas
-included. Since version 0.700 its letters are those of
-[TeX Gyre Heros](https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros), the TeX users groups'
-edition of URW++'s Nimbus Sans, a Helvetica: Latin, Greek and Cyrillic, figures, punctuation and
-accents, small capitals, IPA, super- and subscripts, and the maths alphabets (bold, italic, bold
-italic, double-struck and monospace, Latin and Greek). See [Version 0.700](#version-0700) below.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/specimen-dark.png">
+  <img src="images/specimen.png" alt="Anodyne in Roman and Italic, with paired Latin and Greek letters from the seven mathematical alphabets">
+</picture>
 
-The rest is a fork of [Lisnoti](https://github.com/Lisnoti/Lisnoti) by Tim Gordon, which is
-[Noto Sans](https://fonts.google.com/noto) with the characters that get confused in maths, science
-and code redrawn (operators on one maths axis, brackets), an OpenType `MATH` table
-from Khaled Hosny's redesign of Noto Sans Math, and many more symbols. All of that is Lisnoti's
-work; Anodyne adds:
+## Install
 
-- **Weight, 100 to 900** (`wght`). Lisnoti comes in Regular and Bold. Anodyne is a variable font:
-  glyphs Lisnoti kept from Noto Sans use Noto Sans's own masters (Thin, Bold, Black, and Noto's
-  weight mapping), so every weight between is Noto's design; glyphs Lisnoti redrew or added use
-  Lisnoti Bold, made point-compatible with the Regular, with Thin and Black extrapolated at Noto's
-  stem ratios. About 5 % of glyphs (rare symbols whose Bold has other contours) are emboldened
-  point by point instead.
-- **Width, 62.5 to 100** (`wdth`). Retained Noto text glyphs and restored figures use Noto Sans's native
-  condensed drawings at each weight. Other letters and mathematical glyphs use the matching Noto
-  character's advance ratio where it varies, their own measured stroke, and Noto's relative stem
-  change. Counter compression and stroke compensation are solved together at the target advance;
-  height and italic inclination are preserved. Related arithmetic and relation signs share a
-  width reference so their cells remain aligned, including compound relations. Round dots retain
-  their shape. These derived
-  drawings are editable starting points for further optical refinement.
-- **Grade, −100 to 150** (`GRAD`). Grade gives the stems of a lighter or heavier weight at the widths
-  of the current one, so text darkens or lightens without reflowing: for light text on dark
-  backgrounds (OverLyX takes 25 off in its dark theme), for screens and projectors that wash text
-  out, for emphasis that must not move a line. Grade 100 is roughly the stem of weight 500 at the
-  widths of 400. Grade masters cover every weight/width corner; the effect saturates at Thin and
-  Black so negative grade cannot erase Thin’s strokes. Kerning stays fixed across grade too.
-- **The features Lisnoti dropped** while keeping their glyphs: small capitals (`smcp`, `c2sc`), so
-  `\textsc` and small-caps headings have real ones; old-style, proportional, tabular and lining
-  figures (`onum`, `pnum`, `tnum`, `lnum`) with Noto's open default zero and native substitution order;
-  an explicitly selected slashed zero (`zero`); case forms (`case`, retaining maths-axis brackets);
-  the Greek alternates (`ss06`, `ss07`); and Noto Sans Math's dotless
-  i and j for accents (`dtls`).
-- **Formulas set as Computer Modern sets them** (0.3). Noto Sans Math's `MATH` table, which Lisnoti
-  uses, sets formulas tighter than beamer's default does with Computer Modern's symbols: subscripts on
-  brackets and operators hardly drop, limits sit at half TeX's gap, a root's index is jammed against
-  the sign, brackets keep the same thin margin at every size, and its tall braces are the brace
-  stretched upright, hooks and beak drawn out until they look like brackets. Anodyne takes TeX's
-  constants (Latin Modern Math's, the vertical ones scaled to Anodyne's x-height), and draws every size
-  of `( ) [ ] { } ⌈ ⌉ ⌊ ⌋ ⟨ ⟩` again from its own text-size glyph the way Computer Modern's sizes grow:
-  parentheses and angle brackets bow out almost in proportion to their height, a brace's hooks and
-  beak grow with the square root of its height while only its arms lengthen, brackets' arms lengthen
-  a little, and every stroke keeps its weight. Their margins grow on the outside only, as Computer
-  Modern's do, and the extensible pieces are cut from the largest size (the closing brace gets its own
-  extender). Only TeX's numbers are used: Computer Modern's outlines are under other licences.
+Choose one desktop set. The two sets share family and style names, so
+installing both can make the font menu ambiguous.
 
-It keeps Lisnoti's `ss01` (chancery script capitals for `\mathcal`), fractions, super- and
-subscripts, and Unicode's maths alphanumerics.
+| Files | Use |
+| --- | --- |
+| [Two variable fonts](fonts/variable/) | Roman and Italic, each with continuous control of all four axes |
+| [Four static fonts](fonts/static/) | Regular, Bold, Italic and Bold Italic for desktop software and TeX |
+| [Text webfonts](fonts/webfonts/) | Variable WOFF2 subsets by Unicode range and `anodyne.css` |
+| [Math webfonts](fonts/mathwebfonts/) | Variable WOFF2 with `MATH`, companion feature fonts and `anodyne-math.css` |
 
-## Version 0.700
+The [editable office specimen](images/Anodyne-office.odp) has five
+slides of live type. In LibreOffice Impress, install the four static
+files. Impress 24.2 on Linux can select Extra Condensed for Regular when
+using the variable files. If you have those installed, there is a
+[per-session setting for Impress](sources/QA-NOTES.md#office-and-graphics-applications).
+On slides 2 and 3, type ordinary Latin or Greek letters in either column.
+The row’s stylistic set applies to both scripts. Slides 4 and 5 let you
+type over the feature examples.
 
-Version 0.700 gives Anodyne the design of TeX Gyre Heros and an optical-size axis. Weight, width
-and grade behave as before, the formula machinery is unchanged, and so are the file layout and the
-family name, so documents and OverLyX pick it up without changes.
+The [single-page alphabet proof](images/Anodyne-alphabets.pdf) puts
+Latin and Greek words beside the two index sizes in each hand. To try it
+in Inkscape, install the four static fonts and open the
+[editable SVG](images/Anodyne-alphabets.svg). Replace either word
+with ordinary text. Both columns use the same stylistic set, including
+`ss10` for Fraktur.
 
-- **Heros' letters at every master.** The eight Heros styles (Regular, Bold, Italic, Bold Italic and
-  their Condensed versions) are made point-compatible and drawn at each of Anodyne's masters:
-  weights 400 and 700 and the condensed width are Heros' own drawings, Thin, Black and the grades
-  are derived from them, calibrated on Anodyne's measured stems so Heros keeps pace with
-  everything else on every axis. Heros' kerning, figure sets, small capitals and accents come with it.
-- **Cyrillic drawn from Heros' parts.** Heros has no Cyrillic. Б Д Ж З И Л П У Ф Ц Ч Ш Щ Ъ Ы Ь Э Ю Я
-  and their lowercase, the Ukrainian, Belarusian, Serbian and Macedonian letters and the common
-  Kazakh, Tatar and other additions (Ґ Ғ Җ Ҙ Қ Ң Ҫ Ү Ұ Ҳ Ҷ Һ Ә Ө …) are built in each Heros
-  style from its own stems, bars, bowls and arms (lowercase from Heros' small capitals, which are
-  x-height letters at lowercase weight), joined and made compatible like the originals. Accented
-  letters are Anodyne's composites, re-seated on the new bases at every master.
-- **Greek respaced.** Heros' Greek lowercase is wide and loosely spaced; it is narrowed where it
-  needs it and respaced with a model fitted on Heros' own Latin. α and η are rebuilt from
-  Heros' d and n, μ is Heros' micro sign and ε is brought to the x-height. Monotonic and polytonic accents use Heros' marks and new breathings.
-- **Maths alphabets and phonetics.** Bold, italic and bold italic Latin and Greek maths letters,
-  double-struck letters (the main stroke drawn twice) and monospace letters (fitted into the
-  same cell as before) are Heros', as are the turned, barred and small-capital IPA letters and the
-  super- and subscript letters. Script, fraktur, other scripts and every glyph with mathematical
-  size variants keep their designs.
-- **Optical size, 6 to 72** (`opsz`, default 14). Small sizes get sturdier strokes, looser
-  spacing and a taller x-height; display sizes get finer strokes and tighter spacing. The default
-  and the static faces are the text size, which is Heros as drawn. Glyphs that keep Anodyne's
-  drawings take part through their grade and spacing. Browsers set the axis from the font size
-  (`font-optical-sizing: auto`, the default).
-- **I and l as Heros draws them.** Heros' capital I and lowercase l are the same plain bar, as
-  Helvetica's are; 0.700 drops the told-apart forms as the default. Stylistic set 15 (`ss15`) gives
-  a serifed I and a tailed l in Heros' style. The 0.600 alternates `cv03` and `cv04` remain in the
-  font but now select the same drawings as the defaults.
+For an intermediate desktop style, build a named static font from the
+variable file. The command prints its path and family name.
 
-How the step works is described in [sources/heros/README.md](sources/heros/README.md). Some images
-on this page and the demo still show version 0.600.
+```sh
+make instance AXES='--weight 550 --width 75 --grade 50 --opsz 18'
+```
 
-Version 0.600 makes the native baseline J and square upper-left t shoulder the defaults
-in Roman and Italic, throughout weight, width and grade. Accented text forms follow the
-same choices. Normal curved bowls and the t foot retain their curves. The inherited
-forms remain available independently:
+Add `--italic` for Italic or `--output path/to/font.ttf` to name the file.
 
-| Feature | Optional inherited form |
-|:--|:--|
-| `cv03` | Descending J (including Ĵ) |
-| `cv04` | Tapered t shoulder (including accents and optical sizes) |
+## What changed in 0.800
 
-No feature settings are needed for the new defaults. For example,
-`font-feature-settings: "cv03" 1, "cv04" 1` restores both older forms in CSS;
-`RawFeature={+cv03,+cv04}` does the same in fontspec. The playground has separate
-switches for each. Dedicated script, fraktur and other mathematical alphabet
-drawings retain their own designs; Unicode sans-serif J shares the text default.
+The drawings cover 72 locations in each slant. Each location combines
+one of four weights, two widths, three grades and three optical sizes.
+Pages 3 and 4 of the [proof](images/Anodyne-proof.pdf) show them at a
+common scale. Pages 5–9 show how the spacing reads in words and paragraphs.
 
-![Baseline J and square t shoulder, with optional inherited forms](images/text-settings.png)
+The [master book](images/Anodyne-masters.pdf) gives every master a full
+A3 sheet. Choose a sample on the first page, then click any of the blue
+settings above the letters to change just that axis. Pages 12 and 13 are
+the default Roman and Italic. Pages 96 and 97 show condensed Black at
+caption size and the darkest grade.
 
-Version 0.500 restores Noto's ordinary zero and numeral substitutions. Slashed zero is an
-explicit `zero` feature. Mathematical monospace retains Noto Sans Math's native dotted zero;
-its Latin, Greek and digit cells now share consistent advances across the three axes.
-Historical script, fraktur and double-struck letterlikes such as ℬ, ℌ, ℍ and ℘ receive compatible
-stroke-derived weight masters where the upstream supplies static forms. Their Regular drawings
-are preserved, and their dotless variants and Greek borrowers follow the same repair.
+| Axis | Range | Master locations | What to look for |
+| --- | --- | --- | --- |
+| `wght` | 100–900 | 100, 400, 700, 900 | Thin joins, the waist of B and the lower counter of a in Black |
+| `wdth` | 62.5–100 | 62.5, 100 | Space between the legs of M and the two shoulders of m |
+| `GRAD` | −100–150 | −100, 0, 150 | Darker or lighter strokes with the same advances |
+| `opsz` | 6–72 | 6, 14, 72 | Larger lowercase, sturdier upstrokes and more side space at caption sizes |
 
-Version 0.400 adds six named mathematical choices. Their feature conventions are inspired by
-the comparison fonts; the drawings use Anodyne’s own glyphs, with no imported donor outlines.
+The default is 400 weight, 100 width, 0 grade and 14 optical size.
+Roman keeps the text proportions of TeX Gyre Heros. The new construction
+lets the insides and outsides of a turn move separately. This matters at
+the extremes, particularly where a fine stem meets a curve or two thick
+diagonals meet at a point. The Italic has its own bearings, joins and
+language forms.
 
-| Feature | Choice | Example |
-|:--|:--|:--|
+[Overlay the two families](https://japhba.github.io/anodyne/review/heros.html)
+to inspect 668 shared characters, 200 small capitals and 31 figure
+variants in each of eight styles. Slide a cut through the strokes or
+sort by ink area and spacing. The [drawing notes](sources/heros/overlay-notes.md)
+explain where the designs differ. To work offline, [download the overlays](https://japhba.github.io/anodyne/review/Anodyne-heros.zip)
+and open `Anodyne-heros.html` after extracting the ZIP.
+
+The [lowercase proof](images/Anodyne-lowercase.pdf) puts **a, e and n**
+beside the eight matching cuts of TeX Gyre Heros. Inspect the
+[join of a](https://japhba.github.io/anodyne/review/heros.html#cut=regular&glyph=a&measure=join),
+[lower curve of e](https://japhba.github.io/anodyne/review/heros.html#cut=regular&glyph=e&measure=floor)
+or [shoulder of n](https://japhba.github.io/anodyne/review/heros.html#cut=regular&glyph=n&measure=shoulder)
+online. The pink segments mark the measurements in the proof. Each
+printed page shows the outlines, an overlay and two lines of type.
+The [interactive comparison](https://japhba.github.io/anodyne/review/studies.html#lowercase)
+shows how the letters change with weight and width. You can also
+[try them in running text](https://japhba.github.io/anodyne/?sample=lowercase#try).
+
+The seven alternate alphabets have new Latin and Greek drawings.
+Both Script weights have a pointed-pen contrast. Chancery has a broader
+pen, a more upright stance and a complete lowercase. The two Fraktur
+weights use distinct inside and outside turns. In Double-struck the
+white channel follows the curve. Monospace keeps a common cell across
+Latin, Greek and digits. Compare all seven on pages 17–23 or look at
+[joins and counters in two masters of each hand](review/README.md#compare-the-seven-alphabets).
+
+![Anodyne 0.700 and 0.800 at matching settings](images/Anodyne-comparison.png)
+
+The work also covers polytonic Greek, extended Cyrillic, IPA and historical
+Latin, Devanagari, Arabic mathematical symbols, punctuation, operators,
+arrows and the pieces used to build long signs. Devanagari preserves the
+native Noto quadratic models, with adjusted joins, dots, marks and spacing.
+Its upright drawings are shared by both slants. The Arabic alphabetic
+symbols are separate mathematical identifiers. Anodyne does not support
+general Arabic text shaping.
+
+## Review a glyph
+
+[Roman](review/Roman.tsv) contains 20,005 glyphs and [Italic](review/Italic.tsv)
+contains 20,024. Each slant maps 5,769 code points. Counts include combining
+marks, composites, ligatures, unencoded alternatives, script sizes and
+mathematical constructions. No previously encoded character was dropped.
+
+The [review](review/README.md) connects each entry to [drawing notes](review/Notes.tsv),
+component drawings and measurements across 90 settings. Compare the old
+and new outlines, inspect the control points and try the four axes.
+Select **Drawing source** to see where a letter is constructed. The viewer
+opens the local file at the relevant line. Follow a mark or base component
+to see how an accented letter is built.
+
+Open **Compare all 72 masters** to print an entire sheet for any glyph
+or select a master to inspect its details. For a single offline file,
+run `make offline-review`. Open `build/dist/Anodyne-review.html` in
+a browser. It contains both releases, the measurements and the files
+linked by the viewer.
+
+To use the viewer and the type tester together, serve the repository
+and open
+[the glyph viewer](http://127.0.0.1:8000/review/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+The two versions follow the same coordinates. Turn off **Match 0.700 axes**
+to hold the earlier drawing at Regular or Italic. Use the main
+[type tester](http://127.0.0.1:8000/) to see shaping in a line.
+
+For a printable index, run `make inventory` with the matching fonts.
+It writes `build/dist/Anodyne-glyphs.pdf` with searchable names, four
+drawings per cell and links to the notes. For a shorter overview, start
+with the [28-page design proof](images/Anodyne-proof.pdf).
+Run `make master-proof` to rebuild the linked master book.
+
+## Text features
+
+![Text defaults and variants](images/text-settings.png)
+
+| Feature | Choice |
+| --- | --- |
+| `ss15` | Barred capital I and tailed lowercase l, with related forms |
+| `cv03` | Descending J, including accented and compound forms |
+| `cv04` | Tapered t shoulder |
+| `cv05` | Three alternatives to capital Eng. Select values 1, 2 or 3. |
+| `cv06` | Straight florin |
+| `cv07` | Flat heel and open ear on the two-storey a, including accents |
+| `cv08` | Closed φ with a straight staff |
+| `cv09` | Alternate medial beta ϐ |
+| `smcp`, `c2sc` | Small capitals from lowercase or capitals |
+| `ss06`, `ss07` | Restore Greek small-cap accents or set the iota alongside the vowel |
+| `ss08`–`ss14` | [Seven alphabets for Latin and Greek](#mathematical-alphabets), including Fraktur on `ss10` |
+| `dlig` | Optional ff, fi, fl, ffi, ffl, ſt and st ligatures |
+| `onum`, `lnum`, `pnum`, `tnum` | Oldstyle, lining, proportional and tabular figures |
+| `zero` | Slashed zero. Mathematical monospace has its own dotted zero. |
+| `frac`, `numr`, `dnom` | Contextual fractions or explicit numerator and denominator forms |
+| `sups`, `subs` | Superscripts and subscripts |
+
+For a missing place in a column, use figure space (U+2007). For an
+omitted decimal point, use punctuation space (U+2008). At both math
+index sizes (`ssty` 1 and 2), these spaces follow the selected zero
+and period. The figure dash (‒), number sign and the twelve narrow
+currency signs keep the same advance as the tabular figures.
+
+Set the correct language to select local forms, including Serbian and
+Macedonian italic Cyrillic. `salt` exposes individual choices in editors
+with an alternate-glyph menu.
+
+## Mathematical alphabets
+
+Choose one stylistic set for ordinary Latin and Greek text.
+[Try Fraktur in the type tester](https://japhba.github.io/anodyne/?sample=alphabets&style=ss10#try).
+With `ss10`, **ABC abc** takes the same shapes as **𝔄𝔅ℭ 𝔞𝔟𝔠**.
+Copying or searching the text still works with the original letters.
+
+```html
+<span style="font-family: Anodyne; font-feature-settings: 'ss10' 1">ABC abc · ΑΒΓ αβγ</span>
+```
+
+All seven sets cover A–Z, a–z, dotless ı and ȷ, and accents on those
+base letters. Composed and combining spellings of René give the same
+result. Letters without a corresponding mathematical base, such as Æ,
+Ø and ß, keep their text forms. Double-struck and Monospace also
+switch the digits 0–9.
+
+Existing mathematical Unicode still works, including ℋ and ℬ in
+Letterlike Symbols and 𝒜 in Mathematical Alphanumeric Symbols.
+Use `ss01` to change those Script letters to Chancery. For ordinary
+text, select Chancery directly with `ss14`.
+
+For an offline comparison, open `proofs/Anodyne-alphabets.html` in the
+full package or run `make compare-alphabets` to create the file in
+`build/dist/`. Enter a word, then choose **0.800 with 0.700** or **Two
+0.800 masters**. Choose **Copy A** to start with matching settings and
+change just one axis. The file embeds the required fonts.
+
+To try a word in all seven hands online, type ordinary letters in the
+[alphabet comparison](https://japhba.github.io/anodyne/#alphabets).
+Choose a master, slant and index size. **Compare 0.700** adds the older
+drawing under each new one at the same scale. The earlier variable font
+loads on request, about 26–27 MB per slant. You can compare a passage
+the same way in the [type tester](https://japhba.github.io/anodyne/#try).
+
+| Latin and Greek switch | Alphabet | Equivalent mathematical input |
+| --- | --- | --- |
+| `ss08` | Script | 𝒜ℬ𝒞 𝒶𝒷𝒸 |
+| `ss09` | Bold script | 𝓐𝓑𝓒 𝓪𝓫𝓬 |
+| `ss10` | Fraktur | 𝔄𝔅ℭ 𝔞𝔟𝔠 |
+| `ss11` | Bold Fraktur | 𝕬𝕭𝕮 𝖆𝖇𝖈 |
+| `ss12` | Double-struck | 𝔸𝔹ℂ 𝕒𝕓𝕔 |
+| `ss13` | Monospace | 𝙰𝙱𝙲 𝚊𝚋𝚌 |
+| `ss14` | Chancery | Script letters with `ss01` |
+
+Each hand has 336 Greek base forms, including final sigma, symbol
+variants, dotless forms and combinations of a length mark, breathing
+and tone. `ssty` selects two additional optical drawings for indices.
+The upright mathematical sans alphabet stays upright even in Italic
+text. Some serif and sans mathematical character codes intentionally
+share Anodyne’s bold or italic drawings.
+
+[All seven Greek alphabets](images/greek-math-styles.png) · [SVG](images/greek-math-styles.svg) · [PDF](images/greek-math-styles.pdf)
+
+## Operators and formulas
+
+| Feature | Choice | Examples |
+| --- | --- | --- |
 | `ss02` | Upright integrals, including display sizes and mirrored forms | ∫ ∮ ∭ |
 | `ss03` | Slanted inequalities | ≤ ≥ |
 | `ss04` | Compact set symbols | ∈ ∉ ∋ ∖ ∣ ∥ |
 | `ss05` | Vertical negation strokes | ≠ ∉ ⊄ |
-| `cv01` | Oval empty set instead of the circular default | ∅ |
+| `cv01` | Oval empty set | ∅ |
 | `cv02` | Lowered bar on the reduced Planck constant | ℏ |
-
-All six choices participate in weight, width and grade. Stylistic sets can be combined.
-For small scripts, a tracked layout policy selects clean optical alternates or the normal
-drawing for 24 families whose reconstructed script forms developed spikes at extreme weights.
-Script scaling and Unicode semantics stay the same; `sources/layout-fixes.json` records each choice.
 
 ![Default and alternate mathematical glyphs](images/math-features.svg)
 
-Version 0.500 adds seven Greek mathematical alphabets, with full uppercase and lowercase
-coverage, final sigma, mathematical symbol variants, modern accents and the source font's
-polytonic forms. Each family styles 303 Greek characters while preserving their Unicode text.
-The Greek-specific drawings are Anodyne interpretations; shared capital forms retain the
-existing Latin alphabet drawings, and lowercase homographs are sized to the Greek x-height.
+The variable fonts carry adjustments for accents, italic corrections
+and rule thicknesses. Grade preserves text advances. A formula can still
+change length as a math engine adjusts to new bounds. Some `MATH` fields,
+including the advances used to assemble large delimiters, are fixed
+integers. For exact measurements at an intermediate setting, use
+`make instance`. It resolves the variable layout data and refreshes the
+construction measurements from the pinned outlines.
 
-| Feature | Greek alphabet |
-|:--|:--|
-| `ss08` | Roundhand script |
-| `ss09` | Bold script |
-| `ss10` | Fraktur |
-| `ss11` | Bold fraktur |
-| `ss12` | Double-struck |
-| `ss13` | Monospace |
-| `ss14` | Chancery script |
+![Mathematical outlines at different settings](images/math-variations.svg)
 
-Every family follows weight, width and grade. Monospaced Greek shares one cell with the Latin
-mathematical monospace alphabet and digits. Breathing/tone combinations retain the original
-accent designs; iota subscript sits below the styled body. Unicode has no encoded Greek script,
-fraktur or monospace blocks, so named OpenType features supply those styles.
+[Formula specimen](images/math.png) · [SVG](images/math.svg) · [PDF](images/math.pdf)
 
-Historical mathematical letterlike symbols such as ℬ, ℌ, ℍ and ℘ also follow the axes.
-Where the source font supplied static ink, Anodyne preserves Regular and derives compatible
-stroke changes using the existing alphabet's weight progression and bounded local thickness.
-Already varying optical and chancery drawings retain their original weight motion. Condensation
-uses the underlying letter's width reference instead of a static text-symbol drawing.
+The formulas follow [Henri Menke’s Stack Exchange example](https://tex.stackexchange.com/q/425098),
+also used in [OverLyX’s font preview](https://github.com/japhba/overlyx/blob/90cd4e50844dbc713d9ce0345900deec242d6ed8/packages/client/src/app/Settings.tsx#L155).
+The explanatory wording, layout and additional examples are new.
+The adapted specimen is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+and the original is [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
-[See all seven Greek alphabets](images/greek-math-styles.png), with
-[vector SVG](images/greek-math-styles.svg) and [print PDF](images/greek-math-styles.pdf).
+## Web use
 
-<img alt="The complete Stack Exchange and OverLyX math-font test: complex analysis, large operators, accents, alphabets, roots, matrices and Anodyne's six mathematical choices" src="images/math.png">
-
-[Full-resolution PNG](images/math.png) · [Vector SVG](images/math.svg) · [Print PDF](images/math.pdf).
-The mathematical test expressions follow
-[Henri Menke's Stack Exchange example](https://tex.stackexchange.com/q/425098), also used in
-[OverLyX's font preview](https://github.com/japhba/overlyx/blob/90cd4e50844dbc713d9ce0345900deec242d6ed8/packages/client/src/app/Settings.tsx#L155).
-The explanatory wording, layout and extra Anodyne examples are new. The adapted specimen is
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from the original
-[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) example; the font remains SIL OFL 1.1.
-
-## Files
-
-| Folder | What |
-|:--|:--|
-| `fonts/variable/` | `Anodyne[GRAD,opsz,wdth,wght].ttf` and `Anodyne-Italic[GRAD,opsz,wdth,wght].ttf`: every weight, width, grade and optical size |
-| `fonts/static/` | Regular, Bold, Italic and Bold Italic at normal width and grade 0, each with the `MATH` table: for desktop apps and LuaLaTeX |
-| `fonts/webfonts/` | the variable fonts as woff2 by Unicode range (Latin, Latin extended, Greek, Cyrillic, symbols, maths, maths alphabets) and `anodyne.css` |
-| `fonts/mathwebfonts/` | complete variable WOFF2 fonts retaining MATH and variable positioning, with `anodyne-math.css`, for MathML |
-| `sources/` | pinned inputs, compatible source preparation, editable master compiler, math features, instance export and release checks |
-
-## Use it
-
-**On the web**, copy `fonts/webfonts/` to your site and link its stylesheet. A page fetches only the
-ranges its text uses, with every weight, width and grade in each subset.
+Copy `fonts/webfonts/` to your site root and link its stylesheet. Text
+subsets load by Unicode range. For MathML, copy `fonts/mathwebfonts/`
+and `fonts/variable/` alongside `webfonts/` and link the second stylesheet.
+It supplies the complete `MATH` table and companion fonts. A browser that
+cannot decode the full mathematical WOFF2 can load its matching variable
+TrueType file (86–90 MB). Both sources keep all four axes.
 
 ```html
 <link rel="stylesheet" href="/webfonts/anodyne.css">
-```
-```css
-body { font-family: Anodyne, sans-serif; }
-@media (prefers-color-scheme: dark) { body { font-variation-settings: "GRAD" -25; } }
-```
-
-Any weight from 100 to 900 works with `font-weight`, any width from 62.5 % to 100 % with `font-stretch`;
-grade with `font-variation-settings: "GRAD" <n>`. The optical size follows the font size by itself;
-`font-variation-settings: "opsz" <n>` fixes it, and `font-optical-sizing: none` keeps the text design.
-
-For browser formulas, also copy `fonts/mathwebfonts/` and link its stylesheet. The regular text
-subsets omit the MATH table; use the dedicated math family for actual MathML layout:
-
-```html
 <link rel="stylesheet" href="/mathwebfonts/anodyne-math.css">
 ```
+
 ```css
+body {
+  font-family: Anodyne, sans-serif;
+  font-optical-sizing: auto;
+  text-rendering: geometricPrecision;
+}
+.fraktur {
+  font-feature-settings: "ss10" 1;
+}
+.caption {
+  font-weight: 450;
+  font-stretch: 87.5%;
+  font-variation-settings: "GRAD" 30;
+  font-feature-settings: "ss15" 1;
+}
+.mixed {
+  font-family: "Anodyne Math", Anodyne, sans-serif;
+  font-kerning: normal;
+  word-break: keep-all;
+}
 math {
   font-family: "Anodyne Math";
-  font-variation-settings: "wght" 550, "wdth" 75, "GRAD" 50;
+  font-variation-settings: "wght" 550, "wdth" 75, "GRAD" 50, "opsz" 16;
   font-feature-settings: "ss03" 1;
 }
 math mo.upright-integral { font-family: "Anodyne Math Upright"; }
 math mi.chancery { font-family: "Anodyne Math Chancery"; }
+math mi.greek-script { font-family: "Anodyne Greek Script", "Anodyne Math"; }
 ```
 
-Browser math engines can select enlarged integrals and script letters before applying GSUB.
-The stylesheet includes small variable adapter fonts for those two cases; apply the corresponding
-family to the integral `mo` or script `mi` token. Unicode characters and mathematical size variants
-are preserved. The demo applies these families automatically when their feature switches are on.
+The Latin subset keeps letters such as `ą`, `ģ` and `ệ` with their base
+letters and combining marks. You can type the marks separately or use
+the precomposed letters with any of the seven sets.
 
-The same stylesheet supplies the seven Greek adapter families. For a script Greek token:
+Browsers can lose a kerning adjustment between characters from different
+subset files. Use the complete family for a word or expression that
+crosses ranges, such as `<span class="mixed">₣]</span>` or
+`<span class="mixed">𝒵∥</span>`. This loads a larger font. Apply the class
+to the whole run so its characters can share one kerning table. For a
+short span, `word-break: keep-all` also preserves spacing across marks
+such as the dash in `€–€` in WebKit.
+
+A browser can select large operators or remap a mathematical alphabet
+before applying OpenType substitutions. Use the companion families
+for those tokens. The [demo](index.html) applies them automatically.
+Use `mathvariant="normal"` with Greek to preserve the original character.
 
 ```html
 <math><mi class="greek-script" mathvariant="normal">Ααἄ</mi></math>
 ```
-```css
-math mi.greek-script { font-family: "Anodyne Greek Script", "Anodyne Math"; }
-```
 
-`mathvariant="normal"` keeps the browser from remapping the original Greek before the adapter
-selects its drawings. The demo also routes Greek inside `\mathcal`, `\mathscr`, `\mathfrak`,
-`\mathbb` and `\mathtt`; bold script and fraktur have their own families.
+## TeX use
 
-**On a computer**, install the four files in `fonts/static/` (or the two variable ones, if your
-apps handle variable fonts).
-
-**In LaTeX** (LuaLaTeX or XeLaTeX), with the static files installed or next to the document:
+Install the four static faces and compile the [one-page example](sources/specimen/Anodyne-example.tex)
+with LuaLaTeX or XeLaTeX. It sets all seven alphabets. If the document uses
+`amsmath`, load it before `unicode-math`. Set the calligraphic range
+after the bold version to use `\symcal` for Chancery alongside
+`\symscr` for Script.
 
 ```latex
 \usepackage{unicode-math}
 \setmainfont{Anodyne}
 \setsansfont{Anodyne}
-\setmathfont{Anodyne}
-\setmathfont{Anodyne Bold}[version=bold]
-\setmathfont{Anodyne}[range=\mathcal, StylisticSet=1]
+\setmathfont{Anodyne}[Kerning=Off]
+\setmathfont{Anodyne Bold}[version=bold,Kerning=Off]
+\setmathfont{Anodyne}[range=cal,StylisticSet=1,Kerning=Off]
 ```
 
-As with Lisnoti: load `amsmath` before these lines, and keep the `\mathcal` line after the bold one.
-LuaLaTeX also sets the variable font by axis, for any weight, width and grade, e.g.
-`\fontspec{Anodyne}[RawFeature={axis={wght=550,wdth=75,GRAD=50}}]` with the variable file installed
-under its own name. Anodyne is a large font for LuaTeX: caching each face the first time takes about
-0.8 GB, so a first run that loads all of them at once needs a few GB.
+In a line of text, `{\addfontfeatures{StylisticSet=10}ABC abc · ΑΒΓ αβγ}`
+sets both alphabets in Fraktur. The braces keep the selection local.
+Numbers 8 through 14 correspond to the seven hands in the table above.
 
-For upright integrals and slanted inequalities together:
-
-```latex
-\setmathfont{Anodyne}[StylisticSet={2,3}]
-```
-
-To assign the Greek letters a roundhand family, explicitly select their Unicode ranges:
+Use `\setmathfont{Anodyne}[StylisticSet={2,3}]` for upright integrals
+and slanted inequalities. To select a Greek hand, specify the ranges.
 
 ```latex
 \setmathfont{Anodyne}[
@@ -277,135 +364,119 @@ To assign the Greek letters a roundhand family, explicitly select their Unicode 
 % $\alpha+\Gamma+\acute{\alpha}+\ddot{\iota}$
 ```
 
-Choose sets 9–14 for the other Greek families. Use structured math accents such as
-`\acute{\alpha}`: `unicode-math` does not automatically assign mathcodes to every precomposed
-accented Greek literal. Text shaping and the browser adapters support the 303 Greek characters
-directly, including NFC and decomposed accents.
+Use sets 9–14 for the other hands. Structured accents such as
+`\acute{\alpha}` work where `unicode-math` has no mathcode for a
+precomposed Greek literal. For a particular axis combination, pass
+the file produced by `make instance` to `\setmathfont{path/to/font.ttf}`.
 
-### Weight, width and grade in maths
+With several math versions, LuaLaTeX can spend substantial memory
+copying text kerning into every formula size. The [full specimen](sources/specimen/math.tex)
+uses `Renderer=HarfBuzz` for text and `Kerning=Off` on each
+`\setmathfont` line. The math engine still uses Anodyne’s MATH table
+for accent positions, corrections and larger constructions.
 
-The mathematical alphabets, operators, radicals, accents, delimiter variants and assembly glyphs
-all vary. Accent attachments, italic corrections and mathematical rule thicknesses carry variable
-MATH records. Positioning follows weight and width; grade preserves shaped text advances.
-An engine can still adjust a formula’s layout when its math corrections or ink bounds change.
+## Build and edit
 
-![Mathematical outlines at different weights, widths and grades](images/math-variations.svg)
-
-Some MATH fields, including stretchy-glyph variant measurements and assembly advances, are plain
-integers without variation records. Direct variable math therefore depends on the layout engine,
-especially for very large constructions. For reliable final geometry in TeX and desktop apps,
-export a static math face at any supported axis location:
+[Build instructions](sources/README.md) · [Drawing system](sources/heros/README.md) · [Validation](sources/QA-NOTES.md)
 
 ```sh
-make instance AXES='--weight 550 --width 75 --grade 50'
-# Prints the output path and unique font family name.
+make drawings STYLE=Roman DRAW="--hand script --packed"
+make drawing-diff STYLE=Roman
+# After editing, record the changed glyphs.
+make apply-drawings STYLE=Roman
+make build
+make check FONTS=build/dist/fonts
+make catalog FONTS=build/dist/fonts
 ```
 
-This resolves variable layout values and recalculates variant and assembly measurements from
-the final outlines. It preserves MATH and all stylistic choices. Pass `--italic` for an italic
-face, or `--output path/to/font.ttf` for a chosen destination. In LaTeX, load the resulting file
-with `\setmathfont{path/to/font.ttf}`.
+The export reads the final quadratic masters from the current variable
+font. A single glyph, a whole alphabet or the entire designspace can
+be opened in a UFO editor. See the [editing guide](review/README.md#edit-a-drawing)
+for project paths and grade constraints. `make build` writes to
+`build/dist/`. `make release` updates the font files in this checkout.
 
-## How it is built
+| Archive command | Contents in `build/dist/` |
+| --- | --- |
+| `make desktop` | Installable sets, two comparison posters, the design proof, master book and editable SVG, TeX and office specimens |
+| `make alphabets` | Two editable Designspace projects with a UFOZ per master and a selection from every alphabet |
+| `make compare-alphabets` | A stand-alone HTML comparison with both versions of the seven alphabets embedded |
+| `make studies` | Interactive comparisons for the website and an offline companion to the glyph viewer |
+| `make heros-proof` | Regenerate all 7,192 overlays in the [Heros viewer](review/heros.html) |
+| `make lowercase-proof` | An eight-page proof against the original TeX Gyre Heros cuts |
+| `make offline-review` | The interactive glyph review, with both releases and all linked sources in one HTML file |
+| `make package` | Staged fonts, demo, glyph viewer, drawing tools and matching validation reports |
+| `make sources` | Prepared source files, generators, licences, demo and tests |
 
-The canonical build lives in this repository. `sources/source-lock.json` pins upstream commits,
-font files, licenses and SHA-256 hashes; `requirements.lock` pins the compiler dependencies.
-Downloads use atomic writes and cached files are verified. `SOURCE_DATE_EPOCH` controls timestamps.
-
-Preparation normalizes Lisnoti Regular/Bold into compatible drawings once, combines them with
-Noto’s weight/width designs and positioning, and writes 24 standard UFO 3 masters per style with
-a designspace. UFOZ archives keep the complete source set compact. Layout and MATH tables are
-editable TTX sidecars inside each master. Compilation reads these saved sources through ufo2ft,
-the compiler used by fontmake, and varLib; it does not repeat contour matching.
-
-The Thin, Black and condensed Lisnoti additions are **compatible bootstrap drawings**, with
-bounded extrapolation and synthetic condensed forms. They are editable starting points, not a
-claim that every symbol has been independently drawn and optically reviewed. Reviewed source
-replacements belong in `sources/overrides/`; `sources/master-plan.json` documents the source layout.
-
-```sh
-make setup                          # Python 3.12+ and python3-venv required
-make prepare                        # verify inputs; prepare compatible sources once
-make build                          # compile sources into build/dist/
-make release                        # also update this checkout’s fonts/ distribution
-make check                          # regression tests and OpenType sanitizer
-make qa                             # also run the FontBakery release policy
-make sources                        # archive the complete editable sources
-make package                        # build and zip the font distribution
-```
-
-`make check` requires the system `opentype-sanitizer` package. FontBakery checks static and variable
-installation cohorts separately; its release policy and the two inherited Italic diagnostics are
-recorded in `sources/qa-policy.json`, with unfiltered reports retained in `build/fontbakery/`.
-Formula proofs additionally require
-LuaLaTeX, unicode-math, standalone and Poppler (Ubuntu packages `texlive-luatex`,
-`texlive-latex-extra`, `texlive-fonts-recommended`, `poppler-utils`):
-
-```sh
-build/venv/bin/python sources/proof.py
-```
-
-To regenerate the published full formula image, Greek alphabet sheet and text specimens:
-
-```sh
-make qa-setup
-make specimen
-```
-
-The full formula source is [sources/specimen/math.tex](sources/specimen/math.tex).
-[render_specimen.py](sources/render_specimen.py) typesets it to PNG, outlined SVG and PDF;
-[render_greek_specimen.py](sources/render_greek_specimen.py) and
-[render_text_specimen.py](sources/render_text_specimen.py) draw shaped glyphs directly from
-the variable font. The renderers record font hashes and normalize PDF dates to
-`SOURCE_DATE_EPOCH`. The Greek renderer also accepts `--weight`, `--width` and `--grade`
-for independent proofs of an axis location. These image commands use the QA environment's
-CairoSVG dependency in addition to the TeX/Poppler tools above.
-
-The proof command produces six PDFs and PNGs spanning the axes, plus outline comparisons of the
-new features. It fails on missing formula glyphs. `sources/check.py` checks all packaged fonts,
-grade invariance of glyph and shaped-text advances, representative outline winding at axis
-corners, variable math measurements and construction references.
-
-To edit masters, run `make edit`, open the unpacked UFOs/designspaces in a font editor, then
-`make build`. Unpacked sources take precedence over their UFOZ archives. Preparation preserves
-current source edits and refuses to overwrite unpacked UFOs when generator inputs change. Keep
-intentional replacement glyphs in tracked override UFOs so they survive future preparation.
-Compiled styles are cached by source, override, compiler and dependency hashes; a changed or
-corrupted output is rebuilt. `make sources` includes the complete prepared masters, tests and
-demo assets so the source release can be rebuilt and checked independently.
-
-OverLyX should consume release artifacts from this repository. The legacy `build.py --repo`
-adapter still emits the web/TeX layout it expects, using the same canonical subset definitions.
+`make desktop` and `make alphabets` read the current `fonts/`. Use
+`FONTS=build/dist/fonts` to package a staged build. Both projects in
+the alphabet archive are checked against the originating variable files.
 
 ## Demo development
 
-The demo compares up to four fonts at a shared sample size, with search and filters for script,
-integral and other mathematical capabilities. Its Anodyne playground accepts editable TeX and
-renders native MathML, with live weight, width, grade and stylistic choices. A self-hosted,
-input-only MathJax bundle parses TeX; Anodyne supplies the displayed glyphs and MATH layout data.
+The browser demo compares up to four fonts at a shared size. A local
+MathJax input bundle converts TeX to native MathML. Anodyne supplies the
+outlines and math layout data. No runtime font service is required.
+
+The tester starts at the 14 pt text master. Its default samples use the
+same static fonts as the desktop package. Choose **Auto** to match the
+optical size to the sample, or select a master in the alphabet panel.
+Changing axes loads the complete variable font for that slant. When
+hosting the demo, keep the static, variable and both webfont directories
+together under `fonts/`. Keep `assets/anodyne-ui.woff2` alongside the
+other files in `assets/`. This small font supplies headings and controls
+so the title can render before the full alphabets load.
 
 ```sh
 npm ci
-npm run build:tex                   # rebuild the pinned TeX input bundle
+npm run build:tex
 npx playwright install chromium
-npm run test:browser                # comparison controls and mobile layout
-npm run test:math-browser           # actual rendered feature changes and TeX editing
+npm run test:browser
+npm run test:webfonts
+npm run test:math-browser
+npm run test:greek-converter
+npm run test:greek-browser
+npm run test:review
 ```
 
-Browser QA serves the checkout locally. The parser and its license notices are committed, so
-the published demo needs no third-party runtime script or font service.
+`test:webfonts` compares the browser’s text and math letters to the
+static desktop fonts. It also checks the TrueType fallback. To repeat
+the comparisons with WebKit or Firefox, run `npx playwright install webkit firefox`,
+then `npm run test:webkit` and `npm run test:firefox`.
 
-## Licence
+For a complete pass through the alphabet controls, run `make verify-demo`
+in Chromium. Add `DEMO_BROWSER=webkit` or `DEMO_BROWSER=firefox` to
+choose another installed browser. Each pass
+selects all 144 masters at three script levels, measures each letter and
+each line, and compares them with HarfBuzz. It tests the files served
+from this checkout and writes a report under `build/review/`.
+
+## Sources and licence
+
+Anodyne began with Tim Gordon’s [Lisnoti](https://github.com/Lisnoti/Lisnoti),
+based on [Noto Sans and Noto Sans Math](https://fonts.google.com/noto).
+Lisnoti contributed the text and math repertoire, layout and distinctions
+for technical writing. Its math layout builds on Khaled Hosny’s work.
+Anodyne uses the text proportions of
+[TeX Gyre Heros](https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros)
+and a new four-axis drawing system. The inputs are Lisnoti 2.006, Noto
+Sans 2.015, Noto Sans Math 3.000 and TeX Gyre Heros 2.004. Pinned upstream
+versions and checksums are in [source-lock.json](sources/source-lock.json).
 
 Anodyne is distributed under the SIL Open Font License 1.1 ([OFL.txt](OFL.txt)).
-GUST vice president Jerzy Ludwichowski confirmed that Anodyne may distribute its
-adaptation of TeX Gyre Heros 2.004, combined with Lisnoti and Noto, under OFL 1.1.
-“Lisnoti” is a Reserved Font Name. Anodyne reserves no name.
+[The project records permission from GUST vice president Jerzy Ludwichowski](https://github.com/japhba/anodyne/commit/8890c7ff95c21e637be03a0e44ce1fa29dbab012)
+to distribute the adaptation of TeX Gyre Heros 2.004, combined with
+Lisnoti and Noto, under OFL 1.1. “Lisnoti” and “Source” are Reserved
+Font Names of upstream projects. Anodyne reserves no name. The desktop
+and web fonts include the copyright notices and licence text.
 
 The unmodified TeX Gyre Heros 2.004 originals in `sources/heros/texgyreheros/`
 retain their [GUST Font License](sources/heros/texgyreheros/GUST-FONT-LICENSE.txt)
-and original copyright notices. The [Heros build notes](sources/heros/README.md)
-document how Anodyne adapts them.
+and original copyright notices. The [Heros source list](sources/heros/texgyreheros/README.md)
+points to the complete distribution. The [build notes](sources/heros/README.md)
+document how Anodyne adapts the designs.
 
-Version 0.700, built from Anodyne 0.600's compiled fonts (Lisnoti 2.006, commit `6642e5b`; Noto Sans
-2.015; Noto Sans Math 3.000) and TeX Gyre Heros 2.004.
+The site ships a local MathJax bundle with its [Apache 2.0 licence](assets/vendor/MathJax-LICENSE.txt)
+and [notices](assets/vendor/MathJax-NOTICE.txt), plus the [Unicode licence](assets/vendor/Unicode-LICENSE.txt).
+The [formula specimen](sources/specimen/math.tex) credits Henri Menke’s
+[original example](https://tex.stackexchange.com/q/425098) and identifies
+the adaptation under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

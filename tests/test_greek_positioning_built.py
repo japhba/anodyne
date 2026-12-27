@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'sources'))
 from check import harfbuzz_font
 from greek_positioning import GREEK_FEATURES
+from greekstyles import CODEPOINTS
+import unicodedata2 as ud
 
 FONTS = Path(os.environ.get('ANODYNE_FONTS', ROOT / 'fonts'))
 
@@ -53,6 +55,11 @@ class BuiltGreekPositioningTests(unittest.TestCase):
         self.assertEqual(len(files), 14)
         for path in files:
             font = harfbuzz_font(path)
+            # A Greek MathML fallback must not claim neighbouring Latin text.
+            ordinary = set(CODEPOINTS)
+            aliases = set(range(0x1D6A8, 0x1D7CC)) | set(range(0x213C, 0x2140))
+            letters = {cp for cp in font.face.unicodes if not ud.category(chr(cp)).startswith('M')}
+            self.assertEqual(letters, ordinary | aliases, path.name)
             for weight, width, grade in [(400, 100, 0), (800, 75, 100)]:
                 font.set_variations({'wght': weight, 'wdth': width, 'GRAD': grade})
                 for mark in '\u0302\u0323':

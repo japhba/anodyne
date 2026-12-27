@@ -23,6 +23,34 @@ def compact_instance_names(font):
             record.string = text.encode(record.getEncoding())
 
 
+def finish_names(font):
+    """Keep live OpenType labels and remove duplicate Macintosh records.
+
+    Some upstream labels are shadowed by the axes and features rebuilt
+    here. Visit feature parameters directly. Traversing the entire GPOS
+    pair matrix just to identify references to name IDs is very expensive.
+    """
+    from fontTools.ttLib.tables._n_a_m_e import NameRecordVisitor
+
+    refs = NameRecordVisitor()
+    for tag in ('STAT', 'fvar', 'CPAL'):
+        if tag in font:
+            refs.visit(font[tag])
+    for tag in ('GSUB', 'GPOS'):
+        if tag in font:
+            layout = font[tag].table
+            refs.visit(layout.FeatureList)
+            if variations := getattr(layout, 'FeatureVariations', None):
+                refs.visit(variations)
+    names = font['name']
+    live = [r for r in names.names if r.nameID < 256 or r.nameID in refs.seen]
+    unicode_labels = {(r.nameID, r.toUnicode()) for r in live if r.isUnicode()}
+    for rec in live:
+        if rec.platformID == 1 and (rec.nameID, rec.toUnicode()) not in unicode_labels:
+            raise ValueError(f'No Unicode name for Macintosh label {rec.nameID}')
+    names.names = [r for r in live if r.platformID != 1]
+
+
 def variation_bounds(font):
     """Conservative glyph envelope over the supported variation space.
 
@@ -118,7 +146,7 @@ def finalize_metrics(font, clip_bounds=None, reset_clip=False):
                 setattr(os2, attribute, glyph.yMax)
 
 
-def static_stat(font, weight, width=100, grade=0, italic=False):
+def static_stat(font, weight, width=100, grade=0, italic=False, opsz=None):
     weights = {100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular',
                500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black'}
     widths = {62.5: 'XCond', 75: 'Cond', 87.5: 'SCond', 100: 'Normal'}
@@ -129,5 +157,13 @@ def static_stat(font, weight, width=100, grade=0, italic=False):
         ('GRAD', 'Grade', grade, 'Normal' if grade == 0 else f'Grade {grade:g}', 0),
         ('ital', 'Italic', int(italic), 'Italic' if italic else 'Roman', 0),
     ):
-        axes.append(dict(tag=tag, name=name, values=[dict(value=value, name=label, flags=2 if value == normal else 0)]))
-    buildStatTable(font, axes, elidedFallbackName='Regular')
+        record = dict(value=value, name=label, flags=2 if value == normal else 0)
+        if tag == 'ital' and not italic:
+            record['linkedValue'] = 1
+        axes.append(dict(tag=tag, name=name, values=[record]))
+    if opsz is not None:
+        label = {6: 'Caption', 14: 'Text', 72: 'Display'}.get(opsz, f'{opsz:g}pt')
+        axes.insert(3, dict(tag='opsz', name='Optical Size',
+                            values=[dict(value=opsz, name=label, flags=2 if opsz == 14 else 0)]))
+    buildStatTable(font, axes, elidedFallbackName='Regular', macNames=False)
+    finish_names(font)

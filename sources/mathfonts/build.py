@@ -75,7 +75,7 @@ FONTS = [
     dict(id='anodyne', name='Anodyne', group='sans',
          math='fonts/static/Anodyne-Regular.ttf', text='fonts/static/Anodyne-Regular.ttf', text_name='Anodyne',
          bold=['Anodyne-Bold.ttf'], home='https://github.com/japhba/anodyne',
-         note='TeX Gyre Heros letterforms with Lisnoti’s maths, variable weight, width, grade and optical size, and formulas at Computer Modern’s proportions. All four static faces have an OpenType MATH table.'),
+         note='The text follows the proportions of TeX Gyre Heros. Seven alternative alphabets cover Latin and Greek, with two extra optical drawings for indices. Each slant has 72 masters and all four static faces have an OpenType MATH table.'),
     dict(id='lisnoti', name='Lisnoti', group='sans', answer=A2,
          math=ctan('fonts/lisnoti/Lisnoti-Regular.ttf'), text=ctan('fonts/lisnoti/Lisnoti-Regular.ttf'), text_name='Lisnoti',
          bold=['Lisnoti-Bold.ttf'], home='https://ctan.org/pkg/lisnoti',
@@ -416,6 +416,35 @@ def describe(cps):
     return top[0]
 
 
+def anodyne_examples(tag, gsub, cmap, mapping):
+    """Choose comparable letters and include choices that need an earlier feature."""
+    if tag == 'cv05':
+        # The encoded Eng has three alternatives in one AlternateSubst lookup.
+        cp = ord('Ŋ')
+        letter = cmap[cp]
+        for rec in gsub.FeatureList.FeatureRecord:
+            if rec.FeatureTag == tag:
+                for i in rec.Feature.LookupListIndex:
+                    for kind, table in unwrap(gsub.LookupList.Lookup[i]):
+                        if kind == 3 and letter in table.alternates:
+                            return [(cp, letter, a) for a in table.alternates[letter]]
+    if tag == 'ss06':
+        # The ordinary small caps are not in the cmap. Preserve the count
+        # of direct substitutions, but show smcp together with smcp+ss06.
+        caps = feature_mapping(gsub, 'smcp')[0]
+        names = [(cp, caps[cmap[cp]]) for cp in map(ord, 'ἄέἦῖὑῴ')]
+        return [(cp, base, mapping[base]) for cp, base in names]
+    if tag == 'ss01' or tag in ('ss08', 'ss09', 'ss10', 'ss11', 'ss12', 'ss13', 'ss14'):
+        if tag == 'ss01':
+            chars = '𝒜ℋ𝒬𝒶ℊ𝓌'
+        elif tag in ('ss12', 'ss13'):
+            chars = 'Ag7Δβἄ'
+        else:
+            chars = 'ACgΔβἄ'
+        return [(cp, cmap[cp], mapping[cmap[cp]]) for cp in map(ord, chars)]
+    return None
+
+
 def analyse(font):
     from fontTools.ttLib import TTFont
     path = local_or_cached(font['math'], font['id'])
@@ -480,11 +509,14 @@ def analyse(font):
                 nid = getattr(params, 'UINameID', None) or getattr(params, 'FeatUILabelNameID', None)
                 if nid:
                     label = name_of(f, nid)
-            shown = pick(cps)
+            shown = anodyne_examples(tag, gsub, cmap, mapping) if font['id'] == 'anodyne' else None
+            if shown is None:
+                shown = [(cp, cmap[cp], cps[cp]) for cp in pick(cps)]
             sets.append(dict(
                 tag=tag, name=label, changes=len(cps), unencoded=len(mapping) - len(cps), contextual_subtables=other,
                 kinds=describe(cps),
-                shown=[dict(char=chr(cp), cp=f'U+{cp:04X}', glyph=cmap[cp], alt=cps[cp], gid=gid[cmap[cp]], alt_gid=gid[cps[cp]]) for cp in shown],
+                shown=[dict(char=chr(cp), cp=f'U+{cp:04X}', glyph=g, alt=a, gid=gid[g], alt_gid=gid[a])
+                       for cp, g, a in shown],
             ))
     info['gsub_features'] = feats
     info['ssty'] = ssty
@@ -570,6 +602,8 @@ def tex_source(font, info, fallback):
         if i == 0:
             lines.append(r'\vspace{-2pt}')
     lines += [r'\end{minipage}', r'\end{mfpage}']
+    # The Eng descender and Greek marks can reach into the facing row.
+    row_break = r'\\[3pt]' if font['id'] == 'anodyne' else r'\\'
     for s in info['sets']:
         if not s['shown']:
             continue
@@ -577,8 +611,8 @@ def tex_source(font, info, fallback):
         top = ' & '.join(r'\G{%d}' % x['gid'] for x in s['shown'])
         bot = ' & '.join(r'\G{%d}' % x['alt_gid'] for x in s['shown'])
         lines.append(r'\begin{mfpage}\strip\setlength\tabcolsep{3.5pt}\renewcommand\arraystretch{1.15}'
-                     r'\begin{tabular}{@{}*{%d}{c}@{}}\color[HTML]{8C8C8C}%s\\ %s\end{tabular}\end{mfpage}'
-                     % (cols, top.replace(' & ', r' & \color[HTML]{8C8C8C}'), bot))
+                     r'\begin{tabular}{@{}*{%d}{c}@{}}\color[HTML]{8C8C8C}%s%s %s\end{tabular}\end{mfpage}'
+                     % (cols, top.replace(' & ', r' & \color[HTML]{8C8C8C}'), row_break, bot))
     lines.append(r'\end{document}')
     return '\n'.join(lines) + '\n'
 
@@ -1057,8 +1091,18 @@ def panel(font, info):
         for s in sets:
             label = s['name'] or s['kinds']
             chars = ''.join(x['char'] for x in s['shown'])
+            summary = (f'{s["tag"]} changes {s["changes"]} character{"" if s["changes"] == 1 else "s"}'
+                       f'; shown: {chars}, default above, alternate below')
+            if first and 'ss08' <= s['tag'] <= 'ss14':
+                summary = f'{s["tag"]} on {chars}. Ordinary letters above, {label} below.'
+            if first and s['tag'] == 'cv05':
+                label = 'Eng forms 1, 2 and 3'
+                summary = 'Capital Eng above its three cv05 alternates in order'
+            if first and s['tag'] == 'ss06':
+                label = 'Accents with smcp'
+                summary = f'Greek small capitals above, accents restored with ss06 below for {chars}'
             out.append(f'<figure><img src="{s["image"]["file"]}" width="{s["image"]["w"]}" height="{s["image"]["h"]}" loading="lazy" '
-                       f'alt="{esc(s["tag"])} changes {s["changes"]} character{"" if s["changes"] == 1 else "s"}; shown: {esc(chars)}, default above, alternate below">'
+                       f'alt="{esc(summary)}">'
                        f'<figcaption><code>{s["tag"]}</code> {esc(label)}</figcaption></figure>')
         out.append('</div>')
     elif info['sets']:

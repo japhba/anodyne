@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph review · Anodyne</title>
+<meta name="description" content="Inspect the drawings for Anodyne. Compare the old and new outlines, follow each curve and test all four axes.">
+<link rel="stylesheet" href="../fonts/webfonts/anodyne.css">
+<link rel="stylesheet" href="review.css">
+<script defer src="outlines.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="../index.html">Anodyne</a>
+  <h1>Glyph review</h1>
+  <span id="version"></span>
+  <nav aria-label="Proofs"><a href="../images/Anodyne-proof.pdf">Specimen</a>
+    <a href="../index.html">Try the font</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></nav>
+</header>
+<noscript>Enable JavaScript to inspect the curves. The <a href="Roman.tsv">Roman</a> and <a href="Italic.tsv">Italic</a> measurements are available as tables.</noscript>
+<div id="status" role="status">Opening the review…</div>
+<main id="proof" hidden>
+  <aside id="collection" aria-label="Glyph finder">
+    <div class="tabs" role="group" aria-label="Face">
+      <button type="button" id="Roman" aria-pressed="true">Roman</button>
+      <button type="button" id="Italic" aria-pressed="false">Italic</button>
+    </div>
+    <input id="query" type="search" autocapitalize="off" autocomplete="off" spellcheck="false"
+           placeholder="Letter, name, U+ code, #ID or note" aria-label="Search glyphs and notes">
+    <div class="filters">
+      <select id="group" aria-label="Alphabet or drawing family"></select>
+      <select id="feature" aria-label="OpenType feature"></select>
+      <select id="focus" aria-label="Review findings">
+        <option value="">All findings</option>
+        <option value="new">New glyphs</option>
+        <option value="encoded">Encoded glyphs</option>
+        <option value="unencoded">Unencoded glyphs</option>
+        <option value="composite">Composite letters</option>
+        <option value="used">Used as components</option>
+        <option value="named">By name only</option>
+        <option value="old">All flags in 0.700</option>
+        <option value="counter">Lost counters in 0.700</option>
+        <option value="join">Changed joins in 0.700</option>
+        <option value="flag">Current flags</option>
+      </select>
+    </div>
+    <div class="tabs sizes" role="group" aria-label="Math size">
+      <button type="button" data-size="" aria-pressed="false">All sizes</button>
+      <button type="button" data-size="0" aria-pressed="true">Base</button>
+      <button type="button" data-size="1" aria-pressed="false">Script</button>
+      <button type="button" data-size="2" aria-pressed="false">Script 2</button>
+    </div>
+    <div class="line"><span id="total" aria-live="polite"></span><button id="all" type="button">Clear filters</button></div>
+    <div id="grid" aria-label="Matching glyphs"></div>
+    <div class="pages">
+      <button id="pageBack" aria-label="Previous page" type="button">←</button>
+      <span id="pages"></span>
+      <button id="pageNext" aria-label="Next page" type="button">→</button>
+    </div>
+  </aside>
+  <p id="empty" hidden>No drawings match these filters. Try another form or clear the filters.</p>
+  <article id="detail">
+    <div class="eyebrow"><span id="hand"></span><span id="access"></span></div>
+    <div class="title">
+      <h2 id="name"></h2>
+      <div class="step"><button id="prev" type="button" aria-label="Previous glyph">←</button>
+        <button id="next" type="button" aria-label="Next glyph">→</button></div>
+    </div>
+    <div class="line subline"><span id="codes"></span><button id="related" type="button"></button></div>
+    <section id="stage" aria-label="Comparison">
+      <div id="charts">
+        <figure id="old">
+          <figcaption><b>0.700</b><span id="previousLabel"></span></figcaption>
+          <div class="drawing" id="before"></div>
+          <div class="measure" id="oldWidth"></div>
+        </figure>
+        <figure id="now">
+          <figcaption><b id="newLabel"></b><span id="instance"></span></figcaption>
+          <div class="drawing" id="after"></div>
+          <div class="measure" id="width"></div>
+        </figure>
+      </div>
+      <div id="tools">
+        <label><input id="overlay" type="checkbox">Overlay</label>
+        <label><input id="points" type="checkbox">Points</label>
+        <label><input id="guides" type="checkbox" checked>Guides</label>
+        <label><input id="match" type="checkbox" checked>Match 0.700 axes</label>
+        <button id="copy" type="button">Copy link</button>
+        <input id="link" type="text" readonly hidden aria-label="Link to this drawing">
+      </div>
+    </section>
+    <section id="axisPanel" aria-label="Variations">
+      <div class="line">
+        <select id="preset" aria-label="Master or intermediate location"></select>
+        <button id="reset" type="button">Reset axes</button>
+      </div>
+      <div id="axes">
+        <label>Weight <input type="range" id="wght" min="100" max="900" step="1" value="400"><output for="wght"></output></label>
+        <label>Width <input type="range" id="wdth" min="62.5" max="100" step="0.25" value="100"><output for="wdth"></output></label>
+        <label>Grade <input type="range" id="GRAD" min="-100" max="150" step="1" value="0"><output for="GRAD"></output></label>
+        <label>Optical size <input type="range" id="opsz" min="6" max="72" step="1" value="14"><output for="opsz"></output></label>
+      </div>
+      <p class="hint" id="download" role="status"></p>
+    </section>
+    <details id="masters">
+      <summary>Compare all 72 masters</summary>
+      <div class="matrixHead">
+        <h3 id="matrixTitle"></h3>
+        <button id="printMasters" type="button" disabled>Print this sheet</button>
+      </div>
+      <p class="hint">Weight runs across each group and grade runs down. All drawings share a scale.
+        Select a drawing for a closer look. Opening this sheet reads the variable font.</p>
+      <p id="matrixStatus" role="status"></p>
+      <div id="matrix" aria-label="Master drawings"></div>
+      <section id="matrixNote" aria-label="Drawing note for print"></section>
+    </details>
+    <section class="study">
+      <div>
+        <h3>Drawing notes</h3>
+        <div id="text"></div>
+        <div id="parts"></div>
+        <details id="editing">
+          <summary>Export editable masters</summary>
+          <p>Run a command in the Anodyne source folder, then open the resulting designspace in a UFO editor. Both options include all 72 masters and the required components.</p>
+          <div id="alias" hidden>
+            <strong>Original drawing name</strong>
+            <code id="sourceGlyph"></code>
+          </div>
+          <strong>This glyph</strong>
+          <code id="exportGlyph"></code>
+          <strong id="exportHandTitle"></strong>
+          <code id="exportHand"></code>
+          <a href="README.md">Editing and review instructions</a>
+        </details>
+      </div>
+      <div>
+        <h3 id="checkTitle">Across the design space</h3>
+        <table id="readings">
+          <thead><tr><th>Measurement</th><th>0.700</th><th id="currentVersion"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <details id="extremes">
+          <summary>Inspect extreme settings</summary>
+          <p class="hint">Each button opens the first matching setting from the scan. The numbers are weight, width, grade and optical size.</p>
+          <div id="locations" class="locationList"></div>
+        </details>
+        <p id="flags"></p>
+        <div id="older" hidden>
+          <h4>Inspect a change in 0.700</h4>
+          <p class="hint">Each row counts the affected settings. Select one to compare both versions at the first example.</p>
+          <div id="olderLocations" class="locationList"></div>
+        </div>
+        <p class="hint" id="small"></p>
+      </div>
+    </section>
+  </article>
+</main>
+<dialog id="sourceReader" aria-labelledby="sourcePath">
+  <div class="sourceHead">
+    <strong id="sourcePath"></strong>
+    <a id="rawSource" download>Save file</a>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+  <p id="sourceInfo" class="hint" role="status"></p>
+  <pre id="sourceLines" tabindex="0" aria-label="Source file"></pre>
+</dialog>
+<footer>
+  <details>
+    <summary>How to read this proof</summary>
+    <p>Use the alphabet and feature menus to find a drawing, or enter a character, a production or source name such as <code>uni03B1.ss10</code>, a code such as <code>U+03B1</code> or a glyph ID such as <code>#38</code>. Clear filters to see the whole face. Arrow keys move between results. Press / to search.</p>
+    <p>Both drawings use the same scale. By default both versions follow the sliders. Turn off <strong>Match 0.700 axes</strong> to keep the earlier drawing at Regular or Italic. In an overlay the reference is orange. Guides show the baseline, the default x-height and cap height, the origin and the advance. Squares are on-curve points and circles are control points. The letter grid shows default drawings.</p>
+    <p>The main view reads the quadratic outlines straight from the TrueType files by glyph ID. It works for letters, marks, alternates, math variants, extenders and spaces. This view isolates each drawing. Use the main specimen to check shaping, spacing and accents in a line.</p>
+    <p>Measurements are in units of 1/1000 em. Ink is the filled area at the default setting in square units. Advance ranges, islands of ink and enclosed white spaces include all 72 masters and 18 interpolations. The count excludes areas of 25 square units or less. A change across settings is a reason to inspect a drawing. It can also be deliberate. Baseline comparisons use the original drawing names within each face. If a new glyph has taken over a character code, the previous drawing is labelled with its old name.</p>
+  </details>
+  <div class="downloads"><a id="sheet" href="Roman.tsv">Glyph data</a><a href="Notes.tsv">Design notes</a>
+    <a href="summary.json">Sample coordinates</a><a href="studies.html">Master studies</a><a href="heros.html">Heros overlays</a>
+    <a href="../images/Anodyne-lowercase.pdf">Lowercase PDF</a><a href="../images/Anodyne-proof.pdf">Print proof</a><a href="../OFL.txt">Licence</a></div>
+</footer>
+</body>
+</html>

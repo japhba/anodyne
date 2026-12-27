@@ -1,4 +1,4 @@
-"""Version 0.700: TeX Gyre Heros' letters, the optical-size axis and the told-apart set."""
+"""Heros text proportions, the optical-size axis and the told-apart set."""
 import os
 from pathlib import Path
 import unittest
@@ -41,11 +41,21 @@ class HerosReleaseTests(unittest.TestCase):
                 axes = {a.axisTag: (a.minValue, a.defaultValue, a.maxValue) for a in font['fvar'].axes}
                 self.assertEqual(axes['opsz'], (6, 14, 72))
                 self.assertEqual(set(axes), {'wght', 'wdth', 'GRAD', 'opsz'})
-                self.assertIn('opsz', [r.AxisTag for r in font['STAT'].table.DesignAxisRecord.Axis])
+                stat = font['STAT'].table
+                design = stat.DesignAxisRecord.Axis
+                self.assertEqual([r.AxisTag for r in design], ['wght', 'wdth', 'GRAD', 'opsz', 'ital'])
+                self.assertEqual([r.AxisOrdering for r in design], list(range(5)))
+                values = stat.AxisValueArray.AxisValue
+                self.assertEqual([r.Value for r in values if r.AxisIndex == 3], [6, 14, 72])
+                slant, = [r for r in values if r.AxisIndex == 4]
+                self.assertEqual(slant.Value, int(italic))
+                if not italic:
+                    self.assertEqual(slant.LinkedValue, 1)
+                    self.assertTrue(slant.Flags & 2)
                 for inst in font['fvar'].instances:
                     self.assertEqual(inst.coordinates['opsz'], 14)
 
-    def test_default_letters_are_heros_regular(self):
+    def test_default_letters_keep_heros_bounds_and_spacing(self):
         for italic, heros in ((False, 'texgyreheros-regular.otf'), (True, 'texgyreheros-italic.otf')):
             with TTFont(FONTS / 'variable' / VF[italic]) as font, TTFont(HEROS / heros) as ref:
                 gs, rs = font.getGlyphSet(location={}), ref.getGlyphSet()

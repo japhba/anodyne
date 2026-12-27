@@ -20,6 +20,7 @@ class SourceMigrationTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.root = Path(self.directory.name)
         (self.root / 'sources/overrides').mkdir(parents=True)
+        (self.root / 'OFL.txt').write_text('Original notices\n')
         (self.root / 'sources/build.py').write_text('changed generator\n')
         self.original, self.candidate = self.root / 'original', self.root / 'candidate'
         for folder in (self.original, self.candidate):

@@ -19,6 +19,7 @@ class CompileCacheTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.root = Path(self.directory.name)
         (self.root / 'sources/overrides').mkdir(parents=True)
+        (self.root / 'OFL.txt').write_text('Original notices\n')
         for name in pipeline.COMPILER_MODULES:
             (self.root / 'sources' / name).write_text('original compiler source\n')
         (self.root / 'requirements.lock').write_text('fonttools==4.68.0\n')
@@ -54,6 +55,11 @@ class CompileCacheTests(unittest.TestCase):
         self.assertNotEqual(self.key(), original)
         shutil.rmtree(overrides)
         (self.root / 'sources/metadata.py').write_text('changed compiler\n')
+        self.assertNotEqual(self.key(), original)
+
+    def test_credit_changes_invalidate_key(self):
+        original = self.key()
+        (self.root / 'OFL.txt').write_text('Revised notices\n')
         self.assertNotEqual(self.key(), original)
 
     def test_dependency_changes_invalidate_key(self):

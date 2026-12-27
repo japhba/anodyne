@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1680 1188">
+  <title>Anodyne | Seven mathematical alphabets</title>
+  <desc>Ordinary Latin and Greek letters share a numbered stylistic set on each row. The index samples use ssty at a common em size. Install the four Anodyne static fonts to edit this sheet.</desc>
+  <rect width="1680" height="1188" fill="#fbfaf5"/>
+  <g style="font-family:Anodyne;fill:#102d32">
+    <text id="name" x="66" y="112" style="font-size:83px;font-weight:700;font-style:normal;fill:#102d32">Anodyne</text>
+    <text id="version" x="461" y="111" style="font-size:32px;font-weight:400;font-style:normal;fill:#1550da">0.800</text>
+    <text id="subject" x="999" y="76" style="font-size:45px;font-weight:400;font-style:normal;fill:#102d32">Seven mathematical alphabets</text>
+    <text id="instruction" x="1001" y="115" style="font-size:23px;font-weight:400;font-style:normal;fill:#4a686b">Latin and Greek with two optical sizes for indices</text>
+    <path d="M68 149H1612" fill="none" stroke="#102d32" stroke-width="2"/>
+    <text id="heading-0" x="68" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Alphabet</text>
+    <text id="heading-1" x="340" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Latin</text>
+    <text id="heading-2" x="795" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Greek</text>
+    <text id="heading-3" x="1230" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Full</text>
+    <text id="heading-4" x="1364" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Index 1</text>
+    <text id="heading-5" x="1498" y="196" style="font-size:22px;font-weight:700;font-style:normal;fill:#4a686b">Index 2</text>
+    <path d="M68 220H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="script-name" x="68" y="276" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Script</text>
+    <text id="script-keys" x="69" y="307" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss08</text>
+    <text id="script-latin" x="338" y="296" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss08' 1">Algebra</text>
+    <text id="script-greek" x="792" y="296" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss08' 1">Θεώρημα</text>
+    <text id="script-level0" x="1227" y="296" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss08' 1">Aβ</text>
+    <text id="script-level1" x="1361" y="296" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss08' 1,'ssty' 1">Aβ</text>
+    <text id="script-level2" x="1495" y="296" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss08' 1,'ssty' 2">Aβ</text>
+    <path d="M68 325H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="bold-script-name" x="68" y="381" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Bold script</text>
+    <text id="bold-script-keys" x="69" y="412" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss09</text>
+    <text id="bold-script-latin" x="338" y="401" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss09' 1">Algebra</text>
+    <text id="bold-script-greek" x="792" y="401" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss09' 1">Θεώρημα</text>
+    <text id="bold-script-level0" x="1227" y="401" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss09' 1">Aβ</text>
+    <text id="bold-script-level1" x="1361" y="401" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss09' 1,'ssty' 1">Aβ</text>
+    <text id="bold-script-level2" x="1495" y="401" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss09' 1,'ssty' 2">Aβ</text>
+    <path d="M68 430H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="fraktur-name" x="68" y="486" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Fraktur</text>
+    <text id="fraktur-keys" x="69" y="517" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss10</text>
+    <text id="fraktur-latin" x="338" y="506" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss10' 1">Algebra</text>
+    <text id="fraktur-greek" x="792" y="506" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss10' 1">Θεώρημα</text>
+    <text id="fraktur-level0" x="1227" y="506" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss10' 1">Aβ</text>
+    <text id="fraktur-level1" x="1361" y="506" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss10' 1,'ssty' 1">Aβ</text>
+    <text id="fraktur-level2" x="1495" y="506" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss10' 1,'ssty' 2">Aβ</text>
+    <path d="M68 535H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="bold-fraktur-name" x="68" y="591" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Bold Fraktur</text>
+    <text id="bold-fraktur-keys" x="69" y="622" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss11</text>
+    <text id="bold-fraktur-latin" x="338" y="611" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss11' 1">Algebra</text>
+    <text id="bold-fraktur-greek" x="792" y="611" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss11' 1">Θεώρημα</text>
+    <text id="bold-fraktur-level0" x="1227" y="611" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss11' 1">Aβ</text>
+    <text id="bold-fraktur-level1" x="1361" y="611" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss11' 1,'ssty' 1">Aβ</text>
+    <text id="bold-fraktur-level2" x="1495" y="611" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss11' 1,'ssty' 2">Aβ</text>
+    <path d="M68 640H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="double-struck-name" x="68" y="696" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Double-struck</text>
+    <text id="double-struck-keys" x="69" y="727" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss12</text>
+    <text id="double-struck-latin" x="338" y="716" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss12' 1">Algebra</text>
+    <text id="double-struck-greek" x="792" y="716" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss12' 1">Θεώρημα</text>
+    <text id="double-struck-level0" x="1227" y="716" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss12' 1">Aβ</text>
+    <text id="double-struck-level1" x="1361" y="716" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss12' 1,'ssty' 1">Aβ</text>
+    <text id="double-struck-level2" x="1495" y="716" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss12' 1,'ssty' 2">Aβ</text>
+    <path d="M68 745H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="monospace-name" x="68" y="801" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Monospace</text>
+    <text id="monospace-keys" x="69" y="832" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss13</text>
+    <text id="monospace-latin" x="338" y="821" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss13' 1">Algebra</text>
+    <text id="monospace-greek" x="792" y="821" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss13' 1">Θεώρημα</text>
+    <text id="monospace-level0" x="1227" y="821" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss13' 1">Aβ</text>
+    <text id="monospace-level1" x="1361" y="821" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss13' 1,'ssty' 1">Aβ</text>
+    <text id="monospace-level2" x="1495" y="821" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss13' 1,'ssty' 2">Aβ</text>
+    <path d="M68 850H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="chancery-name" x="68" y="906" style="font-size:29px;font-weight:400;font-style:normal;fill:#102d32">Chancery</text>
+    <text id="chancery-keys" x="69" y="937" style="font-size:21px;font-weight:400;font-style:normal;fill:#1550da">ss14</text>
+    <text id="chancery-latin" x="338" y="926" style="font-size:78px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss14' 1">Algebra</text>
+    <text id="chancery-greek" x="792" y="926" style="font-size:72px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss14' 1">Θεώρημα</text>
+    <text id="chancery-level0" x="1227" y="926" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss14' 1">Aβ</text>
+    <text id="chancery-level1" x="1361" y="926" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss14' 1,'ssty' 1">Aβ</text>
+    <text id="chancery-level2" x="1495" y="926" style="font-size:65px;font-weight:400;font-style:normal;fill:#102d32;font-feature-settings:'ss14' 1,'ssty' 2">Aβ</text>
+    <path d="M68 955H1612" fill="none" stroke="#102d32" stroke-width="2"/>
+    <text id="footer-title-0" x="68" y="1016" style="font-size:20px;font-weight:400;font-style:normal;fill:#1550da">Regular</text>
+    <text id="footer-test-0" x="68" y="1086" style="font-size:47px;font-weight:400;font-style:normal;fill:#102d32">AV To 047 ∂x</text>
+    <text id="footer-title-1" x="463" y="1016" style="font-size:20px;font-weight:400;font-style:normal;fill:#1550da">Italic</text>
+    <text id="footer-test-1" x="463" y="1086" style="font-size:47px;font-weight:400;font-style:italic;fill:#102d32">AV To 047 ∂x</text>
+    <text id="footer-title-2" x="858" y="1016" style="font-size:20px;font-weight:400;font-style:normal;fill:#1550da">Bold</text>
+    <text id="footer-test-2" x="858" y="1086" style="font-size:47px;font-weight:700;font-style:normal;fill:#102d32">AV To 047 ∂x</text>
+    <text id="footer-title-3" x="1253" y="1016" style="font-size:20px;font-weight:400;font-style:normal;fill:#1550da">Bold Italic</text>
+    <text id="footer-test-3" x="1253" y="1086" style="font-size:47px;font-weight:700;font-style:italic;fill:#102d32">AV To 047 ∂x</text>
+    <path d="M68 1120H1612" fill="none" stroke="#bbc8c7" stroke-width="1"/>
+    <text id="explain" x="68" y="1162" style="font-size:20px;font-weight:400;font-style:normal;fill:#4a686b">Edit either column. The same set changes the Latin and Greek letters. Use ss10 for Fraktur.</text>
+    <text id="size" x="1430" y="1162" style="font-size:20px;font-weight:400;font-style:normal;fill:#4a686b">Text master 14 pt</text>
+  </g>
+</svg>

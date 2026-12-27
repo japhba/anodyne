@@ -8,11 +8,11 @@ visual validation. Formula proofs live in sources/proof.py.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 from io import BytesIO
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +20,8 @@ import tempfile
 from fontTools.pens.areaPen import AreaPen
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
+
+from build import OFL_URL, VERSION, font_notices
 
 ROOT = Path(__file__).resolve().parents[1]
 MATH_TEXT = '𝑥𝑦𝛼𝛽∑∏∫∮√≤≥≠∅ℏ()[]{}⟨⟩'
@@ -47,11 +49,35 @@ def shape(font, text, features=None):
             for i, p in zip(buffer.glyph_infos, buffer.glyph_positions)]
 
 
+def check_notices(names):
+    """Check every platform and language, including records hidden by getDebugName."""
+    credits, terms = font_notices()
+    expected = {0: credits, 13: terms, 14: OFL_URL}
+    missing = set(expected)
+    errors = []
+    for record in names.names:
+        key = record.nameID
+        if key in expected:
+            missing.discard(key)
+            if record.toUnicode(errors='replace') != expected[key]:
+                errors.append(f'name ID {key} does not match the release OFL notice')
+        # Family, full, PostScript, typographic, compatible, WWS and variation
+        # names are distinct from the credits in the copyright and designer fields.
+        elif key in (1, 4, 6, 16, 18, 21, 25):
+            name = record.toUnicode()
+            if any(reserved in name.casefold() for reserved in ('lisnoti', 'source')):
+                errors.append(f'name ID {key} uses an upstream Reserved Font Name: {name}')
+    errors.extend(f'missing OFL name ID {key}' for key in sorted(missing))
+    return errors
+
+
 def check_metadata(path, version):
     errors = []
     with TTFont(path) as font:
-        if font['name'].getDebugName(5) != f'Version {version}':
-            errors.append('name-table version does not match build VERSION')
+        if 'name' in font:
+            errors.extend(check_notices(font['name']))
+            if font['name'].getDebugName(5) != f'Version {version}':
+                errors.append('name-table version does not match build VERSION')
         if abs(font['head'].fontRevision - float(version)) > 1 / 65536:
             errors.append('head.fontRevision does not match build VERSION')
         for table in ('cmap', 'glyf', 'GSUB', 'GPOS', 'name'):
@@ -170,17 +196,18 @@ def main():
     parser.add_argument('--json', type=Path, default=ROOT / 'build/qa.json')
     parser.add_argument('--sanitize', action='store_true')
     args = parser.parse_args()
-    version = re.search(r"^VERSION = ['\"]([^'\"]+)", (ROOT / 'sources/build.py').read_text(), re.M)[1]
     files = sorted(p for p in args.fonts.glob('*/*') if p.suffix in ('.ttf', '.woff2'))
     if not files:
         parser.error(f'no packaged fonts found in {args.fonts}')
-    result = {'version': version, 'files': [], 'errors': []}
+    result = {'version': VERSION, 'files': [], 'errors': []}
     sanitizer = shutil.which('ots-sanitize')
     if args.sanitize and not sanitizer:
         parser.error('--sanitize requires ots-sanitize (opentype-sanitizer package)')
     for path in files:
-        errors = check_metadata(path, version)
-        row = {'file': str(path), 'errors': errors}
+        errors = check_metadata(path, VERSION)
+        with path.open('rb') as binary:
+            font_sha = hashlib.file_digest(binary, 'sha256').hexdigest()
+        row = {'file': str(path), 'errors': errors, 'sha256': font_sha}
         if path.parent.name == 'variable':
             errs, row['variation_samples'] = check_variation(path)
             errors.extend(errs)

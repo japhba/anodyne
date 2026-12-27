@@ -4,6 +4,12 @@
   "scripts": {
     "build:tex": "node sources/build-tex.mjs",
     "test:browser": "node tests/browser.cjs",
+    "test:webfonts": "node tests/webfonts.cjs",
+    "test:webkit": "node tests/webfonts.cjs webkit",
+    "test:firefox": "node tests/webfonts.cjs firefox",
+    "test:review": "node tests/review-browser.cjs",
+    "test:studies": "node tests/studies.cjs",
+    "test:heros": "node tests/heros.cjs",
     "test:math-browser": "node tests/math-browser.cjs",
     "test:greek-converter": "node tests/greek-converter.cjs",
     "test:greek-browser": "node tests/greek-browser.cjs"

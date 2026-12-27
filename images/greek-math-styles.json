@@ -1,5 +1,6 @@
 {
   "all_glyphs_drawn_from_font": true,
+  "dotless_forms_per_family": 1,
   "features": {
     "ss08": {
       "family": "Anodyne Greek Script",
@@ -37,23 +38,32 @@
       "style": "chancery"
     }
   },
-  "font_sha256": "1d52a083218a0ca4149f25ef86262a87f6ef92da46eb4590992d55d22d89df3d",
-  "generator_sha256": "6c31dd11ca6e6733b7659e4463a49607f909c6812320bac1315f0cbd27db191b",
-  "greek_sources_sha256": "5257e6101cd7db942dbbceaa459ab7b3a63130255c05be62dd628a5cae25ca7c",
+  "font_sha256": "f3787dd91ae3be48e7cc720d881a2d82ca26b78b4b0171b8a127a21f64a75fbe",
+  "generator_sha256": "03d5298a605462a3dce3982d2f9c440800411e19e63095fd95c411a3cc4a4d64",
+  "greek_sources_sha256": "16020719c48a67e93692b153ea7316fc7f9ac45d9c9731454e3f721052b5e1ee",
   "location": {
     "GRAD": 0,
+    "opsz": 14,
     "wdth": 100,
     "wght": 400
   },
   "missing_glyphs": false,
   "native_accented_characters_per_family": 237,
   "outputs": {
-    "greek-math-styles.pdf": "16180409794e2efbc93467cb3864690d81fa3a109367b62c956b1af1d6a7136c",
-    "greek-math-styles.png": "e106a61f1a743f6f63b1be808e6e3d7da74d879fbe5aff898cd445ab862503f6",
-    "greek-math-styles.svg": "7bb6e2c6772d015143542abe3d31f556be5363dd054a5f40c9610d23a178ce78"
+    "greek-math-styles.pdf": "3e007396630301b7cd90dbee645f72e2a771643902e4af4ddbf09191aaaf5491",
+    "greek-math-styles.png": "2c2a63ef2603329b2f15eef6da09308666b97d651f05b07220d00b82eff733f2",
+    "greek-math-styles.svg": "71e8d26633f5633f813bcec4dc85ee7143c1ecdd0098381d003fdcfe488e4492"
   },
   "pixels": 3200,
+  "samples": {
+    "Capitals": "\u0391\u0392\u0393\u0394\u0395\u0396\u0397\u0398\u0399\u039a\u039b\u039c\u039d\u039e\u039f\u03a0\u03a1\u03a3\u03a4\u03a5\u03a6\u03a7\u03a8\u03a9",
+    "Lowercase": "\u03b1\u03b2\u03b3\u03b4\u03b5\u03b6\u03b7\u03b8\u03b9\u03ba\u03bb\u03bc\u03bd\u03be\u03bf\u03c0\u03c1\u03c3\u03c4\u03c5\u03c6\u03c7\u03c8\u03c9",
+    "Modern accents": "\u0386\u0388\u0389\u038a\u038c\u038e\u038f\u03aa\u03ab\u03ac\u03ad\u03ae\u03af\u03cc\u03cd\u03ce\u03ca\u03cb\u0390\u03b0",
+    "Polytonic": "\u1f04\u1f06\u1f0c\u1f0d\u1f84\u1f8c\u1fb3\u1fc7\u1fd3\u1fe7\u1fa7\u1fa6\u1f26\u1f6f\u1f9f\u03b1\u0306\u0313\u0300\u03b1\u0304\u0314\u0301\u03b9\u0308\u0304\u0301\u03b9\u0306\u0313\u0301\u03c5\u0308\u0306\u0300\u03c5\u0304\u0314\u0301",
+    "Variants": "\u03c2\u03f5\u03d1\u03f0\u03d5\u03f1\u03d6\u03f4\u2202\u2207\u03dc\u03dd\u03d0\u03d2\u03f9\u03f2\u03f6\u03f3"
+  },
   "source_characters_per_family": 303,
   "source_date_epoch": 1794050400,
-  "version": "0.700"
+  "stacked_forms_per_family": 32,
+  "version": "0.800"
 }

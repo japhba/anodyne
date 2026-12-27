@@ -21,10 +21,12 @@ def number(value):
     return f'{value:g}'
 
 
-def instance_name(weight, width, grade, italic=False):
+def instance_name(weight, width, grade, italic=False, opsz=None):
     # Distinct PostScript names allow several axis instances in one TeX document.
     values = '-'.join(f'{tag}{number(value).replace("-", "m").replace(".", "p")}'
                       for tag, value in (('w', weight), ('wd', width), ('g', grade)))
+    if opsz is not None and opsz != 14:
+        values += '-o' + number(opsz).replace('.', 'p')
     return f'Anodyne-{values}' + ('-Italic' if italic else '')
 
 
@@ -51,21 +53,24 @@ def create_instance(source=None, weight=400, width=100, grade=0, italic=False, o
     build.refresh_math_metrics(font)
     if 'STAT' in font:
         del font['STAT']
-    ps_name = instance_name(weight, width, grade, italic)
+    ps_name = instance_name(weight, width, grade, italic, values.get('opsz'))
     style = 'Bold Italic' if weight >= 700 and italic else 'Bold' if weight >= 700 else 'Italic' if italic else 'Regular'
     family = f'Anodyne w{number(weight)} wd{number(width)} g{number(grade)}'
+    if values.get('opsz', 14) != 14:
+        family += f" o{number(values['opsz'])}"
     build.set_names(font, style, ps_name.removeprefix('Anodyne-'), False)
     for name_id, value in ((1, family), (2, style), (3, f'{build.VERSION};OLYX;{ps_name}'),
                            (4, family + (' Italic' if italic else '')), (6, ps_name),
                            (16, family), (17, style)):
-        for platform, encoding, language in ((3, 1, 0x409), (1, 0, 0)):
-            font['name'].setName(value, name_id, platform, encoding, language)
+        font['name'].setName(value, name_id, 3, 1, 0x409)
     font['OS/2'].usWeightClass = round(weight)
     font['OS/2'].usWidthClass = min(((62.5, 2), (75, 3), (87.5, 4), (100, 5)), key=lambda x: abs(x[0] - width))[1]
     font['OS/2'].fsSelection = (font['OS/2'].fsSelection & ~0x61) | (0x20 if weight >= 700 else 0) | (0x1 if italic else 0) | (0x40 if weight < 700 and not italic else 0)
     font['head'].macStyle = (1 if weight >= 700 else 0) | (2 if italic else 0)
     from metadata import static_stat
-    static_stat(font, weight, width, grade, italic)
+    static_stat(font, weight, width, grade, italic, values.get('opsz'))
+    from static_kerning import pack
+    pack(font)
     normalize_timestamp(font)
     if output is not None:
         output = Path(output)
@@ -84,7 +89,7 @@ def main():
     parser.add_argument('--opsz', type=float, help='optical size (default: 14, text)')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    output = args.output or ROOT / 'build/instances' / f'{instance_name(args.weight, args.width, args.grade, args.italic)}.ttf'
+    output = args.output or ROOT / 'build/instances' / f'{instance_name(args.weight, args.width, args.grade, args.italic, args.opsz)}.ttf'
     font = create_instance(args.source, args.weight, args.width, args.grade, args.italic, output, opsz=args.opsz)
     print(json.dumps({'path': str(output), 'family': font['name'].getDebugName(1),
                       'postscript_name': font['name'].getDebugName(6)}))

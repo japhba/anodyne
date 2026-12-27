@@ -178,7 +178,13 @@ def compile_designspace(path, overrides_root=ROOT / 'sources/overrides'):
             source.path = str(target)
             source.font = None
         build.validate_master_compatibility(source.path for source in document.sources)
+        from pairing import defer_classes, merge_classes
+        pending = defer_classes(document)
         variable, model, master_paths = varLib.build(document, exclude=['MVAR'], optimize=True)
+        for source in document.sources:
+            source.font.close()
+            source.font = None
+        merge_classes(variable, model, pending)
         if hasattr(build, 'add_math_variations'):
             build.add_math_variations(variable, model, master_paths)
         from metadata import finalize_metrics

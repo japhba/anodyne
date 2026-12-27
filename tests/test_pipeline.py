@@ -107,6 +107,33 @@ class SourceLockTests(unittest.TestCase):
                 pipeline.prepare(folder)
                 fetch.assert_not_called()
 
+    def test_packaging_cache_checks_content_and_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / 'fonts'
+            output.mkdir()
+            face = output / 'Regular.ttf'
+            face.write_bytes(b'original')
+            license_file = root / 'OFL.txt'
+            license_file.write_text('license')
+            record = root / 'distribution.json'
+            paths = [output, license_file]
+            record.write_text(json.dumps(pipeline.distribution_stamp('input', paths)))
+            self.assertTrue(pipeline.valid_distribution_cache(record, 'input', paths))
+            self.assertFalse(pipeline.valid_distribution_cache(record, 'changed-input', paths))
+            face.write_bytes(b'new font')
+            self.assertFalse(pipeline.valid_distribution_cache(record, 'input', paths))
+            face.write_bytes(b'original')
+            extra = output / 'retired.ttf'
+            extra.touch()
+            self.assertFalse(pipeline.valid_distribution_cache(record, 'input', paths))
+            extra.unlink()
+            self.assertTrue(pipeline.valid_distribution_cache(record, 'input', paths))
+            license_file.unlink()
+            self.assertFalse(pipeline.valid_distribution_cache(record, 'input', paths))
+            record.write_text('{')
+            self.assertFalse(pipeline.valid_distribution_cache(record, 'input', paths))
+
     def test_altered_cached_input_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

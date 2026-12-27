@@ -16,8 +16,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'sources'))
-COMPILER_MODULES = ('build.py', 'masters.py', 'metadata.py', 'mathfeatures.py',
-                    'delimgen.py', 'mathtune.py', 'pipeline.py', 'instance.py', 'mathweb.py',
+COMPILER_MODULES = ('build.py', 'masters.py', 'pairing.py', 'metadata.py', 'mathfeatures.py',
+                    'delimgen.py', 'mathtune.py', 'pipeline.py',
                     'layout_fixes.py', 'layout-fixes.json', 'master_grid.py', 'condense.py', 'greekstyles.py', 'greek_positioning.py', 'mathletters.py', 'zero.py', 'textforms.py')
 
 
@@ -164,7 +164,7 @@ def prepare(folder, force=False):
             '--masters', folder, '--prepare-only')
     manifest.write_text(json.dumps({'schema': 1, 'inputs': current,
         'source_files': prepared_source_hashes(folder),
-        'description': 'Compatible bootstrap sources. Outlines remain subject to design review; edited UFO sources and tracked overrides are consumed by subsequent builds.'}, indent=2) + '\n')
+        'description': 'Bootstrap masters for layout, names, character coverage and math constructions. Edit the final four-axis designs with sources/drawings.py or the drawing functions in sources/heros.'}, indent=2) + '\n')
 
 
 def write_license(path):
@@ -177,6 +177,7 @@ def package_math_web(flat, destination):
     """MathML needs MATH and GDEF variation stores: keep complete fonts here."""
     from fontTools.ttLib import TTFont
     import masters
+    from urllib.parse import quote
     destination.mkdir(parents=True, exist_ok=True)
     css = ['/* Anodyne Math: full variable outlines and mathematical layout data. */']
     import build
@@ -186,10 +187,14 @@ def package_math_web(flat, destination):
         masters.normalize_timestamp(font)
         output = 'anodyne-math-italic.woff2' if italic else 'anodyne-math.woff2'
         font.save(destination / output)
+        # The complete MATH font cannot be split by Unicode range. Some
+        # engines reject WOFF2 at this expanded size but load its TTF source.
+        fallback = quote(name, safe=',')
         css.append('@font-face { font-family: "Anodyne Math"; '
                    f'font-style: {"italic" if italic else "normal"}; font-weight: 100 900; '
                    'font-stretch: 62.5% 100%; font-display: swap; '
-                   f'src: url("./{output}") format("woff2"); }}')
+                   f'src: url("./{output}") format("woff2"), '
+                   f'url("../variable/{fallback}") format("truetype"); }}')
     from mathweb import package_feature_fonts
     css.extend(package_feature_fonts(flat, destination))
     (destination / 'anodyne-math.css').write_text('\n'.join(css) + '\n')
@@ -198,6 +203,7 @@ def package_math_web(flat, destination):
 def compiler_fingerprint():
     result = {name: source_digest(ROOT / 'sources' / name) for name in COMPILER_MODULES
               if (ROOT / 'sources' / name).exists()}
+    result['OFL.txt'] = source_digest(ROOT / 'OFL.txt')
     contract = ROOT / 'assets/greek-math-styles.json'
     if contract.exists():
         result['assets/greek-math-styles.json'] = source_digest(contract)
@@ -282,43 +288,64 @@ def compile_style(folder, flat, italic=False):
 HEROS = ROOT / 'sources/heros'
 
 
+def native_sources():
+    """Only these locked inputs are read after the bootstrap. Ship them in source archives."""
+    from fetch_sources import fetch
+    files = ('noto/NotoSans[wdth,wght].ttf', 'noto/OFL.txt')
+    fetch(only=files)
+    return [ROOT / 'src' / name for name in files]
+
+
 def heros_inputs(raw):
-    files = sorted(p for p in HEROS.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-    return {'schema': 1, 'raw': source_digest(raw), 'names': source_digest(ROOT / 'sources/build.py'),
-            'heros': {str(p.relative_to(ROOT)): source_digest(p) for p in files},
+    import masters
+    files = sorted(p for p in HEROS.rglob('*') if p.is_file()
+                   and '__pycache__' not in p.parts and p.suffix != '.md')
+    modules = [ROOT / 'sources' / name for name in (
+        'build.py', 'pipeline.py', 'masters.py', 'metadata.py', 'mathfeatures.py', 'greekstyles.py')]
+    modules.append(ROOT / 'OFL.txt')
+    return {'schema': 2, 'raw': source_digest(raw), 'source_date_epoch': masters.epoch(),
+            'heros': {str(p.relative_to(ROOT)): source_digest(p) for p in files + modules + native_sources()},
             'dependencies': dependency_versions()}
 
 
 def redraw_style(raw, output, italic):
-    """Give one compiled style TeX Gyre Heros' letterforms and the optical-size axis
-    (sources/heros); cached by the compiled font, the Heros step's code and fonts."""
+    """Draw one style across the four axes, keyed by its input and design sources."""
+    import tempfile
     from fontTools.ttLib import TTFont
+    import build
     import masters
     raw, output = Path(raw), Path(output)
     cache_path = output.with_name(output.stem + '.heros.json')
-    key = style_cache_key(heros_inputs(raw))
+    inputs = heros_inputs(raw)
+    key = style_cache_key(inputs)
     if valid_style_cache(cache_path, output, key):
-        print(f'{raw.name}: using verified Heros cache', flush=True)
+        print(f'{raw.name}: using verified drawing cache', flush=True)
         return TTFont(output, recalcTimestamp=False)
     sys.path.insert(0, str(HEROS))
     import heros_anodyne
-    temporary = output.with_name(output.stem + '.tmp.ttf')
-    kept = output.with_name(output.stem + '.masters.pkl')
-    if os.environ.get('HEROS_REUSE') and kept.exists():
-        shutil.copyfile(kept, str(temporary) + '.masters.pkl')
-    heros_anodyne.run(str(raw), str(temporary), italic)
-    font = TTFont(temporary)
-    import build
-    # this release's names and licence notices (the compiled font may come from an earlier one)
-    build.set_names(font, 'Italic' if italic else 'Regular', 'Italic' if italic else 'Regular', True)
-    masters.normalize_timestamp(font)
-    font.save(output)
-    temporary.unlink(missing_ok=True)
-    # the drawn masters stay in build/final for HEROS_REUSE=1 (layout-only changes)
-    pickle = Path(str(temporary) + '.masters.pkl')
-    if pickle.exists():
-        pickle.replace(output.with_name(output.stem + '.masters.pkl'))
-    cache_path.write_text(json.dumps({'key': key, 'output_sha256': source_digest(output)}, indent=2) + '\n')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        draft = Path(temp) / 'draft.ttf'
+        candidate = Path(temp) / output.name
+        heros_anodyne.run(str(raw), str(draft), italic)
+        with TTFont(draft, recalcTimestamp=False) as font:
+            # finishing.run already checked all 72 corners of each four-axis
+            # drawing and recorded the envelope. Reuse those bounds instead
+            # of unpacking and summing millions of mutually exclusive deltas.
+            os2 = font['OS/2']
+            font._anodyne_clip_bounds = (-os2.usWinDescent, os2.usWinAscent)
+            # Refresh name and licence records when rebuilding an earlier input.
+            style = 'Italic' if italic else 'Regular'
+            build.set_names(font, style, style, True)
+            masters.normalize_timestamp(font)
+            font.save(candidate)
+        if style_cache_key(heros_inputs(raw)) != key:
+            raise RuntimeError('Drawing inputs changed during export. Retry with one revision.')
+        cache = {'key': key, 'inputs': inputs, 'output_sha256': source_digest(candidate)}
+        record = Path(temp) / cache_path.name
+        record.write_text(json.dumps(cache, indent=2, sort_keys=True) + '\n')
+        candidate.replace(output)
+        record.replace(cache_path)
     return TTFont(output, recalcTimestamp=False)
 
 
@@ -332,16 +359,40 @@ def publish_checkout(dist):
     shutil.copyfile(dist / 'build-info.json', ROOT / 'fonts/build-info.json')
 
 
-def finish_release(raws, dist, source_info=None):
-    """From the compiled variable fonts (before Heros) to the distribution: the Heros step,
-    named static faces, web subsets, maths web fonts and build information."""
+def distribution_key(cache):
+    """Fingerprint the finished variable fonts and all packaging inputs."""
     import build
     import masters
-    cache = ROOT / 'build/final'
-    final = cache / 'release'
-    final.mkdir(parents=True, exist_ok=True)
-    variables = {italic: redraw_style(raws[italic], cache / name, italic)
-                 for italic, name in build.VF.items()}
+    return style_cache_key({
+        'schema': 1,
+        'drawings': {name: source_digest(cache / name) for name in build.VF.values()},
+        'license': source_digest(ROOT / 'OFL.txt'),
+        'source_date_epoch': masters.epoch(),
+        'compiler': compiler_fingerprint(),
+        'packaging': {name: source_digest(ROOT / 'sources' / name)
+                      for name in ('mathweb.py', 'static_kerning.py')},
+        'dependencies': dependency_versions(),
+        'python': list(sys.version_info[:3]),
+        'hash_seed_probe': hash('Anodyne source compilation'),
+    })
+
+
+def distribution_stamp(key, outputs):
+    """Hash complete output sets, including the staged TeX and web files."""
+    return {'key': key, 'outputs': [source_digest(path) for path in outputs]}
+
+
+def valid_distribution_cache(record, key, outputs):
+    try:
+        stored = json.loads(record.read_text())
+        return (isinstance(stored, dict) and stored.get('key') == key
+                and stored == distribution_stamp(key, outputs))
+    except (OSError, ValueError):
+        return False
+
+
+def stage_distribution(variables, final, dist):
+    import build
     # A family needs one Windows clipping envelope. Derive it from both
     # styles, keeping the typographic line metrics and subset bounds intact.
     ascent = max(font['OS/2'].usWinAscent for font in variables.values())
@@ -368,20 +419,61 @@ def finish_release(raws, dist, source_info=None):
     # Reuse one canonical subset/range implementation for OverLyX and this repo.
     served = ROOT / 'build/served'
     build.install(str(final), str(served))
-    for file in (served / 'web').iterdir():
-        shutil.copyfile(file, distribution / 'webfonts' / file.name)
+    # The serving folder can also hold older files or client-specific
+    # resources. Only the sets built for this release belong in the family.
+    web = [f'anodyne-{style}-{part}.woff2'
+           for style in ('roman', 'italic') for part, _ in build.WEB_RANGES]
+    for name in ['anodyne.css', *web]:
+        shutil.copyfile(served / 'web' / name, distribution / 'webfonts' / name)
     package_math_web(final, distribution / 'mathwebfonts')
     shutil.copyfile(final / 'OFL.txt', dist / 'OFL.txt')
+
+
+def finish_release(raws, dist, source_info=None):
+    """From the compiled variable fonts (before the four-axis drawings) to the distribution: the four-axis drawings,
+    named static faces, web subsets, maths web fonts and build information."""
+    import build
+    import masters
+    cache = ROOT / 'build/final'
+    final = cache / 'release'
+    final.mkdir(parents=True, exist_ok=True)
+    variables = {italic: redraw_style(raws[italic], cache / name, italic)
+                 for italic, name in build.VF.items()}
+    # A release after a build or a proof edit should be quick. A missing,
+    # modified or extra file in any generated output forces a fresh export.
+    key = distribution_key(cache)
+    record = cache / 'distribution.json'
+    distribution = dist / 'fonts'
+    outputs = [final, distribution, dist / 'OFL.txt', ROOT / 'build/served']
+    try:
+        if valid_distribution_cache(record, key, outputs):
+            print('Using verified static and web font cache', flush=True)
+        else:
+            stage_distribution(variables, final, dist)
+            if distribution_key(cache) != key:
+                raise RuntimeError('Packaging inputs changed during export. Retry with one revision.')
+            stamp = distribution_stamp(key, outputs)
+            temporary = record.with_suffix('.json.tmp')
+            temporary.write_text(json.dumps(stamp, indent=2, sort_keys=True) + '\n')
+            temporary.replace(record)
+    finally:
+        for variable in variables.values():
+            variable.close()
     packages = {name: importlib.metadata.version(name) for name in ('fonttools', 'fontmake', 'ufoLib2', 'ufo2ft', 'brotli', 'uharfbuzz')}
     hashes = {str(path.relative_to(dist)): hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(distribution.rglob('*')) if path.is_file()}
     info = {'version': build.VERSION, 'source_date_epoch': masters.epoch(),
+            'drawing_inputs': {str(p.relative_to(ROOT)): source_digest(p)
+                               for p in native_sources() + sorted((HEROS / 'texgyreheros').glob('*.otf'))},
             'compiled_variable_fonts': {build.RAW_VF[i]: source_digest(raws[i]) for i in (False, True)},
             'compiler_sources': {str(path.relative_to(ROOT)): source_digest(path)
                                  for path in sorted((ROOT / 'sources').rglob('*.py'))
                                  if '__pycache__' not in path.parts}
                                 | {'assets/greek-math-styles.json': source_digest(ROOT / 'assets/greek-math-styles.json')},
             'tracked_overrides': source_digest(ROOT / 'sources/overrides'),
+            'drawing_edits': {str(p.relative_to(ROOT)): source_digest(p)
+                              for p in sorted((HEROS / 'edits').glob('*/*.ufo'))},
+            'master_plan': source_digest(ROOT / 'sources/master-plan.json'),
             'dependencies': packages, 'files': hashes}
     info.update(source_info or {})
     (dist / 'build-info.json').write_text(json.dumps(info, indent=2, sort_keys=True) + '\n')
@@ -410,21 +502,25 @@ def source_archive(folder, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
     paths = list((ROOT / 'sources').rglob('*')) + list(folder.rglob('*'))
     paths += [ROOT / p for p in ('requirements.in', 'requirements.lock', 'requirements-qa.lock', 'requirements-qa-build.lock', 'Makefile', 'OFL.txt', 'README.md')]
-    paths += [ROOT / 'assets/greek-math-styles.json']
+    paths += [ROOT / 'assets/greek-math-styles.json', *native_sources()]
     with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(paths):
             if not path.is_file() or '__pycache__' in path.parts:
                 continue
             name = Path('masters') / path.relative_to(folder) if path.is_relative_to(folder) else path.relative_to(ROOT)
             archive.write(path, str(name))
-        archive.writestr('BUILD-SOURCES.txt', 'These are the exact prepared editable sources.\nRebuild from this archive with: make build MASTERS=masters\nTo edit: make edit MASTERS=masters\nSee sources/README.md for source formats, tracked overrides and provenance.\n')
+        archive.writestr('BUILD-SOURCES.txt',
+            'Run make build MASTERS=masters to rebuild the included sources.\n'
+            'Run make drawings FONTS=build/dist/fonts to edit the finished masters.\n'
+            'Run make edit MASTERS=masters only to open the earlier bootstrap UFOs.\n'
+            'See sources/README.md for formats, overrides and provenance.\n')
     masters.deterministic_zip(destination)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=['prepare', 'build', 'release', 'sources', 'finish'])
-    parser.add_argument('--compiled', type=Path, help='finish: folder with the compiled variable fonts (before Heros)')
+    parser.add_argument('--compiled', type=Path, help='finish: folder with the compiled variable fonts (before the four-axis drawings)')
     parser.add_argument('--masters', type=Path, default=ROOT / 'build/masters')
     parser.add_argument('--dist', type=Path, default=ROOT / 'build/dist')
     parser.add_argument('--force', action='store_true', help='refresh generated sources; refuses to overwrite unpacked edits')

@@ -30,6 +30,8 @@ async function main() {
       if (response.status() >= 400 && /\/(fonts|assets)\//.test(response.url())) failedAssets.push(response.url());
     });
     await page.goto(base, {waitUntil: 'networkidle'});
+    await page.locator('#math-live').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => window.AnodyneTeX && !document.getElementById('math-render-button').disabled);
     const pane = page.locator('#math-render');
     await page.locator('#math-preset').selectOption('greek');
@@ -41,11 +43,18 @@ async function main() {
       input.value = String(value); input.dispatchEvent(new Event('input'));
     }, value);
     const commands = {script: '\\mathcal', 'bold-script': '\\mathbfscr', fraktur: '\\mathfrak',
-      'bold-fraktur': '\\mathbffrak', 'double-struck': '\\mathbb', monospace: '\\mathtt'};
+      'bold-fraktur': '\\mathbffrak', 'double-struck': '\\mathbb', monospace: '\\mathtt', chancery: '\\mathcal'};
+    const defaults = {wght: 400, wdth: 100, grad: 0, opsz: 14};
     for (const [style, command] of Object.entries(commands)) {
+      const chancery = style === 'chancery';
+      if (chancery) await page.locator('[data-math-feature="ss01"]').click();
       await page.locator('#math-tex').fill(`${command}{ΑΓΩαβςϑ∂∇άΐἄΆΫ}+\\hat{${command}{α}}`);
       await page.locator('#math-render-button').click();
-      await page.waitForFunction(style => document.querySelector('#math-render [data-anodyne-greek-style="' + style + '"]'), style);
+      await page.waitForFunction(() => !document.getElementById('math-render').hasAttribute('aria-busy'));
+      const tokens = pane.locator('[data-anodyne-greek-style]');
+      assert.ok(await tokens.count() > 0);
+      assert.ok(await tokens.evaluateAll((nodes, family) => nodes.every(node => node.style.fontFamily.includes(family)),
+        contract.styles[style].family), style + ' must select the correct adapter');
       assert.match((await pane.textContent()).replace(/\s+/gu, ''), /ΑΓΩαβςϑ∂∇άΐἄΆΫ/);
       for (const italic of [false, true]) {
         // mathvariant="normal" resets mi to upright in the browser's MathML
@@ -63,21 +72,21 @@ async function main() {
         }, {family: contract.styles[style].family, italic});
         assert.ok(loaded.some(face => face.family.includes(contract.styles[style].family)
           && face.style === (italic ? 'italic' : 'normal') && face.status === 'loaded'), `Missing ${style} adapter face`);
-        await setAxis('wght', 400); await setAxis('wdth', 100); await setAxis('grad', 0);
         const label = style + (italic ? '-italic' : '');
         const regular = await pane.screenshot({path: path.join(output, 'greek-' + label + '.png')});
         await pane.locator('[data-anodyne-greek-style]').evaluateAll(nodes => {
           for (const node of nodes) node.style.fontFamily = '"Anodyne Math"';
         });
         assert.equal(regular.equals(await pane.screenshot()), false, `${label} must select different actual Greek drawings`);
-        await pane.evaluate(node => window.AnodyneTeX.applyGreekMathStyles(node));
-        for (const [axis, value] of [['wght', 800], ['wdth', 75], ['grad', 150]]) {
+        await pane.evaluate((node, chancery) => window.AnodyneTeX.applyGreekMathStyles(node, {chancery}), chancery);
+        for (const [axis, value] of [['wght', 800], ['wdth', 75], ['grad', 150], ['opsz', 72]]) {
           await setAxis(axis, value);
           const changed = await pane.screenshot({path: path.join(output, 'greek-' + label + '-' + axis + '.png')});
           assert.equal(regular.equals(changed), false, `${label}: ${axis} must change actual Greek pixels`);
-          await setAxis(axis, axis === 'wght' ? 400 : axis === 'wdth' ? 100 : 0);
+          await setAxis(axis, defaults[axis]);
         }
       }
+      if (chancery) await page.locator('[data-math-feature="ss01"]').click();
     }
     await page.locator('#math-tex').fill(String.raw`\mathcal{αΓ}+\mathbfscr{αΓ}`);
     await page.locator('#math-render-button').click();
@@ -90,7 +99,7 @@ async function main() {
     await pane.screenshot({path: path.join(output, 'greek-chancery-selection.png')});
     assert.deepEqual(errors, []);
     assert.deepEqual(failedAssets, []);
-    console.log('Greek native MathML passed: actual drawings in six alphabets × Roman/Italic, all variable axes, accented Greek, mathematical accents and chancery selection.');
+    console.log('Greek native MathML passed for seven alphabets × Roman/Italic, all four axes, accented Greek, mathematical accents and Chancery selection.');
   } finally { await browser.close(); }
 }
 

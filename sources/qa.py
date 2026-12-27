@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -86,25 +87,39 @@ def main():
     args = parser.parse_args()
     policy = json.loads(POLICY.read_text())
     args.out.mkdir(parents=True, exist_ok=True)
+    destination = args.out / 'summary.json'
+    destination.unlink(missing_ok=True)
     summary = {'mode': 'full universal' if args.full else 'selected release checks',
-               'policy': str(POLICY), 'policy_contents': policy, 'cohorts': {}}
+               'policy': POLICY.name, 'policy_contents': policy, 'cohorts': {}}
     for cohort in ([args.cohort] if args.cohort else ['static', 'variable']):
         fonts = sorted((args.fonts / cohort).glob('*.ttf'))
         if not fonts:
             parser.error(f'no fonts in {args.fonts / cohort}')
         report_path = args.out / f'{cohort}.json'
+        # In the pinned FontBakery, even -J 1 sets is_multithreaded and
+        # eagerly expands both complete gvar tables. Run the same checks
+        # synchronously so the readers can leave unused tables on disk.
         command = [sys.executable, '-m', 'fontbakery', 'check-universal', '--skip-network',
-                   '-J', '1', '--json', str(report_path)]
+                   '-J', '0', '--json', str(report_path)]
         if not args.full:
             for check in policy['release_checks']:
                 command += ['-c', check]
         command += list(map(str, fonts))
         print(f'FontBakery {cohort}: {summary["mode"]}', flush=True)
+        # A killed job may leave no output. Never reuse a previous run's
+        # report or present its summary as the result of this invocation.
+        report_path.unlink(missing_ok=True)
         with (args.out / f'{cohort}.log').open('w') as log:
             process = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
         if not report_path.exists():
             raise RuntimeError(f'FontBakery failed without a report; see {args.out / (cohort + ".log")}')
         result = summarize(json.loads(report_path.read_text()), policy['exceptions'])
+        result['fonts'] = {}
+        for path in fonts:
+            with path.open('rb') as binary:
+                result['fonts'][path.name] = hashlib.file_digest(binary, 'sha256').hexdigest()
+        with report_path.open('rb') as report:
+            result['report_sha256'] = hashlib.file_digest(report, 'sha256').hexdigest()
         result['read_only_checks'] = []
         if not args.full and 'gpos7' in policy.get('read_only_checks', []):
             from fontTools.ttLib import TTFont
@@ -118,13 +133,13 @@ def main():
                 if lookups:
                     result['warnings'].append(row)
         result['exit_code'] = process.returncode
-        if process.returncode not in (0, 1):
+        if (process.returncode not in (0, 1) or
+                process.returncode == 1 and not (result['blocking'] or result['accepted_diagnostics'])):
             result['blocking'].append({'check': 'runner', 'status': 'ERROR',
                                        'message': f'FontBakery exited {process.returncode}'})
         summary['cohorts'][cohort] = result
         print(f'  {len(result["blocking"])} blocking diagnostics, '
               f'{len(result["accepted_diagnostics"])} scoped exceptions, {len(result["warnings"])} warnings', flush=True)
-    destination = args.out / 'summary.json'
     destination.write_text(json.dumps(summary, indent=2) + '\n')
     for result in summary['cohorts'].values():
         for row in result['blocking']:

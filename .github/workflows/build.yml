@@ -7,7 +7,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -18,9 +18,14 @@ jobs:
       - name: Install sanitizer
         run: sudo apt-get update && sudo apt-get install -y opentype-sanitizer
       - name: Build from editable masters
-        run: make build
+        run: |
+          make build
+          make site-font FONTS=build/dist/fonts
+          ots-sanitize assets/anodyne-ui.woff2
       - name: Test staged fonts
         run: make check FONTS=build/dist/fonts
+      - name: Compare all master outlines and advances
+        run: make verify-drawings FONTS=build/dist/fonts
       - name: FontBakery release policy
         run: make qa-setup && build/venv/bin/python sources/qa.py --fonts build/dist/fonts
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -33,9 +38,16 @@ jobs:
         run: |
           cp -a build/dist/fonts/. fonts/
           npm run test:browser
+          npm run test:webfonts
           npm run test:math-browser
           npm run test:greek-converter
           npm run test:greek-browser
+          npm run test:review
+          make studies FONTS=build/dist/fonts
+          npm run test:studies
+          make heros-proof FONTS=build/dist/fonts
+          npm run test:heros
+          npm run test:heros -- chromium offline
       - name: Bundle editable sources
         run: make sources
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -46,3 +58,5 @@ jobs:
             build/qa.json
             build/fontbakery
             build/browser-proofs
+            build/review/*-masters.json
+            build/review/instances.json

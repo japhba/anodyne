@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anodyne · Seven alphabets</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f34;--muted:#4b6568;--line:#c1cdca;--blue:#174ed0;--paper:#fbfaf5;--size:47px}
+body{max-width:1550px;margin:0 auto;padding:16px clamp(16px,4vw,70px);background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,.bar,.line,.versions,.size,.field,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px}
+h1{font:700 clamp(38px,4.4vw,60px)/1.1 NewRoman,sans-serif;letter-spacing:-.02em;margin:0}
+header span{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.03em}
+header small{margin-left:10px;font-size:15px;color:var(--blue)}
+label,.label,summary{font-size:13px;font-weight:600}
+input,select,button{font:inherit;color:inherit;accent-color:var(--blue);min-width:0}
+button,select,input[type=text]{min-height:37px;background:#fff;border:1px solid #aebebe;padding:7px 10px;border-radius:6px}
+button,select,summary,input[type=range]{cursor:pointer}
+button:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+input[type=text]{flex:1;min-width:110px;font-size:18px}
+.field{flex:1;flex-wrap:nowrap}
+#top{margin:16px 0 12px}
+#top .field{min-width:0}#word{width:0}
+.choices{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.line{gap:7px}
+.line button,.line select{font-size:13px}
+#presets button{border:0;background:#e8eeed;min-height:33px;padding:5px 12px}
+#presets button[aria-pressed=true]{color:white;background:var(--ink)}
+#reset{margin-left:auto}
+.size{margin-left:auto;flex-wrap:nowrap;gap:8px;font-size:14px}
+input[type=range]{margin:0;width:105px}
+#settings label{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#settings select{font-weight:400}
+.choices{margin:0 0 14px}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.panel{padding:8px 13px 11px;border-top:2px solid var(--blue);background:#eff3fb}
+.panel+ .panel{border-color:var(--muted);background:#e8eeed}
+.panel .bar{gap:6px;justify-content:space-between;margin-bottom:4px}
+.panel .bar label{display:flex;align-items:center;gap:7px}
+.panel b,.legend b{font-size:14px;letter-spacing:.03em;color:var(--blue)}
+.panel + .panel b,.legend .b{color:#395a5e}
+.axes{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.axes label{display:flex;gap:4px;flex-direction:column;font-weight:500;min-width:0}
+.axes select{font-size:14px;background:#fff;padding-inline:5px}
+#linked{font-size:14px;margin:8px 0 5px}
+#type{margin-top:12px}
+.row,.legend{display:grid;grid-template-columns:145px repeat(2,minmax(0,1fr));gap:10px 18px;align-items:baseline}
+.row{border-top:1px solid var(--line);padding:7px 0 10px}
+.legend{padding:7px 0;color:var(--muted)}
+.row h2{color:var(--ink);font-size:15px;line-height:1.35;margin:0;font-weight:600}
+.row code{color:var(--blue);font:13px/1.5 ui-monospace,monospace;display:block;margin-top:3px}
+.sample{min-width:0;font-size:var(--size);font-synthesis:none;font-optical-sizing:none;line-height:1.39;
+ text-rendering:geometricPrecision;font-kerning:normal;
+ white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:normal;padding:0 .06em;
+ font-variation-settings:var(--axes);font-feature-settings:var(--features)}
+.sample::selection{background:#d7e5ff}
+.one .row,.one .legend{grid-template-columns:145px minmax(0,1fr)}
+.one .b,[hidden]{display:none!important}
+#paper-level{display:none}
+#type:empty{border-bottom:1px solid var(--line)}
+#notice,#status{margin:12px 0;color:#894222}
+#status:empty{display:none}
+footer{padding:17px 0;border-top:2px solid var(--ink);justify-content:space-between;font-size:13px;color:var(--muted)}
+details{width:100%;margin-top:5px}
+pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:980px){
+ .row,.legend{grid-template-columns:115px repeat(2,minmax(0,1fr));gap:10px}
+ .one .row,.one .legend{grid-template-columns:115px minmax(0,1fr)}
+ .bar{gap:8px}.panel{padding:9px}.axes{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .choices{gap:9px}
+}
+@media(max-width:680px){
+ body{padding-top:16px}
+ header{gap:0 12px;padding-bottom:10px}header span{font-size:20px}
+ .field{flex-basis:100%}
+ #panels{grid-template-columns:1fr;gap:7px}
+ .axes{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .axes select{font-size:13px}
+ #linked{margin:0}.choices{display:block}#settings{margin-top:10px;justify-content:space-between}
+ #settings label{display:grid;grid-template-columns:1fr;gap:3px}
+ #settings select{width:100%}#settings label:first-child{flex-grow:1}
+ .size{margin-left:0;flex:1}#size{flex:1}#top{row-gap:7px}
+ #top .field{width:100%}#size{min-width:70px}#presets button{padding:5px 8px}
+ #pb:has(#linked:not([hidden])){display:none}
+ #panels:has(#linked:not([hidden])){grid-template-columns:1fr}
+ .axes label{font-size:12px}
+ .legend,.one .legend{display:none}
+ .row,.one .row{grid-template-columns:1fr;gap:5px;padding:13px 0}
+ .row h2{display:flex;align-items:center;gap:12px}
+ .row code{margin:0}#reset{margin-left:0}
+ .sample{font-size:var(--size)}
+ .sample::before{content:attr(data-caption);display:block;font:600 11px/1.8 system-ui,sans-serif;color:var(--muted)}
+ .a.sample::before{color:var(--blue)}
+}
+@media(max-width:375px){.axes{grid-template-columns:1fr 1fr}#settings label{flex:1}
+ #settings label:first-child{min-width:151px}}
+@media print{
+ @page{size:A3 landscape;margin:12mm}
+ body{padding:0;background:white;max-width:none}
+ #tools,details,footer,button{display:none!important}
+ #paper-level{display:inline;white-space:nowrap}
+ .row,.legend{grid-template-columns:170px repeat(2,minmax(0,1fr))}
+ .one .row,.one .legend{grid-template-columns:170px minmax(0,1fr)}
+ .row{break-inside:avoid;padding:13px 0 16px}
+ .sample{font-size:min(var(--size),38pt)}
+}
+</style>
+<body>
+<header><div class="versions"><h1>Anodyne</h1><small>0.800</small></div><span>Seven mathematical alphabets</span></header>
+<noscript><p>Enable JavaScript to compare the embedded fonts. This file works offline.</p></noscript>
+<section id="tools" aria-label="Proof settings">
+ <div class="bar" id="top">
+  <div class="field"><label for="word">Sample</label><input id="word" type="text" value="Algebra Θεώρημα" spellcheck="false" maxlength="160" autocomplete="off"></div>
+  <div class="size"><label for="size">Size</label><input id="size" type="range" min="24" max="90" value="47" step="1"><output id="px" for="size"></output></div>
+  <button id="reset" type="button">Reset</button>
+ </div>
+ <div class="choices"><div id="presets" class="line" aria-label="Examples"></div>
+ <div class="line" id="settings">
+  <label for="mode">Compare
+  <select id="mode">
+   <option value="old">0.800 with 0.700</option>
+   <option value="masters">Two 0.800 masters</option>
+   <option value="single">Only 0.800</option>
+  </select></label>
+  <label for="level">Drawing
+  <select id="level"><option value="0">Full size</option><option value="1">Index 1</option><option value="2">Index 2</option></select></label>
+ </div></div>
+ <div id="panels">
+  <div class="panel" id="pa"></div>
+  <div class="panel" id="pb">
+   <div id="linked"><b>B · 0.700</b><br>The same slant and axis settings as A. The earlier font has fewer dedicated index drawings.</div>
+  </div>
+ </div>
+ <p hidden id="notice"></p>
+</section>
+<p id="status" role="status">Loading the embedded drawings…</p>
+<main id="type" aria-label="Typeset samples"></main>
+<footer>
+ <span>Type A–Z, a–z or Greek. Double-struck and Monospace have their own digits.</span>
+ <span>Indices appear at the same scale for comparison.</span>
+ <details><summary>About the proof and font licence</summary>
+ <p>These are embedded subsets for comparing letters. Each slant has 72 master settings. In 0.800 the set under each name styles ordinary Latin and Greek letters. For 0.700 the proof converts Latin to mathematical Unicode and adds ss01 to Script for Chancery. Printing preserves the current settings.</p>
+ <pre>@@LICENSE@@</pre></details>
+</footer>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {hands, styles, bases, available} = JSON.parse(byId('data').textContent);
+const examples = {
+  Words: 'Algebra Θεώρημα',
+  Pairs: 'Aa Bb Gg Ψψ Φφ',
+  Joins: 'Rgf Qy ξη ζφ',
+  Capitals: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  Lowercase: 'abcdefghijklmnopqrstuvwxyz',
+  Greek: 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ αβγδεζηθικλμνξοπρστυφχψω',
+  Accents: 'René ą ḯ ǘ ư · ἄ ὥρα ᾧ Ἀθήνα',
+  Variants: 'ϵϑϰϕϱϖϴ ∂∇ Ϝϝ',
+  Digits: '0123456789'
+};
+const channels = {
+  face: ['Slant', ['Roman','Italic']],
+  wght: ['Weight', [100,400,700,900]],
+  wdth: ['Width', [62.5,100], '%'],
+  GRAD: ['Grade', [-100,0,150]],
+  opsz: ['Optical size', [6,14,72], ' pt']
+};
+const controls = {};
+function button(text, call) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  b.addEventListener('click', call);
+  return b;
+}
+function makePanel(id) {
+  const box = document.createElement('div');
+  box.id = id + '-panel';
+  const header = document.createElement('div');
+  header.className = 'bar';
+  const title = document.createElement('b');
+  title.textContent = id.toUpperCase() + ' · 0.800';
+  header.append(title);
+  const items = document.createElement('div');
+  items.className = 'axes';
+  for (const [key, [title, options, unit]] of Object.entries(channels)) {
+    const field = document.createElement('label');
+    field.textContent = title;
+    const select = document.createElement('select');
+    select.id = id + '-' + key;
+    select.setAttribute('aria-label', id.toUpperCase() + ' ' + title);
+    for (const option of options) {
+      const prefix = key === 'GRAD' && option > 0 ? '+' : '';
+      select.add(new Option(prefix + option + (unit || ''), option));
+    }
+    field.append(select);
+    (key === 'face' ? header : items).append(field);
+    controls[select.id] = select;
+    select.addEventListener('change', update);
+  }
+  if (id === 'b') {
+    const copy = button('Copy A', () => { setMaster('b', master('a')); update(); });
+    copy.setAttribute('aria-label', 'Copy settings from A to B');
+    header.append(copy);
+  }
+  box.append(header, items);
+  byId('p' + id).append(box);
+}
+function master(side) {
+  return Object.fromEntries(Object.keys(channels).map(key => [key, controls[side + '-' + key].value]));
+}
+function setMaster(side, values) {
+  for (const [key, value] of Object.entries(values)) controls[side + '-' + key].value = value;
+}
+function settings(m) {
+  return '"wght" ' + m.wght + ',"wdth" ' + m.wdth + ',"GRAD" ' + m.GRAD + ',"opsz" ' + m.opsz;
+}
+function caption(m, face) {
+  return face + ' · ' + m.face + ' ' + m.wght + ' · ' + m.wdth + '% · ' +
+    (m.GRAD > 0 ? '+' : '') + m.GRAD + ' grade · ' + m.opsz + ' pt';
+}
+const lines = [];
+function table() {
+  const target = byId('type');
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  legend.innerHTML = '<div>Alphabet <small id="paper-level"></small></div><b class="a"></b><b class="b"></b>';
+  target.append(legend);
+  hands.forEach(([key, title, tag]) => {
+    const row = document.createElement('section');
+    row.className = 'row';
+    const name = document.createElement('h2');
+    name.textContent = title;
+    const code = document.createElement('code');
+    code.textContent = tag;
+    name.append(code);
+    row.append(name);
+    const cols = ['a','b'].map(id => {
+      const cell = document.createElement('div');
+      cell.className = 'sample ' + id;
+      row.append(cell);
+      return cell;
+    });
+    target.append(row);
+    lines.push({key,tag,cols});
+  });
+}
+function changeSize() {
+  const px = byId('size').value;
+  document.documentElement.style.setProperty('--size', px + 'px');
+  byId('px').textContent = px + ' px';
+}
+function update() {
+  const value = byId('word').value;
+  const mode = byId('mode').value;
+  const level = byId('level').value;
+  const a = master('a');
+  const b = mode === 'masters' ? master('b') : a;
+  const text = Array.from(value.normalize('NFC'), ch => bases[ch] || ch);
+  const plain = text.join('');
+  // As in the online proof, keep Greek spellings and any other scripts intact.
+  const past = mode === 'old' && plain.replace(/[\p{Script=Latin}0-9]+/gu, run =>
+    run.replace(/[Ĳĳﬀﬁﬂﬃﬄ]/gu, ch => ch.normalize('NFKD')).normalize('NFD'));
+  const unavailable = [...new Set(text.filter(ch => !available.includes(ch)))];
+  byId('notice').hidden = !unavailable.length;
+  byId('notice').textContent = 'Outside the proof subset · ' + unavailable.join(' ');
+  for (const btn of byId('presets').children) {
+    btn.setAttribute('aria-pressed', String(examples[btn.textContent] === value));
+  }
+  const old = mode === 'old';
+  const one = mode === 'single';
+  byId('paper-level').textContent = '· ' + byId('level').selectedOptions[0].textContent;
+  byId('type').classList.toggle('one', one);
+  byId('panels').style.gridTemplateColumns = one ? '1fr' : '';
+  byId('pb').hidden = one;
+  byId('linked').hidden = !old;
+  byId('b-panel').hidden = mode !== 'masters';
+  const versions = [caption(a, 'A · 0.800'), caption(b, old ? 'B · 0.700' : 'B · 0.800')];
+  document.querySelectorAll('.legend b').forEach((el,i) => { el.textContent = versions[i]; });
+  for (const {key, tag, cols} of lines) {
+    const map = styles[key === 'chancery' ? 'script' : key];
+    const archive = old && past.replace(/[A-Za-z0-9]/g, ch => map[ch] || ch);
+    const tags = '"' + tag + '" 1, "ssty" ' + level;
+    for (let i=0; i<cols.length; i++) {
+      const cell = cols[i], m = i ? b : a;
+      const historic = i === 1 && old;
+      const sample = historic ? archive : plain;
+      const extra = historic && key === 'chancery' ? ', "ss01" 1' : '';
+      cell.dataset.caption = versions[i];
+      cell.style.fontFamily = (historic ? 'Old' : 'New') + m.face;
+      cell.style.setProperty('--axes', settings(m));
+      cell.style.setProperty('--features', tags + extra);
+      if (cell.textContent !== sample) cell.textContent = sample;
+    }
+  }
+}
+function initialSize() {
+  const width = document.documentElement.clientWidth;
+  if (width <= 680) return Math.max(24, Math.min(47, Math.floor((width - 48) / 10.4)));
+  return Math.max(24, Math.min(47, Math.floor((width * 0.92 - 190) / 20.8)));
+}
+function reset() {
+  byId('mode').value = 'old';
+  byId('word').value = examples.Words;
+  byId('level').value = '0';
+  byId('size').value = initialSize();
+  setMaster('a', {face:'Roman', wght:400, wdth:100, GRAD:0, opsz:14});
+  setMaster('b', {face:'Roman', wght:700, wdth:100, GRAD:0, opsz:6});
+  changeSize();
+  update();
+}
+async function start() {
+  const status = byId('status');
+  try {
+    if (typeof DecompressionStream !== 'function') {
+      status.textContent = 'Open this file in a browser with built-in gzip support for JavaScript.';
+      return;
+    }
+    for (const item of document.querySelectorAll('script[data-face]')) {
+      const data = atob(item.textContent.trim());
+      const buffer = new Uint8Array(data.length);
+      for (let i=0; i<data.length; i++) buffer[i] = data.charCodeAt(i);
+      const source = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const trueType = await new Response(source).arrayBuffer();
+      const face = new FontFace(item.dataset.face, trueType, { weight: '100 900', stretch:'62.5% 100%' });
+      document.fonts.add(await face.load());
+      item.textContent = '';
+    }
+    for (const [name,text] of Object.entries(examples)) {
+      byId('presets').append(button(name, () => { byId('word').value = text; update(); }));
+    }
+    makePanel('a');
+    makePanel('b');
+    table();
+    byId('word').addEventListener('input', update);
+    byId('size').addEventListener('input', changeSize);
+    for (const id of ['mode','level']) byId(id).addEventListener('change', update);
+    byId('reset').addEventListener('click', reset);
+    reset();
+    status.textContent = '';
+  } catch (error) {
+    status.textContent = 'Could not load the embedded fonts. ' + error.message;
+  }
+}
+window.addEventListener('DOMContentLoaded', start);
+</script>
+@@FONTS@@
+</body>
+</html>

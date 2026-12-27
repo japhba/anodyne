@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anodyne</title>
-<meta name="description" content="Anodyne: TeX Gyre Heros’ design as a variable sans-serif for text, maths and code: weight 100–900, width 62.5–100, optical size 6–72 and a grade axis that darkens text without moving it.">
+<meta name="description" content="Try Anodyne 0.800, a variable sans-serif for text, maths and code. Compare seven Latin and Greek maths alphabets and adjust weight, width, grade and optical size.">
 <link rel="stylesheet" href="fonts/webfonts/anodyne.css">
 <link rel="stylesheet" href="fonts/mathwebfonts/anodyne-math.css">
 <script defer src="assets/vendor/mathjax-tex-4.1.3.min.js"></script>
@@ -19,27 +19,49 @@
   --accent: #1f5fd6;
   --accent-ink: #ffffff;
   --code: #f1f2f4;
-  --grade: 0;
   --mono: "DejaVu Sans Mono", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0f1114; --panel: #16191e; --ink: #e9ebee; --muted: #9aa1ad; --line: #2a2f37;
-    --accent: #6ea2ff; --accent-ink: #0f1114; --code: #1c2026; --grade: -25; color-scheme: dark;
+    --accent: #6ea2ff; --accent-ink: #0f1114; --code: #1c2026; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0f1114; --panel: #16191e; --ink: #e9ebee; --muted: #9aa1ad; --line: #2a2f37;
-  --accent: #6ea2ff; --accent-ink: #0f1114; --code: #1c2026; --grade: -25; color-scheme: dark;
+  --accent: #6ea2ff; --accent-ink: #0f1114; --code: #1c2026; color-scheme: dark;
+}
+/* Keep the title and controls small. Type samples use the complete text
+   masters, including their stylistic sets, accents and MATH table. */
+@font-face {
+  font-family: "Anodyne Site"; font-weight: 100 900; font-display: swap;
+  src: url("assets/anodyne-ui.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Anodyne Sample"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/static/Anodyne-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Anodyne Sample"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("fonts/static/Anodyne-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Anodyne Sample"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/static/Anodyne-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Anodyne Sample"; font-weight: 700; font-style: italic; font-display: swap;
+  src: url("fonts/static/Anodyne-BoldItalic.ttf") format("truetype");
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 17px/1.55 Anodyne, sans-serif;
-  /* light letters on dark look heavier: the page's own grade follows the theme */
-  font-variation-settings: "GRAD" var(--grade);
+  font: 17px/1.55 "Anodyne Sample", sans-serif;
+  /* UI labels use the text master. The tester and optical-size specimen
+     still let the browser select the cut for the actual reading size. */
+  font-optical-sizing: none;
   /* fractional advances: hinted whole-pixel ones (Chrome on Linux) move by a pixel as stems change */
   text-rendering: geometricPrecision;
 }
@@ -54,33 +76,68 @@ p { margin: 0; max-width: 66ch; }
 .lede { color: var(--muted); font-size: 19px; }
 section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+/* A single full face keeps cross-script spacing and reuses the same font
+   when a reader explores different coordinates in several controls. */
+.stage.adjusted #sample, .stage.adjusted .variant-glyph, .measure.adjusted,
+.alphabet-list.adjusted, .math-live.adjusted math {
+  font-family: "Anodyne Math", "Anodyne Sample", sans-serif;
+}
+.stage.adjusted .sample, .measure.adjusted, .opsz-demo { font-optical-sizing: auto; }
+/* Keep pair positioning across symbols such as €–€ and ⌉𝑗 in WebKit.
+   The editable samples can still wrap at spaces or at the panel edge. */
+.sample, .measure, .alphabet-row span { font-kerning: normal; word-break: keep-all; }
+.mark, h2, h3, h4, .play-tools label, .variant-pickers label, .math-editor label,
+.mf-picker legend, .mf-catalog > summary, .mf-absent strong {
+  font-family: "Anodyne Site", "Anodyne Sample", sans-serif;
+}
+.variant-glyph { font-family: "Anodyne Sample", sans-serif; }
+.versus.on .vtext, .opsz-demo { font-family: Anodyne, sans-serif; }
+@media screen { .defer-opsz .opsz-demo { font-family: "Anodyne Sample", sans-serif; } }
 .opsz-demo { padding: 18px 20px; display: grid; gap: 10px; overflow-wrap: anywhere; }
+
+/* Keep the larger fonts below the initial viewport off the critical path.
+   Reserve the measured panel heights until the browser has laid them out. */
+@media screen {
+  section[aria-labelledby="apart"] {
+    content-visibility: auto; contain-intrinsic-block-size: auto clamp(390px, 1620px - 145vw, 1250px);
+  }
+  section[aria-labelledby="math"] {
+    content-visibility: auto; contain-intrinsic-block-size: auto clamp(1200px, 900px + 83vw, 1760px);
+  }
+  section[aria-labelledby="math-lab"] {
+    content-visibility: auto; contain-intrinsic-block-size: auto clamp(1470px, 3600px - 220vw, 3100px);
+  }
+  section[aria-labelledby="charset"] {
+    content-visibility: auto; contain-intrinsic-block-size: auto clamp(475px, 1770px - 153vw, 1300px);
+  }
+}
 
 /* hero */
 header { display: grid; gap: 14px; padding-top: 24px; }
-.mark { font-size: clamp(76px, 17vw, 208px); line-height: 1.02; margin: 0 0 0.12em; letter-spacing: -0.015em; font-weight: 400;
-  font-variation-settings: "wght" 800, "GRAD" var(--grade); }
-@media (prefers-reduced-motion: no-preference) {
-  .mark { animation: breathe 9s ease-in-out infinite alternate; }
-  @keyframes breathe {
-    from { font-variation-settings: "wght" 100, "GRAD" var(--grade); }
-    to { font-variation-settings: "wght" 900, "GRAD" var(--grade); }
-  }
-}
+.mark { font-size: min(21vw, 208px); line-height: 1.02; margin: 0 0 0.12em; letter-spacing: -0.015em; font-weight: 800; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
   color: var(--ink); text-decoration: none; font-size: 16px; background: var(--panel); }
+header .links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+header .btn { justify-content: center; text-align: center; padding-inline: 5px; min-height: 44px; }
+@media (max-width: 979px) { header .links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 519px) {
+  header .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  header .btn { font-size: clamp(14px, 4.25vw, 16px); }
+}
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .sample:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* playground */
 .play { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
-.stage { padding: 26px 28px; border-right: 1px solid var(--line); min-width: 0; display: grid; gap: 12px; align-content: start; border-radius: 10px 0 0 10px; }
-.stage.dark { background: #101216; color: #ebedf0; }
-.sample { font-size: var(--size, 44px); line-height: 1.22; outline: none; overflow-wrap: anywhere; min-height: 2.4em; }
+.stage { padding: 22px 24px; border-right: 1px solid var(--line); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; border-radius: 10px 0 0 10px; }
+.stage.light { --panel: #fff; --paper: #fff; --ink: #15171b; --line: #dfe2e7; --muted: #646a75; --accent: #1f5fd6; color-scheme: light; }
+.stage.dark { --panel: #101216; --paper: #101216; --ink: #ebedf0; --line: #333945; --muted: #a7adba; --accent: #6ea2ff; color-scheme: dark; }
+.stage, .stage > * { background: var(--panel); color: var(--ink); }
+.sample { font-size: 44px; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto;
+  min-height: 2.5em; max-height: max(45vh, 2.5em); padding: .08em .12em; margin-inline: -.12em; }
 .readout { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.stage.dark .readout { color: #9aa1ad; }
-.controls { padding: 22px; display: grid; gap: 22px; align-content: start; }
+.controls { padding: 20px; display: grid; gap: 17px; align-content: start; }
 .axis { display: grid; gap: 4px; }
 .axis .head { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
 .axis output { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -95,16 +152,33 @@ header { display: grid; gap: 14px; padding-top: 24px; }
 .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
 .toggles button { font: inherit; font-size: 14px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 .toggles button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.controls .toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.controls .toggles button { padding: 7px 5px; }
+.play-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.play-tools[hidden] { display: none; }
+.play-tools label, .variant-pickers label { font-size: 14px; font-weight: 600; }
+.play-tools select, .variant-pickers select { min-width: 0; max-width: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; }
+.play-tools button { margin-left: auto; font: inherit; font-size: 14px; color: var(--muted); background: transparent; padding: 4px; cursor: pointer; border: 0; }
+.play-tools button:hover { color: var(--ink); text-decoration: underline; }
+.variants { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.variants code, .alphabet-list code { font: 12px var(--mono); color: var(--muted); }
+.variants .toggles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.variants .toggles button { padding: 9px 5px; display: grid; grid-template-columns: 2.8em minmax(0, 1fr); align-items: center; gap: 4px; text-align: left; font-size: 13px; line-height: 1.25; }
+.variants .toggles button:hover { border-color: var(--muted); }
+.variants button code { display: block; margin-top: 3px; }
+.variants button[aria-pressed="true"] code { color: inherit; }
+.variant-glyph { font-size: 31px; font-weight: 400; line-height: 1.25; text-align: center; }
+.variant-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.variant-pickers label { display: grid; gap: 3px; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.variant-pickers .variant-glyph { grid-row: span 2; padding-inline: 5px 8px; min-width: 2.3em; }
 
 /* weight against grade */
 .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .vcol { padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.vtext { font-size: 18px; line-height: 1.5; max-width: 28.75ch; transition: font-variation-settings .9s ease; }
+.vtext { font-size: 18px; line-height: 1.5; max-width: 28.75ch; }
 .vcol .lines { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.versus.on .vw .vtext { font-variation-settings: "wght" 550, "GRAD" var(--grade); }
-.versus.on .vg .vtext { font-variation-settings: "wght" 400, "GRAD" calc(var(--grade) + 150); }
-.vw .vtext, .vg .vtext { font-variation-settings: "wght" 400, "GRAD" var(--grade); }
-@media (prefers-reduced-motion: reduce) { .vtext { transition: none; } }
+.versus.on .vw .vtext { font-variation-settings: "wght" 550; }
+.versus.on .vg .vtext { font-variation-settings: "GRAD" 150; }
 
 /* told apart */
 .apart { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
@@ -117,10 +191,36 @@ header { display: grid; gap: 14px; padding-top: 24px; }
 :root[data-theme="dark"] .math img { filter: invert(1) hue-rotate(180deg); opacity: .92; }
 .math .panel { padding: 20px; display: grid; gap: 16px; }
 .alphas { font-size: 30px; line-height: 1.5; overflow-wrap: anywhere; }
-.math-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 20px; }
-.math-live { padding: 24px; overflow-x: auto; font-size: 27px; }
-.math-live math, .math-choice .glyphs { font-family: "Anodyne Math", Anodyne, sans-serif; }
-.math-live math { margin-block: 18px; }
+.archive-choice { display: inline-flex; gap: .45em; align-items: center; cursor: pointer; color: var(--muted); font-size: 14px; }
+.archive-choice input { accent-color: var(--accent); margin: 0; }
+.archive-note { color: var(--muted); font-size: 14px; }
+.archive-note:empty { display: none; }
+#earlier-sample { position: static; font-family: "Anodyne Previous", sans-serif; min-height: 0; }
+.alphabet-list { padding: 6px 22px; }
+#alphabet-tools { margin-bottom: 12px; }
+#alphabet-tools label { display: grid; gap: 5px; min-width: 0; }
+#alphabet-tools input[type="text"] { min-width: 0; width: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--panel); font: inherit; font-size: 16px; font-weight: 400; font-family: "Anodyne Sample", sans-serif; }
+#alphabet-entry { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
+#alphabet-entry[hidden] { display: none; }
+#alphabet-tools .archive-choice { display: inline-flex; font-weight: 400; align-self: end; padding-block: 8px; }
+#alphabet-reset { align-self: end; padding-block: 8px; }
+#alphabet-tools .archive-note { flex-basis: 100%; }
+#alphabet-tools select { width: 100%; }
+.alphabet-row span { overflow-wrap: anywhere; min-width: 0; white-space: pre-wrap; font-style: var(--hand-style, normal); font-variation-settings: var(--hand-axes, normal); }
+.alphabet-row .archive { font-family: "Anodyne Previous", sans-serif; color: var(--muted); }
+.alphabet-row span + .archive { grid-column: 2; }
+.alphabet-row .archive + .archive { grid-column: 3; }
+.alphabet-row { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr; gap: 12px; align-items: center; padding-block: 12px; }
+.alphabet-row + .alphabet-row { border-top: 1px solid var(--line); }
+.alphabet-row code { margin-right: 8px; }
+.alphabet-row span { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.35; font-optical-sizing: none; font-feature-settings: var(--hand) 1, "ssty" var(--ssty, 0); }
+.alphabet-row.chancery .archive { font-feature-settings: "ss01" 1, "ss14" 1, "ssty" var(--ssty, 0); }
+.math-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 20px; }
+.math-hand { padding-inline: 20px; align-items: center; }
+.math-live { padding: 24px; font-size: 27px; }
+#math-render { overflow-x: auto; }
+#math-render:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.math-live math { margin-block: 18px; font-family: "Anodyne Sample", sans-serif; }
 .math-editor { padding: 20px 24px 0; display: grid; gap: 10px; }
 .math-editor[hidden] { display: none; }
 .math-editor label { font-size: 14px; font-weight: 600; }
@@ -215,24 +315,74 @@ pre { margin: 0; padding: 12px 14px; background: var(--code); border-radius: 7px
 
 footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px; color: var(--muted); display: grid; gap: 6px; }
 
+@media (min-width: 761px) and (max-width: 1000px), (max-width: 680px) {
+  .variants .toggles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .variant-pickers { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
-  .play { grid-template-columns: 1fr; }
-  .stage { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+  .play { grid-template-columns: minmax(0, 1fr); }
+  /* Keep the editable line visible while the controls scroll underneath. */
+  .stage { display: contents; }
+  .stage > * { margin: 0; padding-inline: 14px; }
+  #text-tools { padding-block: 14px 8px; border-radius: 10px 10px 0 0; }
+  .sample { position: sticky; top: 0; z-index: 1; min-height: min(2.5em, 32svh); max-height: 32svh; padding-block: 8px; }
+  .sample:focus-visible { outline-offset: -2px; }
+  .stage .readout { padding-block: 6px 12px; }
+  .variants { padding-block: 12px 16px; }
+  .controls { border-top: 1px solid var(--line); padding: 16px 14px; }
+  .play :is(button, input, select) { scroll-margin-top: 33svh; }
+  .math-live { padding: 14px; }
+  .alphabet-list { padding-inline: 14px; }
+  .alphabet-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; }
+  .alphabet-row div { grid-column: 1 / -1; }
+  .alphabet-row span + .archive { grid-column: 1; }
+  .alphabet-row .archive + .archive { grid-column: 2; }
+  #alphabet-tools label { max-width: 100%; }
   .versus { grid-template-columns: 1fr; }
   .charset div { grid-template-columns: 1fr; gap: 2px; }
-  .math-controls { grid-template-columns: 1fr; gap: 15px; }
+  .math-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding: 14px; }
+  .math-hand { padding-inline: 14px; }
+  .math-editor { padding-inline: 14px; }
+  .math-editor textarea { min-height: 9em; }
+}
+@media (max-width: 560px) {
+  #text-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  #text-tools[hidden] { display: none; }
+  #text-tools label { position: absolute; clip-path: inset(50%); }
+  .variant-glyph { font-size: 28px; }
+  .alphabet-row { grid-template-columns: minmax(0, 1fr); }
+  .alphabet-row span { font-size: 29px; }
+  #alphabet-list .alphabet-row span.archive { grid-column: 1; }
+  .alphabet-row span[lang="el"] { order: 1; }
+}
+@media (max-width: 360px) {
+  .variants .toggles button { grid-template-columns: 2.15em minmax(0, 1fr); }
+  .variant-glyph { font-size: 24px; }
+  .math-controls .head { font-size: 13px; }
+}
+@media (max-width: 760px) and (max-height: 480px) {
+  .sample { position: static; max-height: max(50vh, 1.5em); }
 }
 </style>
+<noscript><style>
+  .play .controls, .variants, .stage .readout, .math-controls, .math-hand, .math-choice button, #t-versus { display: none; }
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .stage { border: 0; border-radius: 10px; }
+  .sample { position: static; max-height: none; }
+</style></noscript>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <span class="label">A sans-serif for text, maths and code</span>
+    <span class="label">Version 0.800 · A sans-serif for text, maths and code</span>
     <h1 class="mark">Anodyne</h1>
-    <p class="lede">The grotesque of TeX Gyre Heros, URW’s Nimbus Sans as the TeX users groups keep it, drawn into a variable font with an OpenType MATH table: every weight from 100 to 900, every width down to extra-condensed, optical sizes from captions to display, and a grade axis that makes text darker or lighter without moving a letter. Latin, Greek and Cyrillic, small capitals, IPA and the maths alphabets are in Heros’ design; operators on one maths axis and the formula machinery come from Lisnoti and Noto Sans Math.</p>
+    <p class="lede">Anodyne pairs the text proportions of <a href="review/heros.html">TeX Gyre Heros</a> with a new set of drawings for equations. Try the 72 masters in each slant, compare seven <a href="#alphabets">maths alphabets</a> in Latin and Greek, or adjust the grade to darken a line without changing its length.</p>
     <div class="links">
-      <a class="btn primary" href="https://github.com/japhba/anodyne/archive/refs/heads/main.zip">Download</a>
+      <a class="btn primary" href="#use">Download fonts</a>
+      <a class="btn" href="review/studies.html">Compare masters</a>
+      <a class="btn" href="review/index.html">Inspect glyphs</a>
+      <a class="btn" href="images/Anodyne-proof.pdf">28-page proof</a>
       <a class="btn" href="https://github.com/japhba/anodyne">Source on GitHub</a>
       <a class="btn" href="https://overlyx.app">Used in OverLyX</a>
     </div>
@@ -242,8 +392,73 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
     <h2 id="try">Try it</h2>
     <div class="panel play">
       <div class="stage" id="stage">
-        <div class="sample" id="sample" contenteditable="true" spellcheck="false" aria-label="Sample text, editable">Set J = l = 1 and I₀ = 10 mA: 0.1 % of O-rings fail, α ≈ 0.05, χ² = 3.84, so x ∈ [0, 1] ⇒ f(x) ≤ 1 ± 0.01.</div>
-        <div class="readout" id="readout">On one line this text is 0 px wide.</div>
+        <div class="play-tools" id="text-tools" hidden>
+          <label for="text-preset">Edit a sample</label>
+          <select id="text-preset">
+            <option value="text">Text &amp; symbols</option>
+            <option value="lowercase">Lowercase a, e, n</option>
+            <option value="letters">Letterforms</option>
+            <option value="alphabets">Latin &amp; Greek</option>
+            <option value="greek" data-lang="el">Greek</option>
+            <option value="cyrillic" data-lang="und-Cyrl">Cyrillic</option>
+            <option value="devanagari" data-lang="hi">Devanagari</option>
+            <option value="phonetics" data-lang="und-fonipa">Phonetics</option>
+            <option value="script">Unicode script letters</option>
+            <option value="figures">Figures &amp; fractions</option>
+          </select>
+          <button type="button" id="clear-features">Reset features</button>
+        </div>
+        <div class="sample" id="sample" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Sample text, editable" aria-describedby="readout">Jill left the office at 10:05.
+3/40 = 0.075 ≈ 0.08
+Il1 O0 · Ŋ ƒ · φϕ βϐ · 𝒜𝒶 ℬ𝒷</div>
+        <div class="readout"><span id="readout"></span> <span id="stage-font" role="status"></span></div>
+        <div class="play-tools" id="text-history" hidden>
+          <label class="archive-choice"><input type="checkbox" id="text-compare" aria-controls="earlier-sample">Compare 0.700 · 26–27 MB per slant</label>
+          <span class="archive-note" id="text-status" role="status"></span>
+        </div>
+        <div id="earlier-sample" class="sample" hidden aria-label="Anodyne 0.700"></div>
+        <div class="variants">
+          <div class="toggles" role="group" aria-label="OpenType alternates in the sample">
+            <button type="button" id="t-cv03" aria-pressed="false" data-feature="cv03"><span class="variant-glyph" aria-hidden="true">J</span><span>Descending J<code>cv03</code></span></button>
+            <button type="button" id="t-cv04" aria-pressed="false" data-feature="cv04"><span class="variant-glyph" aria-hidden="true">t</span><span>Tapered t<code>cv04</code></span></button>
+            <button type="button" id="t-cv06" aria-pressed="false" data-feature="cv06"><span class="variant-glyph" aria-hidden="true">ƒ</span><span>Straight florin<code>cv06</code></span></button>
+            <button type="button" id="t-cv07" aria-pressed="false" data-feature="cv07"><span class="variant-glyph" aria-hidden="true">a</span><span>Flat-footed a<code>cv07</code></span></button>
+            <button type="button" id="t-ss15" aria-pressed="false" data-feature="ss15"><span class="variant-glyph" aria-hidden="true">Il</span><span>Serifed I, tailed l<code>ss15</code></span></button>
+            <button type="button" id="t-zero" aria-pressed="false" data-feature="zero"><span class="variant-glyph" aria-hidden="true">0</span><span>Slashed zero<code>zero</code></span></button>
+            <button type="button" id="t-dlig" aria-pressed="false" data-feature="dlig"><span class="variant-glyph" aria-hidden="true">ffi</span><span>Ligatures<code>dlig</code></span></button>
+            <button type="button" id="t-ss01" aria-pressed="false" data-feature="ss01" title="Use Chancery for Unicode script letters such as 𝒜 and 𝒶"><span class="variant-glyph" aria-hidden="true">𝒶</span><span>Chancery<code>ss01</code></span></button>
+            <button type="button" id="t-cv08" aria-pressed="false" data-feature="cv08"><span class="variant-glyph" aria-hidden="true">φ</span><span>Closed phi<code>cv08</code></span></button>
+            <button type="button" id="t-cv09" aria-pressed="false" data-feature="cv09"><span class="variant-glyph" aria-hidden="true">ϐ</span><span>Medial beta<code>cv09</code></span></button>
+            <button type="button" id="t-ss06" aria-pressed="false" data-feature="ss06" title="Keep accents on Greek small capitals"><span class="variant-glyph" aria-hidden="true">ἄ</span><span>Greek accents<code>ss06</code></span></button>
+            <button type="button" id="t-ss07" aria-pressed="false" data-feature="ss07"><span class="variant-glyph" aria-hidden="true">ᾼ</span><span>Adscript iota<code>ss07</code></span></button>
+          </div>
+          <div class="variant-pickers">
+            <label>
+              <span class="variant-glyph" aria-hidden="true">Ŋ</span>
+              <span>Capital Eng <code>cv05</code></span>
+              <select id="t-cv05">
+                <option value="0">Default</option>
+                <option value="1">1 · Rounded, descending</option>
+                <option value="2">2 · Diagonal, long return</option>
+                <option value="3">3 · Rounded, open left</option>
+              </select>
+            </label>
+            <label>
+              <span class="variant-glyph" aria-hidden="true">Aβ</span>
+              <span>Latin &amp; Greek</span>
+              <select id="greek-style">
+                <option value="">Text</option>
+                <option value="ss08">Script · ss08</option>
+                <option value="ss09">Bold script · ss09</option>
+                <option value="ss10">Fraktur · ss10</option>
+                <option value="ss11">Bold Fraktur · ss11</option>
+                <option value="ss12">Double-struck · ss12</option>
+                <option value="ss13">Monospace · ss13</option>
+                <option value="ss14">Chancery · ss14</option>
+              </select>
+            </label>
+          </div>
+        </div>
       </div>
       <div class="controls">
         <div class="axis">
@@ -252,21 +467,21 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
           <div class="rungs" data-for="wght"><button type="button" data-v="100" style="left:0%">Thin</button><button type="button" data-v="400" style="left:37.5%">Regular</button><button type="button" data-v="700" style="left:75%">Bold</button><button type="button" data-v="900" style="left:100%">Black</button></div>
         </div>
         <div class="axis">
-          <div class="head"><label for="wdth">Width</label><output id="wdth-out">100</output></div>
+          <div class="head"><label for="wdth">Width</label><output id="wdth-out">100%</output></div>
           <input id="wdth" type="range" min="62.5" max="100" step="0.5" value="100">
           <div class="rungs" data-for="wdth"><button type="button" data-v="62.5" style="left:0%">62.5</button><button type="button" data-v="75" style="left:33.3%">Condensed</button><button type="button" data-v="100" style="left:100%">Normal</button></div>
         </div>
         <div class="axis">
           <div class="head"><label for="grad">Grade</label><output id="grad-out">0</output></div>
           <input id="grad" type="range" min="-100" max="150" step="1" value="0">
-          <div class="rungs" data-for="grad"><button type="button" data-v="-50" style="left:20%">Lighter</button><button type="button" data-v="0" style="left:40%">Normal</button><button type="button" data-v="50" style="left:60%">Darker</button><button type="button" data-v="100" style="left:80%">Darkest</button></div>
+          <div class="rungs" data-for="grad"><button type="button" data-v="-100" style="left:0%">Lightest</button><button type="button" data-v="0" style="left:40%">Normal</button><button type="button" data-v="50" style="left:60%">Darker</button><button type="button" data-v="150" style="left:100%">Darkest</button></div>
         </div>
         <div class="axis">
           <div class="head"><label for="size">Size</label><output id="size-out">44 px</output></div>
           <input id="size" type="range" min="12" max="120" step="1" value="44">
         </div>
         <div class="axis">
-          <div class="head"><label for="opsz">Optical size</label><output id="opsz-out">auto</output></div>
+          <div class="head"><label for="opsz">Optical size</label><output id="opsz-out">14</output></div>
           <input id="opsz" type="range" min="6" max="72" step="1" value="14">
           <div class="rungs" data-for="opsz"><button type="button" data-v="6">Caption</button><button type="button" data-v="14">Text</button><button type="button" data-v="72">Display</button><button type="button" data-v="auto">Auto</button></div>
         </div>
@@ -275,19 +490,18 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
           <button type="button" id="t-dark" aria-pressed="false">Light on dark</button>
           <button type="button" id="t-smcp" aria-pressed="false" data-feature="smcp">Small caps</button>
           <button type="button" id="t-frac" aria-pressed="false" data-feature="frac">Fractions</button>
-          <button type="button" id="t-ss01" aria-pressed="false" data-feature="ss01">Chancery 𝒜</button>
           <button type="button" id="t-onum" aria-pressed="false" data-feature="onum">Old-style 1984</button>
           <button type="button" id="t-pnum" aria-pressed="false" data-feature="pnum">Proportional</button>
-          <button type="button" id="t-ss15" aria-pressed="false" data-feature="ss15">Serifed I, tailed l</button>
-          <button type="button" id="t-zero" aria-pressed="false" data-feature="zero">Slashed zero</button>
         </div>
       </div>
     </div>
+    <p>Choose “Lowercase a, e, n” to try the new curves in words. <a href="review/heros.html#cut=regular&amp;glyph=a&amp;measure=join">Overlay Anodyne and TeX Gyre Heros</a> to measure the strokes in eight matching cuts. You can also <a href="review/studies.html#lowercase">follow the letters across the masters</a> or <a href="images/Anodyne-lowercase.pdf">print the lowercase proof</a>.</p>
+    <p class="readout">The first change to a variable axis loads a 22–23 MB font per slant. Some browsers also need its 86–90 MB TrueType file.</p>
   </section>
 
   <section aria-labelledby="grade">
     <h2 id="grade">Darker without reflowing</h2>
-    <p>Weight changes the width of every letter, so a paragraph breaks into new lines. Grade gives the strokes of a heavier or lighter weight at the widths of this one, so lines stay where they are: for light text on dark backgrounds (this page takes 25 off in dark mode), for screens and projectors that wash text out, and for emphasis that must not move anything.</p>
+    <p>Weight can change the width of a letter and move a word onto the next line. Grade changes the thickness of the strokes while keeping the spacing. Try it for emphasis or to compensate for a bright screen. Starting from grade 0, the “Light on dark” button lowers the grade to −25.</p>
     <div class="toggles"><button type="button" id="t-versus" aria-pressed="false">Darken both</button></div>
     <div class="versus" id="versus">
       <div class="panel vcol vw"><span class="label">Weight 400 → 550</span><div class="vtext">The derivative of a sum is the sum of the derivatives, and the integral of 1/x is ln |x| + C for x ≠ 0.</div><div class="lines"></div></div>
@@ -296,11 +510,25 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
   </section>
 
   <section aria-labelledby="opsz-h">
+    <script>
+      // Wait until the specimen approaches the viewport before fetching
+      // its variable Greek and Cyrillic subsets. Print always uses them.
+      (function (section) {
+        if (!window.IntersectionObserver) return;
+        var near = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (item) { return item.isIntersecting; })) return;
+          near.disconnect();
+          section.classList.remove('defer-opsz');
+        }, { rootMargin: '220px 0px' });
+        section.classList.add('defer-opsz');
+        near.observe(section);
+      })(document.currentScript.parentElement);
+    </script>
     <h2 id="opsz-h">Optical sizes</h2>
-    <p>Small text needs sturdier strokes, a little more room between letters and a taller x-height; large text wants the opposite. The optical-size axis runs from 6 (captions) through 14 (text, the default and the static faces) to 72 (display). Browsers set it from the font size by themselves, so every line below is plain Anodyne at its own size.</p>
+    <p>Small text gets sturdier strokes, a little more room between letters and a taller x-height. The optical-size axis runs from 6 (captions) through 14 (text, the default and the static faces) to 72 (display). Here the browser sets it from the size of each line.</p>
     <div class="panel opsz-demo">
       <div style="font-size:9px">9 px: Caption-sized figures read 0.1 %, 2.5 mA and α ≈ 0.05 without filling in.</div>
-      <div style="font-size:14px">14 px: The text drawing is TeX Gyre Heros as drawn, with its own spacing and kerning.</div>
+      <div style="font-size:14px">14 px: Compare the spacing in AVATAR, Ångström and ἄνθρωπος.</div>
       <div style="font-size:24px">24 px: Headings tighten up and lighten a touch.</div>
       <div style="font-size:56px; line-height:1.1">56 px: Display Жизнь αβγ</div>
     </div>
@@ -308,11 +536,14 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
 
   <section aria-labelledby="apart">
     <h2 id="apart">Told apart, if you ask</h2>
-    <p>Heros draws capital I and lowercase l as the same plain bar, as Helvetica does. Stylistic set 15 (<code>ss15</code>) gives I serifs and l a tail for code, maths and identifiers; <code>zero</code> slashes the zero, and the operators keep to one maths axis.</p>
+    <p>In running text, capital I and lowercase l are plain strokes. Turn on <code>ss15</code> for a serifed I and a tailed l, including accented forms. Greek capital iota and Cyrillic І get serifs too. The mathematical letters 𝖨 and 𝗅 already have distinct shapes.</p>
     <div class="apart">
       <div class="panel cell"><span class="g">Il1|</span><small>capital I, ell, one, bar</small></div>
       <div class="panel cell"><span class="g" style="font-feature-settings:'ss15' 1">Il1|</span><small>the same with <code>ss15</code></small></div>
       <div class="panel cell"><span class="g">O0o</span><small>capital O, zero, o</small></div>
+      <div class="panel cell"><span class="g" style="font-feature-settings:'zero' 1">O0o</span><small>with <code>zero</code></small></div>
+      <div class="panel cell"><span class="g" style="font-feature-settings:'ss15' 1">ÍľΊЇ</span><small>accents with <code>ss15</code></small></div>
+      <div class="panel cell"><span class="g">Θϴ</span><small>theta and its symbol</small></div>
       <div class="panel cell"><span class="g">αa</span><small>alpha, a</small></div>
       <div class="panel cell"><span class="g">χx×</span><small>chi, x, times</small></div>
       <div class="panel cell"><span class="g">−-–</span><small>minus, hyphen, dash</small></div>
@@ -322,16 +553,49 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
     </div>
   </section>
 
+  <section aria-labelledby="alphabets">
+    <h2 id="alphabets">Seven maths alphabets</h2>
+    <p>Type ordinary letters in either field. The seven sets <code>ss08</code>–<code>ss14</code> change the shapes of Latin and Greek letters while keeping your text intact. <a href="?sample=alphabets&amp;style=ss10#try">Try ABC and ΑΒΓ in Fraktur</a> or compare the loops of Script with the sharper turns of Chancery. For Unicode script letters such as 𝒜 and 𝒶, use <code>ss01</code> to select Chancery. <a href="review/studies.html#script">Compare the old and new drawings</a>, <a href="images/Anodyne-alphabets.pdf">print the seven alphabets</a> or try your own words below.</p>
+    <div class="play-tools" id="alphabet-tools" hidden>
+      <div id="alphabet-entry" hidden>
+        <label>Latin letters<input type="text" id="alphabet-latin" spellcheck="false" autocomplete="off" value="Aa Bb Gg Hh Qq"></label>
+        <label>Greek letters<input type="text" id="alphabet-greek" lang="el" spellcheck="false" autocomplete="off" value="Αα Ββ Γγ Ηη ἄᾧ"></label>
+      </div>
+      <label>Master<select id="alphabet-master"></select></label>
+      <label>Slant<select id="alphabet-face"><option>Roman</option><option>Italic</option></select></label>
+      <label>Drawing at the same scale
+        <select id="alphabet-size">
+          <option value="0">Main line</option>
+          <option value="1">First subscript · ssty 1</option>
+          <option value="2">Nested subscript · ssty 2</option>
+        </select>
+      </label>
+      <label class="archive-choice"><input type="checkbox" id="alphabet-compare" aria-controls="alphabet-list">Compare 0.700 · 26–27 MB per slant</label>
+      <button type="button" id="alphabet-reset">Reset</button>
+      <span class="archive-note" id="alphabet-list-font" role="status"></span>
+      <span class="archive-note" id="alphabet-status" role="status"></span>
+    </div>
+    <div class="panel alphabet-list" id="alphabet-list" aria-label="Latin and Greek letters in seven maths alphabets">
+      <div class="alphabet-row" style="--hand:'ss08'"><div><code>ss08</code>Script</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row" style="--hand:'ss09'"><div><code>ss09</code>Bold script</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row" style="--hand:'ss10'"><div><code>ss10</code>Fraktur</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row" style="--hand:'ss11'"><div><code>ss11</code>Bold Fraktur</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row" style="--hand:'ss12'"><div><code>ss12</code>Double-struck</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row" style="--hand:'ss13'"><div><code>ss13</code>Monospace</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+      <div class="alphabet-row chancery" style="--hand:'ss14'"><div><code>ss14</code>Chancery</div><span>Aa Bb Gg Hh Qq</span><span lang="el">Αα Ββ Γγ Ηη ἄᾧ</span></div>
+    </div>
+  </section>
+
   <section class="math" aria-labelledby="math">
     <h2 id="math">Formulas</h2>
-    <p>Anodyne carries the OpenType MATH table of Noto Sans Math, by way of Lisnoti, at Computer Modern’s proportions: fractions, radicals, big operators with limits, stretchy brackets and accents come from the font’s own data, in LuaLaTeX, in Word, and in OverLyX’s editor. Its bold, italic, bold italic, double-struck and monospace alphabets, Latin and Greek, are drawn from Heros; script and fraktur keep their own designs. (The specimen image below still shows version 0.600.)</p>
+    <p>Anodyne’s OpenType MATH table tells LuaLaTeX, Word and the OverLyX editor how to set fractions, grow radicals and brackets, and place limits and accents. For subscripts and superscripts, the font supplies two smaller cuts through <code>ssty</code>. Look for wider counters and sturdier hairlines in the nested indices.</p>
     <div class="panel">
       <img src="images/math.png" alt="The complete Stack Exchange and OverLyX math-font example, typeset in Anodyne: complex analysis, large operators, accents, alphabets, roots, matrices and six mathematical choices">
       <p><a href="images/math.png">Full-resolution image</a> · <a href="images/math.svg">Vector SVG</a> · <a href="images/math.pdf">Print PDF</a><br><small>Test expressions from <a href="https://tex.stackexchange.com/q/425098">Henri Menke’s Stack Exchange example</a>, also used by OverLyX. New explanatory wording, layout and Anodyne examples. Adapted specimen: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; original: <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Font: SIL OFL 1.1.</small></p>
       <div class="alphas" aria-label="Maths alphabets">𝐀𝐁𝐂 𝐴𝐵𝐶 𝑨𝑩𝑪 𝒜ℬ𝒞 𝔄𝔅ℭ 𝔸𝔹ℂ 𝖠𝖡𝖢 𝙰𝙱𝙲 ∑∏∫∮ √∞ ∀∃∂∇</div>
       <details>
         <summary>See all seven Greek mathematical alphabets</summary>
-        <p>Roundhand and bold script, fraktur and bold fraktur, double-struck, monospace and chancery. Each includes both cases, mathematical variants, modern accents and the source font’s polytonic forms.</p>
+        <p>Each alphabet includes both cases, mathematical variants, modern accents and polytonic Greek.</p>
         <a href="images/greek-math-styles.png"><img src="images/greek-math-styles.png" loading="lazy" alt="Seven Anodyne Greek style specimens, each with full uppercase and lowercase alphabets, variants, modern accents and polytonic examples"></a>
         <p><a href="images/greek-math-styles.svg">Greek alphabet SVG</a> · <a href="images/greek-math-styles.pdf">Greek alphabet PDF</a></p>
       </details>
@@ -340,25 +604,31 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
 
   <section aria-labelledby="math-lab">
     <h2 id="math-lab">Maths with room to move</h2>
-    <p>Change the weight, width and grade of a whole formula. Choose upright integrals or a different convention for relations and sets; the letters, operators and accents belong together. Try Greek alphabets for script, fraktur, double-struck and monospaced Greek, including accented letters.</p>
+    <p>Adjust all four axes of a formula. Try the alphabet examples in the TeX editor, or choose upright integrals and other conventions for relations and sets below.</p>
     <div class="panel">
       <div class="math-controls">
         <div class="axis"><div class="head"><label for="math-wght">Maths weight</label><output id="math-wght-out">400</output></div><input id="math-wght" type="range" min="100" max="900" step="1" value="400"></div>
         <div class="axis"><div class="head"><label for="math-wdth">Maths width</label><output id="math-wdth-out">100%</output></div><input id="math-wdth" type="range" min="62.5" max="100" step="0.5" value="100"></div>
         <div class="axis"><div class="head"><label for="math-grad">Maths grade</label><output id="math-grad-out">0</output></div><input id="math-grad" type="range" min="-100" max="150" step="1" value="0"></div>
+        <div class="axis"><div class="head"><label for="math-opsz">Optical size</label><output id="math-opsz-out">14</output></div><input id="math-opsz" type="range" min="6" max="72" step="1" value="14"></div>
+      </div>
+      <div class="archive-note math-hand" id="math-live-font" role="status"></div>
+      <div class="toggles math-hand" role="group" aria-label="Script style">
+        <button type="button" data-math-feature="ss01" aria-pressed="false">Use Chancery</button>
+        <span class="readout">Switch <code>\mathcal</code> from Script to Chancery for Latin and Greek, in both cases.</span>
       </div>
       <div class="math-editor" id="math-editor" hidden>
         <label for="math-tex">Write a formula in TeX</label>
         <textarea id="math-tex" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000" aria-describedby="math-editor-status">\sum_{k=1}^{n}\frac{\alpha_k x^{2k}}{\sqrt{1+\beta_k^2}}\le\int_{-\infty}^{\infty}\left|\frac{\partial\Phi}{\partial t}\right|\,\mathrm{d}t</textarea>
         <div class="math-editor-tools">
           <label for="math-preset">Try</label>
-          <select id="math-preset"><option value="calculus">Calculus</option><option value="sets">Sets and relations</option><option value="quantum">Quantum mechanics</option><option value="delimiters">Tall delimiters</option><option value="greek">Greek alphabets</option><option value="fullfont">Full font preview</option></select>
+          <select id="math-preset"><option value="calculus">Calculus</option><option value="sets">Sets and relations</option><option value="quantum">Quantum mechanics</option><option value="delimiters">Tall delimiters</option><option value="alphabets">Latin and Greek pairs</option><option value="greek">Greek alphabets</option><option value="fullfont">Full font preview</option><option value="custom" hidden>Custom formula</option></select>
           <button type="button" id="math-render-button" class="btn primary" disabled>Render formula</button>
         </div>
         <p class="math-editor-status" id="math-editor-status" role="status" aria-live="polite">Loading the TeX editor…</p>
       </div>
       <div class="math-live" id="math-live">
-        <div id="math-render">
+        <div id="math-render" role="region" aria-label="Rendered formula" tabindex="0">
         <math display="block" aria-label="A sum of fractions is at most an integral">
           <mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><msub><mi>α</mi><mi>k</mi></msub><msup><mi>x</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup></mrow><msqrt><mrow><mn>1</mn><mo>+</mo><msubsup><mi>β</mi><mi>k</mi><mn>2</mn></msubsup></mrow></msqrt></mfrac><mo>≤</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mrow><mo>|</mo><mfrac><mrow><mo>∂</mo><mi>Φ</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>|</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow>
         </math>
@@ -373,12 +643,11 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
           <figure><figcaption>Vertical negations</figcaption><math display="block" data-math-example="ss05"><mrow><mi>A</mi><mo>≠</mo><mi>B</mi><mo>,</mo><mspace width=".5em"/><mi>A</mi><mo>⊄</mo><mi>B</mi></mrow></math></figure>
           <figure><figcaption>Oval empty set</figcaption><math display="block" data-math-example="cv01"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math></figure>
           <figure><figcaption>Lowered-bar ℏ</figcaption><math display="block" data-math-example="cv02"><mrow><mi>E</mi><mo>=</mo><mi>ℏ</mi><mi>ω</mi></mrow></math></figure>
-          <figure><figcaption>Chancery script capitals</figcaption><math display="block" data-math-example="ss01"><mrow><mi mathvariant="normal">𝒜</mi><mo>⊂</mo><mi mathvariant="normal">ℬ</mi><mo>∪</mo><mi mathvariant="normal">𝒞</mi></mrow></math></figure>
+          <figure><figcaption>Script letters</figcaption><math display="block" data-math-example="ss01"><mrow><mi mathvariant="normal">𝒶</mi><mo>∈</mo><mi mathvariant="normal">𝒜</mi><mo>⊂</mo><mi mathvariant="normal">ℬ</mi><mo>∪</mo><mi mathvariant="normal">𝒞</mi></mrow></math></figure>
         </div>
       </div>
     </div>
-    <p class="readout">For precise stretched constructions in TeX or desktop apps, export a math instance at your chosen axes; see the build instructions in the source.</p>
-    <div class="toggles" aria-label="Script style"><button type="button" data-math-feature="ss01" aria-pressed="false">Use chancery script capitals</button><span class="readout">Roundhand script is the default.</span></div>
+    <p class="readout">For precise stretched constructions in TeX or desktop apps, follow the <a href="https://github.com/japhba/anodyne#readme">build instructions</a> to export a maths font at your chosen axis settings.</p>
     <div class="math-choice toggles" id="math-choices">
       <article class="panel"><h3>Upright integrals</h3><div class="glyphs"><span>∫ ∮ ∭</span><span style="font-feature-settings:'ss02' 1">∫ ∮ ∭</span></div><small>Following Noto Sans Math, Fira Math and XITS.</small><button type="button" data-math-feature="ss02" aria-pressed="false">Use upright integrals</button></article>
       <article class="panel"><h3>Slanted inequalities</h3><div class="glyphs"><span>≤ ≥</span><span style="font-feature-settings:'ss03' 1">≤ ≥</span></div><small>Another familiar convention, as in Lete Sans and KpMath.</small><button type="button" data-math-feature="ss03" aria-pressed="false">Use slanted inequalities</button></article>
@@ -443,32 +712,39 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
 <details class="mf-catalog" id="mf-catalog" open><summary>Browse all font details and alternates</summary>
 <nav class="mf-jump" aria-label="Jump to a font"><a href="#mf-anodyne">Anodyne</a> <a href="#mf-lisnoti">Lisnoti</a> <a href="#mf-notosansmath">Noto Sans Math</a> <a href="#mf-firamath">Fira Math</a> <a href="#mf-letesans">Lete Sans Math</a> <a href="#mf-newcmsans">New Computer Modern Sans Math</a> <a href="#mf-kpsans">KpMath Sans</a> <a href="#mf-plexmath">IBM Plex Math</a> <a href="#mf-arsenalmath">Arsenal Math</a> <a href="#mf-luciole">Luciole Math</a> <a href="#mf-pennstander">Pennstander Math</a> <a href="#mf-neohellenic">GFS Neohellenic Math</a> <a href="#mf-latinmodern">Latin Modern Math</a> <a href="#mf-newcm">New Computer Modern Math</a> <a href="#mf-mlmodern">MLModern Math</a> <a href="#mf-concrete">Concrete Math</a> <a href="#mf-eulermath">Euler Math</a> <a href="#mf-neoeuler">Neo Euler</a> <a href="#mf-termes">TeX Gyre Termes Math</a> <a href="#mf-pagella">TeX Gyre Pagella Math</a> <a href="#mf-bonum">TeX Gyre Bonum Math</a> <a href="#mf-schola">TeX Gyre Schola Math</a> <a href="#mf-dejavu">TeX Gyre DejaVu Math</a> <a href="#mf-stixtwo">STIX Two Math</a> <a href="#mf-stix">STIX Math</a> <a href="#mf-xits">XITS Math</a> <a href="#mf-libertinus">Libertinus Math</a> <a href="#mf-asana">Asana Math</a> <a href="#mf-garamond">Garamond Math</a> <a href="#mf-erewhon">Erewhon Math</a> <a href="#mf-kpmath">KpMath</a> <a href="#mf-xcharter">XCharter Math</a> <a href="#mf-oldstandard">Old Standard Math</a> <a href="#mf-pl46">PL46 Math</a> <a href="#mf-berenis">Berenis ADF Pro Math</a></nav>
 <h3 class="mf-group">Sans-serif</h3><div class="mf-grid">
-<article class="panel mf-font mf-ours" id="mf-anodyne" data-font="anodyne" data-group="sans" data-capabilities="bold character-variants double-struck empty-set integral-styles math-table script-alternates script-forms slanted-inequalities upright-integrals vertical-negations" data-search="Anodyne Anodyne cv01 Oval empty set empty set ∅ cv02 Lowered-bar hbar planck constant over two pi ℏ cv03 Descending J J in 2 alphabets J cv04 Tapered t shoulder small letters tŧ ss01  script capitals 𝒜ℬ𝒞𝒟ℰℱ ss02 Upright integrals integrals ∫∬∭∮∯∰ ss03 Slanted inequalities relations ≤≥≰≱ ss04 Compact set symbols negated relations ∈∋∖∣∥∉ ss05 Vertical negation strokes negated relations ∉∌≠⊄⊅⊈ ss06    ss07  Greek capitals ᾈᾘᾨ ss08 Greek roundhand script Greek letters Α𝛼∂ϒℾ϶ ss09 Greek bold script Greek letters Α𝛼∂ϒℾ϶ ss10 Greek fraktur Greek letters Α𝛼∂ϒℾ϶ ss11 Greek bold fraktur Greek letters Α𝛼∂ϒℾ϶ ss12 Greek double-struck Greek letters Α𝛼∂ϒℾ϶ ss13 Greek monospace Greek letters Α𝛼∂ϒℾ϶ ss14 Greek chancery script Greek letters Α𝛼∂ϒℾ϶ ss15 Told apart: serifed I and tailed l capitals and small letters Il">
+<article class="panel mf-font mf-ours" id="mf-anodyne" data-font="anodyne" data-group="sans" data-capabilities="bold character-variants double-struck empty-set integral-styles math-table script-alternates script-forms slanted-inequalities upright-integrals vertical-negations" data-search="Anodyne Anodyne cv01 Oval empty set empty set ∅ cv02 Lowered-bar hbar planck constant over two pi ℏ cv03 Descending J capitals JǇǊЈͿ cv04 Tapered t shoulder small letters tŧ cv05 Eng forms capital eng ŊŊŊ cv06 Straight florin small f with hook ƒ cv07 Flat-footed a a in 31 alphabets a cv08 Closed phi Greek small phi φ cv09 Medial beta greek beta symbol ϐ salt  small letters aIͿӀꟷ𝖩 ss01 Chancery script script letters 𝒜ℋ𝒬𝒶ℊ𝓌 ss02 Upright integrals integrals ∫⨐⨑⨒⨓⨔ ss03 Slanted inequalities relations ≤≥≰≱ ss04 Compact set symbols negated relations ∈∋∖∣∥∉ ss05 Vertical negation strokes negated relations ∉∌≠⊄⊅⊈ ss06 Accents on Greek small capitals  ἄέἦῖὑῴ ss07 Greek adscript iota Greek capitals ᾈᾘᾨ ss08 Latin and Greek roundhand script Greek letters ACgΔβἄ ss09 Latin and Greek bold script Greek letters ACgΔβἄ ss10 Latin and Greek fraktur Greek letters ACgΔβἄ ss11 Latin and Greek bold fraktur Greek letters ACgΔβἄ ss12 Latin and Greek double-struck Greek letters Ag7Δβἄ ss13 Latin and Greek monospace Greek letters Ag7Δβἄ ss14 Latin and Greek chancery script Greek letters ACgΔβἄ ss15 Told apart — serifed I and tailed l capitals IΙlӏӀꟷ">
 <div class="mf-head"><h3>Anodyne</h3><span class="mf-lic">SIL Open Font License 1.1</span></div>
-<img class="mf-sample" src="images/mathfonts/anodyne.svg" width="435" height="148" loading="lazy" alt="Anodyne: the sample sentence, a sum over a fraction with a root against an integral of a partial derivative in bars, and a product in brackets beside script, fraktur and double-struck letters">
-<p class="mf-note">Text in Anodyne. TeX Gyre Heros letterforms with Lisnoti’s maths, variable weight, width, grade and optical size, and formulas at Computer Modern’s proportions. All four static faces have an OpenType MATH table.</p>
-<ul class="mf-facts"><li>11 343 glyphs</li><li>1 025 size variants and 89 assemblies for 211 vertical and 29 horizontal stretchy glyphs</li><li>script forms (ssty) for 454 glyphs</li><li>maths alphabets 996 of 996</li><li>bold maths: Anodyne-Bold.ttf</li><li>dotless i and j under accents (dtls)</li><li>mirrored forms for right-to-left maths (rtlm)</li><li>ss06 changes only glyphs without a character of their own</li></ul>
+<img class="mf-sample" src="images/mathfonts/anodyne.svg" width="435" height="149" loading="lazy" alt="Anodyne: the sample sentence, a sum over a fraction with a root against an integral of a partial derivative in bars, and a product in brackets beside script, fraktur and double-struck letters">
+<p class="mf-note">Text in Anodyne. The text follows the proportions of TeX Gyre Heros. Seven alternative alphabets cover Latin and Greek, with two extra optical drawings for indices. Each slant has 72 masters and all four static faces have an OpenType MATH table.</p>
+<ul class="mf-facts"><li>20 005 glyphs</li><li>1 074 size variants and 91 assemblies for 223 vertical and 29 horizontal stretchy glyphs</li><li>script forms (ssty) for 3 870 glyphs</li><li>maths alphabets 996 of 996</li><li>bold maths: Anodyne-Bold.ttf</li><li>dotless i and j under accents (dtls)</li><li>mirrored forms for right-to-left maths (rtlm)</li><li>ss06 changes only glyphs without a character of their own</li></ul>
 <div class="mf-sets">
-<figure><img src="images/mathfonts/anodyne-cv01.svg" width="19" height="43" loading="lazy" alt="cv01 changes 1 character; shown: ∅, default above, alternate below"><figcaption><code>cv01</code> Oval empty set</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-cv02.svg" width="14" height="38" loading="lazy" alt="cv02 changes 1 character; shown: ℏ, default above, alternate below"><figcaption><code>cv02</code> Lowered-bar hbar</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-cv03.svg" width="12" height="38" loading="lazy" alt="cv03 changes 2 characters; shown: J, default above, alternate below"><figcaption><code>cv03</code> Descending J</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-cv04.svg" width="23" height="35" loading="lazy" alt="cv04 changes 10 characters; shown: tŧ, default above, alternate below"><figcaption><code>cv04</code> Tapered t shoulder</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss01.svg" width="141" height="38" loading="lazy" alt="ss01 changes 26 characters; shown: 𝒜ℬ𝒞𝒟ℰℱ, default above, alternate below"><figcaption><code>ss01</code> script capitals</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss02.svg" width="177" height="49" loading="lazy" alt="ss02 changes 25 characters; shown: ∫∬∭∮∯∰, default above, alternate below"><figcaption><code>ss02</code> Upright integrals</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss03.svg" width="69" height="37" loading="lazy" alt="ss03 changes 4 characters; shown: ≤≥≰≱, default above, alternate below"><figcaption><code>ss03</code> Slanted inequalities</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss04.svg" width="89" height="36" loading="lazy" alt="ss04 changes 7 characters; shown: ∈∋∖∣∥∉, default above, alternate below"><figcaption><code>ss04</code> Compact set symbols</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss05.svg" width="111" height="36" loading="lazy" alt="ss05 changes 11 characters; shown: ∉∌≠⊄⊅⊈, default above, alternate below"><figcaption><code>ss05</code> Vertical negation strokes</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss07.svg" width="76" height="41" loading="lazy" alt="ss07 changes 27 characters; shown: ᾈᾘᾨ, default above, alternate below"><figcaption><code>ss07</code> Greek capitals</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss08.svg" width="125" height="39" loading="lazy" alt="ss08 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss08</code> Greek roundhand script</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss09.svg" width="127" height="39" loading="lazy" alt="ss09 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss09</code> Greek bold script</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss10.svg" width="118" height="39" loading="lazy" alt="ss10 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss10</code> Greek fraktur</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss11.svg" width="126" height="40" loading="lazy" alt="ss11 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss11</code> Greek bold fraktur</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss12.svg" width="115" height="38" loading="lazy" alt="ss12 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss12</code> Greek double-struck</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss13.svg" width="117" height="39" loading="lazy" alt="ss13 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss13</code> Greek monospace</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss14.svg" width="116" height="38" loading="lazy" alt="ss14 changes 483 characters; shown: Α𝛼∂ϒℾ϶, default above, alternate below"><figcaption><code>ss14</code> Greek chancery script</figcaption></figure>
-<figure><img src="images/mathfonts/anodyne-ss15.svg" width="21" height="37" loading="lazy" alt="ss15 changes 2 characters; shown: Il, default above, alternate below"><figcaption><code>ss15</code> Told apart: serifed I and tailed l</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv01.svg" width="19" height="44" loading="lazy" alt="cv01 changes 1 character; shown: ∅, default above, alternate below"><figcaption><code>cv01</code> Oval empty set</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv02.svg" width="15" height="40" loading="lazy" alt="cv02 changes 1 character; shown: ℏ, default above, alternate below"><figcaption><code>cv02</code> Lowered-bar hbar</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv03.svg" width="105" height="44" loading="lazy" alt="cv03 changes 8 characters; shown: JǇǊЈͿ, default above, alternate below"><figcaption><code>cv03</code> Descending J</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv04.svg" width="22" height="38" loading="lazy" alt="cv04 changes 11 characters; shown: tŧ, default above, alternate below"><figcaption><code>cv04</code> Tapered t shoulder</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv05.svg" width="58" height="45" loading="lazy" alt="Capital Eng above its three cv05 alternates in order"><figcaption><code>cv05</code> Eng forms 1, 2 and 3</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv06.svg" width="12" height="45" loading="lazy" alt="cv06 changes 1 character; shown: ƒ, default above, alternate below"><figcaption><code>cv06</code> Straight florin</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv07.svg" width="14" height="33" loading="lazy" alt="cv07 changes 31 characters; shown: a, default above, alternate below"><figcaption><code>cv07</code> Flat-footed a</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv08.svg" width="16" height="41" loading="lazy" alt="cv08 changes 1 character; shown: φ, default above, alternate below"><figcaption><code>cv08</code> Closed phi</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-cv09.svg" width="13" height="41" loading="lazy" alt="cv09 changes 1 character; shown: ϐ, default above, alternate below"><figcaption><code>cv09</code> Medial beta</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-salt.svg" width="93" height="44" loading="lazy" alt="salt changes 101 characters; shown: aIͿӀꟷ𝖩, default above, alternate below"><figcaption><code>salt</code> small letters</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss01.svg" width="131" height="45" loading="lazy" alt="ss01 changes 52 characters; shown: 𝒜ℋ𝒬𝒶ℊ𝓌, default above, alternate below"><figcaption><code>ss01</code> Chancery script</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss02.svg" width="137" height="51" loading="lazy" alt="ss02 changes 30 characters; shown: ∫⨐⨑⨒⨓⨔, default above, alternate below"><figcaption><code>ss02</code> Upright integrals</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss03.svg" width="68" height="37" loading="lazy" alt="ss03 changes 4 characters; shown: ≤≥≰≱, default above, alternate below"><figcaption><code>ss03</code> Slanted inequalities</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss04.svg" width="89" height="39" loading="lazy" alt="ss04 changes 7 characters; shown: ∈∋∖∣∥∉, default above, alternate below"><figcaption><code>ss04</code> Compact set symbols</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss05.svg" width="111" height="40" loading="lazy" alt="ss05 changes 11 characters; shown: ∉∌≠⊄⊅⊈, default above, alternate below"><figcaption><code>ss05</code> Vertical negation strokes</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss06.svg" width="98" height="42" loading="lazy" alt="Greek small capitals above, accents restored with ss06 below for ἄέἦῖὑῴ"><figcaption><code>ss06</code> Accents with smcp</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss07.svg" width="74" height="41" loading="lazy" alt="ss07 changes 27 characters; shown: ᾈᾘᾨ, default above, alternate below"><figcaption><code>ss07</code> Greek adscript iota</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss08.svg" width="128" height="45" loading="lazy" alt="ss08 on ACgΔβἄ. Ordinary letters above, Latin and Greek roundhand script below."><figcaption><code>ss08</code> Latin and Greek roundhand script</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss09.svg" width="134" height="45" loading="lazy" alt="ss09 on ACgΔβἄ. Ordinary letters above, Latin and Greek bold script below."><figcaption><code>ss09</code> Latin and Greek bold script</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss10.svg" width="116" height="45" loading="lazy" alt="ss10 on ACgΔβἄ. Ordinary letters above, Latin and Greek fraktur below."><figcaption><code>ss10</code> Latin and Greek fraktur</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss11.svg" width="121" height="45" loading="lazy" alt="ss11 on ACgΔβἄ. Ordinary letters above, Latin and Greek bold fraktur below."><figcaption><code>ss11</code> Latin and Greek bold fraktur</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss12.svg" width="115" height="45" loading="lazy" alt="ss12 on Ag7Δβἄ. Ordinary letters above, Latin and Greek double-struck below."><figcaption><code>ss12</code> Latin and Greek double-struck</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss13.svg" width="119" height="45" loading="lazy" alt="ss13 on Ag7Δβἄ. Ordinary letters above, Latin and Greek monospace below."><figcaption><code>ss13</code> Latin and Greek monospace</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss14.svg" width="120" height="45" loading="lazy" alt="ss14 on ACgΔβἄ. Ordinary letters above, Latin and Greek chancery script below."><figcaption><code>ss14</code> Latin and Greek chancery script</figcaption></figure>
+<figure><img src="images/mathfonts/anodyne-ss15.svg" width="82" height="40" loading="lazy" alt="ss15 changes 47 characters; shown: IΙlӏӀꟷ, default above, alternate below"><figcaption><code>ss15</code> Told apart — serifed I and tailed l</figcaption></figure>
 </div>
-<p class="mf-src">Version 0.700 from this repository · <a href="https://github.com/japhba/anodyne">github.com/japhba/anodyne</a></p>
+<p class="mf-src">Version 0.800 from this repository · <a href="https://github.com/japhba/anodyne">github.com/japhba/anodyne</a></p>
 </article>
 <article class="panel mf-font" id="mf-lisnoti" data-font="lisnoti" data-group="sans" data-capabilities="bold math-table script-alternates script-forms" data-search="Lisnoti Lisnoti ss01  script capitals 𝒜ℬ𝒞𝒟ℰℱ">
 <div class="mf-head"><h3>Lisnoti</h3><span class="mf-lic">SIL Open Font License 1.1</span></div>
@@ -1021,7 +1297,9 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
     <div class="panel charset">
       <div><span class="label">Latin</span><span>ÀÁÂÃÄÅ ĀĂĄ Ćĉċč Ďđ ÉĘĚ Ğĝ Łł Ńň Őő Řř Śšş Ťţ Űů Źżž ß ẞ æœ ð þ</span></div>
       <div><span class="label">Greek</span><span>ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ αβγδεζηθικλμνξοπρστυφχψω</span></div>
+      <div><span class="label">Greek marks</span><span lang="el">ἄνθρωπος ἡμέρα ῥῆμα αὐτῷ · <span style="font-feature-settings:'smcp' 1,'ss06' 1">ἄνθρωπος</span> · <span style="font-feature-settings:'ss07' 1">ᾼ ῌ ῼ</span></span></div>
       <div><span class="label">Cyrillic</span><span>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ абвгдежзийклмнопрстуфхцчшщъыьэюя</span></div>
+      <div><span class="label">Devanagari</span><span lang="hi">देवनागरी अक्षर गणित संख्या क्षेत्र दृष्टि विज्ञान ०१२३४५६७८९</span></div>
       <div><span class="label">Phonetics</span><span>ɐ ɑ ɒ ɔ ə ɛ ɜ ɡ ɣ ɥ ɨ ɪ ɯ ɵ ɹ ʀ ʁ ʃ ʉ ʊ ʌ ʍ ʎ ʒ ʔ ʕ ʰ ʲ ʷ ˠ ˤ ᵃ ᵇ ᶜ</span></div>
       <div><span class="label">Figures</span><span>0123456789 ½ ⅓ ¼ ⅞ x⁰¹²³⁴⁵⁶⁷⁸⁹ x₀₁₂₃₄₅₆₇₈₉ € £ ¥ ₹ ₿ % ‰</span></div>
       <div><span class="label">Symbols</span><span>← ↑ → ↓ ↔ ⇐ ⇒ ⇔ ↦ ✓ ✗ ★ ☆ ■ □ ▲ △ ● ○ ◆ ◇ ⌘ ␣ ♠ ♥ ♦ ♣</span></div>
@@ -1029,29 +1307,59 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
   </section>
 
   <section aria-labelledby="use">
-    <h2 id="use">Use it</h2>
-    <div class="use">
-      <div class="panel"><span class="label">On the web</span><pre>&lt;link rel="stylesheet" href="webfonts/anodyne.css"&gt;
+    <h2 id="use">Download Anodyne 0.800</h2>
+    <p>Install one desktop set. Both include the seven alphabets and OpenType MATH. The static and variable files share family names, so installing both can confuse font menus.</p>
+    <p>The <a href="OFL.txt">copyright notices and SIL Open Font License 1.1</a> are included in each font. You can use Anodyne in documents, on websites and in apps.</p>
+    <div class="use" id="downloads">
+      <div class="panel">
+        <span class="label">Four static fonts · 5–6 MB each</span>
+        <p>Install all four to set documents in LibreOffice, prepare presentations or typeset equations with TeX.</p>
+        <div class="links">
+          <a class="btn" download href="fonts/static/Anodyne-Regular.ttf">Regular</a>
+          <a class="btn" download href="fonts/static/Anodyne-Italic.ttf">Italic</a>
+          <a class="btn" download href="fonts/static/Anodyne-Bold.ttf">Bold</a>
+          <a class="btn" download href="fonts/static/Anodyne-BoldItalic.ttf">Bold Italic</a>
+        </div>
+        <p>Try the <a href="images/Anodyne-office.odp" download>editable office specimen</a> or the <a href="sources/specimen/Anodyne-example.tex" download>TeX example</a>.</p>
+      </div>
+      <div class="panel">
+        <span class="label">Two variable fonts · 86–90 MB each</span>
+        <p>Adjust weight, width, grade and optical size in apps that support variable fonts.</p>
+        <div class="links">
+          <a class="btn" download href="fonts/variable/Anodyne%5BGRAD,opsz,wdth,wght%5D.ttf">Roman variable</a>
+          <a class="btn" download href="fonts/variable/Anodyne-Italic%5BGRAD,opsz,wdth,wght%5D.ttf">Italic variable</a>
+        </div>
+        <p>Explore the <a href="images/Anodyne-masters.pdf">144 masters</a> or <a href="review/">inspect one glyph</a>.</p>
+      </div>
+      <div class="panel"><span class="label">On the web</span><pre>&lt;link rel="stylesheet"
+      href="fonts/webfonts/anodyne.css"&gt;
 
 body { font-family: Anodyne, sans-serif; }
 strong { font-weight: 650; }
 .tight { font-stretch: 75%; }
+.letters { font-feature-settings: "cv03" 1, "cv07" 1; }
+.fraktur { font-feature-settings: "ss10" 1; }
+.double-struck { font-feature-settings: "ss12" 1; }
 /* light text on dark: a little lighter */
 .dark { font-variation-settings: "GRAD" -25; }</pre></div>
-      <div class="panel"><span class="label">In LaTeX (LuaLaTeX)</span><pre>\usepackage{unicode-math}
+      <div class="panel"><span class="label">LuaLaTeX and XeLaTeX</span><pre>\usepackage{unicode-math}
 \setmainfont{Anodyne}
 \setsansfont{Anodyne}
-\setmathfont{Anodyne}
-\setmathfont{Anodyne Bold}[version=bold]
-\setmathfont{Anodyne}[range=\mathcal,
-  StylisticSet=1]</pre></div>
-      <div class="panel"><span class="label">On a computer</span><p>Install the four files in <code>fonts/static</code>: Regular, Bold, Italic and Bold Italic, each with the MATH table, so Word and LaTeX can set equations in Anodyne. Apps that handle variable fonts can use <code>fonts/variable</code> for every weight, width, grade and optical size.</p></div>
+\setmathfont{Anodyne}[Kerning=Off]
+\setmathfont{Anodyne Bold}[
+  version=bold,Kerning=Off]
+\setmathfont{Anodyne}[
+  range=cal,StylisticSet=1,Kerning=Off]
+
+% In the document body
+{\addfontfeatures{StylisticSet=10}ABC · ΑΒΓ}</pre></div>
     </div>
+    <p><a href="https://github.com/japhba/anodyne/archive/refs/heads/main.zip">Download the full GitHub repository</a> for webfonts, editable sources and tests.</p>
   </section>
 
   <footer>
-    <span>Anodyne’s letters are drawn from <a href="https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros">TeX Gyre Heros</a> by B. Jackowski and J. M. Nowacki (GUST e-foundry, from URW++ Nimbus Sans L). The rest is a fork of <a href="https://github.com/Lisnoti/Lisnoti">Lisnoti</a> by Tim Gordon (“Lisnoti” is a Reserved Font Name), built from Google’s <a href="https://fonts.google.com/noto">Noto</a> fonts and Khaled Hosny’s Noto Sans Math. Anodyne is distributed under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</span>
-    <span>This page is set in Anodyne, served from <code>fonts/webfonts</code>.</span>
+    <span>Anodyne takes its text design from <a href="https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros">TeX Gyre Heros</a> by B. Jackowski and J. M. Nowacki (GUST e-foundry, from URW++ Nimbus Sans L). It began as a fork of <a href="https://github.com/Lisnoti/Lisnoti">Lisnoti</a> by Tim Gordon (“Lisnoti” is a Reserved Font Name), built from Google’s <a href="https://fonts.google.com/noto">Noto</a> fonts and Khaled Hosny’s Noto Sans Math. Anodyne is distributed under the <a href="OFL.txt">SIL Open Font License 1.1</a>.</span>
+    <span>The live TeX examples use a local MathJax bundle. See the <a href="assets/vendor/MathJax-LICENSE.txt">Apache 2.0 licence</a>, <a href="assets/vendor/MathJax-NOTICE.txt">MathJax notices</a> and <a href="assets/vendor/Unicode-LICENSE.txt">Unicode licence</a>.</span>
   </footer>
 </div>
 
@@ -1185,14 +1493,196 @@ strong { font-weight: 650; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var sample = $('sample'), stage = $('stage'), readout = $('readout');
-  var state = { wght: 400, wdth: 100, grad: 0, size: 44, opsz: null, italic: false, dark: false, features: {} };
-  var mathState = { wght: 400, wdth: 100, grad: 0, features: {} };
+  var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var state = { wght: 400, wdth: 100, grad: 0, size: 44, opsz: 14, italic: false, dark: dark, features: {} };
+  $('t-dark').setAttribute('aria-pressed', String(dark));
+  $('grad').value = state.grad;
+  var sizeChosen = false;
+  var mathState = { wght: 400, wdth: 100, grad: 0, opsz: 14, features: {} };
+  function featureSettings(features) {
+    return Object.keys(features).filter(function (tag) { return features[tag]; })
+      .map(function (tag) { return '"' + tag + '" ' + Number(features[tag]); }).join(', ') || 'normal';
+  }
+  // A fallback font may have no stylistic sets. Track the selected face
+  // so readers know when the sample and its measurements are ready.
+  function variable(panel, active, italic) {
+    panel.classList.toggle('adjusted', active);
+    var message = $(panel.id + '-font');
+    var family = active ? 'Anodyne Math' : 'Anodyne Sample';
+    var slant = italic ? 'italic' : 'normal';
+    var needed = family + ' ' + slant;
+    if (message.dataset.request === needed) return;
+    message.dataset.request = needed;
+    message.textContent = '';
+    if (panel === stage) readout.removeAttribute('aria-busy');
+    if (!document.fonts) return;
+    var face = Array.from(document.fonts).find(function (font) {
+      return font.family.replace(/["']/g, '') === family && font.style === slant &&
+        (active || font.weight === '400' || font.weight === 'normal');
+    });
+    if (face && face.status === 'loaded') return;
+    var name = italic ? 'Italic' : 'Roman';
+    if (panel === stage) readout.setAttribute('aria-busy', 'true');
+    var notice = setTimeout(function () {
+      if (message.dataset.request === needed) {
+        message.textContent = (active ? 'Loading variable ' : 'Loading Anodyne ') + name + '…';
+      }
+    }, 200);
+    function finish(available) {
+      clearTimeout(notice);
+      if (message.dataset.request !== needed) return;
+      if (panel === stage) {
+        apply();
+        readout.removeAttribute('aria-busy');
+      }
+      if (available) message.textContent = '';
+      else if (active) message.textContent = 'Variable ' + name + ' unavailable. Showing a static face.';
+      else message.textContent = 'Anodyne ' + name + ' unavailable. A fallback font is in use.';
+    }
+    // WebKit can briefly report an error for the first source while the
+    // TrueType fallback loads. Wait for the font set and a layout frame.
+    function settled() {
+      if (message.dataset.request !== needed) return;
+      if (face.status === 'loaded') return requestAnimationFrame(function () { finish(true); });
+      document.fonts.ready.then(function () {
+        requestAnimationFrame(function () { finish(face.status === 'loaded'); });
+      });
+    }
+    if (!face) return finish(false);
+    face.load().then(settled, settled);
+  }
+  // Share each archived font between the two comparisons. A slant is
+  // requested only while a reader has explicitly turned on a comparison.
+  var previousFonts = new Map();
+  function previous(prefix, face, label, show) {
+    var control = $(prefix + '-compare'), status = $(prefix + '-status');
+    var needed = control.checked ? face : '';
+    if (control.dataset.request === needed) return;
+    control.dataset.request = needed;
+    show(false);
+    status.textContent = '';
+    if (!needed) return;
+    status.textContent = 'Loading 0.700 ' + face + '…';
+    if (!previousFonts.has(face)) {
+      var pending = new FontFace('Anodyne Previous', 'url("./review/0.700/Anodyne-' + face + '.ttf.bin") format("truetype")',
+        { style: face === 'Italic' ? 'italic' : 'normal', weight: '100 900', stretch: '62.5% 100%' });
+      previousFonts.set(face, pending.load().then(function (font) { document.fonts.add(font); }));
+    }
+    previousFonts.get(face).then(function () {
+      if (control.dataset.request !== face) return;
+      status.textContent = label;
+      show(true);
+    }, function () {
+      previousFonts.delete(face);
+      if (control.dataset.request !== face) return;
+      control.checked = false;
+      control.dataset.request = '';
+      status.textContent = 'Could not load 0.700 ' + face + '. Try again to compare.';
+    });
+  }
+
+  var alphabetList = $('alphabet-list'), masterMenu = $('alphabet-master');
+  var alphabetRows = Array.from(alphabetList.children);
+  var handNames = ['script','bold-script','fraktur','bold-fraktur','double-struck','monospace','script'];
+  var normalMaster = '400,100,0,14';
+  var weightNames = {100:'Thin', 400:'Regular', 700:'Bold', 900:'Black'};
+  for (var point of [14,6,72]) {
+    for (var width of [100,62.5]) {
+      var group = document.createElement('optgroup');
+      group.label = ({6:'Caption',14:'Text',72:'Display'})[point] + ' · ' + point + ' pt · ' + width + '% width';
+      for (var weight of [100,400,700,900]) {
+        for (var grade of [-100,0,150]) {
+          var name = weightNames[weight] + ' · ' + width + '% · ' + (grade > 0 ? '+' : '') + grade + ' grade · ' + point + ' pt';
+          group.append(new Option(name, [weight,width,grade,point].join(',')));
+        }
+      }
+      masterMenu.append(group);
+    }
+  }
+  masterMenu.value = normalMaster;
+  function showPreviousRows(visible) {
+    for (var row of alphabetRows) {
+      row.querySelectorAll('.archive').forEach(function (cell) { cell.remove(); });
+      if (!visible) continue;
+      for (var cell of Array.from(row.querySelectorAll('span'))) {
+        var older = cell.cloneNode(true);
+        older.classList.add('archive');
+        older.setAttribute('aria-hidden', 'true');
+        row.append(older);
+      }
+    }
+    if (visible) showAlphabetText();
+  }
+  // Accept pasted mathematical letters in the comparison. Limit compatibility
+  // folding to Latin letters and digits so accents and Greek stay intact.
+  function plainLetters(text) {
+    return text.replace(/[\u2100-\u2134\u{1D400}-\u{1D7FF}]/gu, function (letter) {
+      var base = letter.normalize('NFKC');
+      return /^[A-Za-z0-9]$/.test(base) ? base : letter;
+    });
+  }
+  // The archived font applies ss08–ss14 only to Greek. Convert just the
+  // ordinary Latin runs, preserving mixed text and any explicit maths symbols.
+  function previousLetters(text, hand) {
+    if (!hand || !window.AnodyneTeX) return text;
+    return text.replace(/[\p{Script=Latin}0-9]+/gu, function (run) {
+      return window.AnodyneTeX.latinAlphabet(run, hand);
+    });
+  }
+  function showAlphabetText() {
+    var latin = plainLetters($('alphabet-latin').value), greek = plainLetters($('alphabet-greek').value);
+    alphabetRows.forEach(function (row, i) {
+      row.querySelectorAll('span').forEach(function (cell) {
+        var text = cell.lang === 'el' ? greek : latin;
+        cell.textContent = cell.classList.contains('archive') ? previousLetters(text, handNames[i]) : text;
+      });
+    });
+  }
+  function showAlphabetMaster() {
+    var values = masterMenu.value.split(','), face = $('alphabet-face').value;
+    var axes = ['wght','wdth','GRAD','opsz'].map(function (tag, i) { return '"' + tag + '" ' + values[i]; });
+    variable(alphabetList, masterMenu.value !== normalMaster, face === 'Italic');
+    alphabetList.style.setProperty('--hand-axes', masterMenu.value === normalMaster ? 'normal' : axes.join(', '));
+    alphabetList.style.setProperty('--hand-style', face === 'Italic' ? 'italic' : 'normal');
+    alphabetList.style.setProperty('--ssty', $('alphabet-size').value);
+    previous('alphabet', face, 'Each pair shows 0.800 above and 0.700 below, at the same master and scale.', showPreviousRows);
+  }
+  $('alphabet-entry').hidden = false;
+  showAlphabetText();
+  if (!window.AnodyneTeX) window.addEventListener('anodyne-tex-ready', function () {
+    showAlphabetText();
+    apply();
+  }, {once:true});
+  ['alphabet-latin','alphabet-greek'].forEach(function (id) {
+    $(id).addEventListener('input', showAlphabetText);
+  });
+  ['alphabet-master','alphabet-face','alphabet-size','alphabet-compare'].forEach(function (id) {
+    $(id).addEventListener('change', showAlphabetMaster);
+  });
+  $('alphabet-reset').addEventListener('click', function () {
+    ['alphabet-latin','alphabet-greek'].forEach(function (id) { $(id).value = $(id).defaultValue; });
+    masterMenu.value = normalMaster;
+    $('alphabet-face').value = 'Roman';
+    $('alphabet-size').value = '0';
+    $('alphabet-compare').checked = false;
+    showAlphabetText();
+    showAlphabetMaster();
+  });
+  $('alphabet-tools').hidden = false;
+  showAlphabetMaster();
+  // Include the script letters encoded in Letterlike Symbols, such as ℬ and ℊ.
+  var scriptCaps = '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵';
+  var scriptLower = '𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏';
+  var scriptLetters = scriptCaps + scriptLower;
   function applyMath() {
     var formula = $('math-live');
-    formula.style.fontVariationSettings = '"wght" ' + mathState.wght + ', "wdth" ' + mathState.wdth + ', "GRAD" ' + mathState.grad;
+    var defaults = mathState.wght === 400 && mathState.wdth === 100 && mathState.grad === 0 && mathState.opsz === 14;
+    variable(formula, !defaults, false);
+    formula.style.fontVariationSettings = defaults ? 'normal' : '"wght" ' + mathState.wght + ', "wdth" '
+      + mathState.wdth + ', "GRAD" ' + mathState.grad + ', "opsz" ' + mathState.opsz;
     formula.style.fontWeight = mathState.wght;
     formula.style.fontStretch = mathState.wdth + '%';
-    formula.style.fontFeatureSettings = Object.keys(mathState.features).filter(function (k) { return mathState.features[k]; }).map(function (k) { return '"' + k + '" 1'; }).join(', ') || 'normal';
+    formula.style.fontFeatureSettings = featureSettings(mathState.features);
     // Native MathML selects large/stretchy operators directly from cmap. The
     // small upright adapter keeps their Unicode and MATH constructions intact.
     formula.querySelectorAll('mo').forEach(function (operator) {
@@ -1201,21 +1691,17 @@ strong { font-weight: 650; }
       var integral = cp >= 0x222B && cp <= 0x2233 || cp >= 0x2A0B && cp <= 0x2A1C;
       operator.style.fontFamily = integral && mathState.features.ss02 ? '"Anodyne Math Upright"' : '';
     });
-    var scriptCapitals = '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵';
     formula.querySelectorAll('mi').forEach(function (identifier) {
-      var declared = identifier.closest('[mathvariant]');
-      var script = declared && declared.getAttribute('mathvariant') === 'script';
-      var characters = Array.from(identifier.textContent.trim());
-      var capitals = characters.length > 0 && characters.every(function (character) { return /^[A-Z]$/.test(character) || scriptCapitals.includes(character); });
-      script = script && capitals || characters.length > 0 && characters.every(function (character) { return scriptCapitals.includes(character); });
-      identifier.style.fontFamily = script && mathState.features.ss01 ? '"Anodyne Math Chancery"' : '';
+      var script = Array.from(identifier.textContent).some(function (c) { return scriptLetters.includes(c); });
+      identifier.style.fontFamily = script && mathState.features.ss01 ? '"Anodyne Math Chancery", "Anodyne Math"' : '';
     });
     if (window.AnodyneTeX) window.AnodyneTeX.applyGreekMathStyles(formula, {chancery: !!mathState.features.ss01});
     $('math-wght-out').textContent = mathState.wght;
     $('math-wdth-out').textContent = mathState.wdth + '%';
     $('math-grad-out').textContent = mathState.grad;
+    $('math-opsz-out').textContent = mathState.opsz;
   }
-  ['wght', 'wdth', 'grad'].forEach(function (axis) {
+  ['wght', 'wdth', 'grad', 'opsz'].forEach(function (axis) {
     $('math-' + axis).addEventListener('input', function (e) { mathState[axis] = Number(e.target.value); applyMath(); });
   });
   document.querySelectorAll('[data-math-feature]').forEach(function (button) {
@@ -1233,6 +1719,12 @@ strong { font-weight: 650; }
     sets: String.raw`x\in A,\quad y\notin A,\quad A\neq B,\quad A\not\subset B,\quad A\cap B=\varnothing,\qquad\mathcal{A}\subset\mathcal{B}\cup\mathcal{C}`,
     quantum: String.raw`i\hbar\frac{\partial\psi}{\partial t}=\hat{H}\psi,\qquad E=\hbar\omega,\qquad \left\langle\psi\middle|\psi\right\rangle=1`,
     delimiters: String.raw`\left\{\begin{matrix}\displaystyle\frac{\sqrt{1+x^2}}{\sqrt[3]{1+y^2}}\\[8pt]\displaystyle\frac{\sum_{k=1}^{n}a_k}{\prod_{j=1}^{m}b_j}\end{matrix}\right\}\qquad\left(\begin{matrix}a&b\\c&d\end{matrix}\right)`,
+    alphabets: String.raw`\begin{gathered}
+\mathcal{AaGgΑαΓγ}\qquad\mathbfscr{AaGgΑαΓγ}\\
+\mathfrak{AaGgΑαΓγ}\qquad\mathbffrak{AaGgΑαΓγ}\\
+\mathbb{AaGgΑαΓγ}\qquad\mathtt{AaGgΑαΓγ}\\
+\mathcal{A}_{\mathcal{a}_{\mathcal{α}}}\qquad\hat{\mathcal{ι}}\quad\mathcal{ἄᾧ}
+\end{gathered}`,
     greek: String.raw`\begin{aligned}\mathcal{ΑΓΩαβςϑάΐἄ}&\qquad\mathbfscr{ΑΓΩαβςϑάΐἄ}\\\mathfrak{ΑΓΩαβςϑάΐἄ}&\qquad\mathbffrak{ΑΓΩαβςϑάΐἄ}\\\mathbb{ΑΓΩαβςϑάΐἄ}&\qquad\mathtt{ΑΓΩαβςϑάΐἄ}\\\hat{\mathcal{\alpha}}&\qquad\mathcal{\partial\nabla}\end{aligned}`,
     fullfont: String.raw`\begin{gathered}
 \frac{1}{2\pi i}\int\limits_\gamma
@@ -1326,7 +1818,7 @@ A\cap B=\varnothing\qquad E=\hbar\omega
       $('math-render').replaceChildren(math);
       texInput.setAttribute('aria-invalid', 'false');
       texStatus.dataset.error = 'false';
-      texStatus.textContent = 'Formula updated. The axes and style choices apply below.';
+      texStatus.textContent = 'Formula updated. Edit the TeX or choose an example. Ctrl/⌘ + Enter renders immediately.';
       applyMath();
     } catch (error) {
       if (revision !== texRevision) return;
@@ -1338,15 +1830,16 @@ A\cap B=\varnothing\qquad E=\hbar\omega
     }
   }
   function texReady() {
+    $('math-editor').hidden = false;
     $('math-render-button').disabled = false;
-    texStatus.textContent = 'Edit the TeX above, or choose an example. Ctrl/⌘ + Enter also renders.';
+    renderTeX();
   }
-  $('math-editor').hidden = false;
   window.addEventListener('anodyne-tex-ready', texReady);
   if (window.AnodyneTeX) texReady();
   $('math-render-button').addEventListener('click', renderTeX);
   $('math-preset').addEventListener('change', function () { texInput.value = texPresets[this.value]; renderTeX(); });
   texInput.addEventListener('input', function () {
+    $('math-preset').value = 'custom';
     ++texRevision;
     clearTimeout(texTimer);
     texTimer = setTimeout(renderTeX, 450);
@@ -1355,31 +1848,138 @@ A\cap B=\varnothing\qquad E=\hbar\omega
     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); renderTeX(); }
   });
   var probe = document.createElement('span');
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0';
+  probe.className = 'measure';
+  probe.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;right:100%;top:0';
   document.body.appendChild(probe);
 
+  var textPresets = {
+    text: sample.textContent,
+    lowercase: 'a e n    ae  en  na    h m u\nAn evening in Annecy\nHannah and René meet at nine.\ná  ä  ậ   é  ë  ę   ñ  ń  ň',
+    letters: 'J Ĵ Ǉ Ǌ · Ŋ ƒ · t ť ŧ ț · a á à ą ậ\nIl1 Íľ Įĺ · O0o · φϕ βϐ\nff fi fl ffi ffl ſt st · office staff',
+    alphabets: 'ABC abc · ΑΒΓ αβγ\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nRené · ἄνθρωπος · 0123456789',
+    greek: 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\nαβγδεζηθικλμνξοπρσςτυφχψω\nΘϴ θϑ φϕ βϐ πϖ ϵϰϱ ∂∇ · ᾼ ῌ ῼ\nἄνθρωπος ἡμέρα ῥῆμα αὐτῷ · ἄᾧ',
+    cyrillic: 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\nабвгдеёжзийклмнопрстуфхцчшщъыьэюя\nҐґ Єє Іі Її Јј Љљ Њњ Ѓѓ Ќќ',
+    devanagari: 'देवनागरी अक्षर गणित संख्या\nक्षेत्र दृष्टि विज्ञान ०१२३४५६७८९',
+    phonetics: 'ɐ ɑ ɒ ɔ ə ɛ ɜ ɡ ɣ ɥ ɨ ɪ ɯ ɵ ɹ ʀ ʁ ʃ\nʉ ʊ ʌ ʍ ʎ ʒ ʔ ʕ ʰ ʲ ʷ ˠ ˤ ᵃ ᵇ ᶜ',
+    script: scriptCaps + '\n' + scriptLower,
+    figures: '12 3/40 + 4/5 · A/B · 1,024.75\n0123456789 · 1984 · 10:05'
+  };
+  var preset = $('text-preset');
+  var options = new URLSearchParams(location.search);
+  var requested = options.get('sample');
+  var currentPreset = 'text';
+  if (requested && Array.from(preset.options).some(function (option) { return option.value === requested; })) {
+    currentPreset = preset.value = requested;
+    sample.lang = preset.selectedOptions[0].dataset.lang || 'en';
+    sample.textContent = textPresets[currentPreset];
+  }
+  $('text-tools').hidden = false;
+  var earlier = $('earlier-sample');
+  $('text-history').hidden = false;
+  $('text-compare').addEventListener('change', apply);
+  preset.addEventListener('change', function () {
+    // Plain-text editing can still insert a <br> for an explicit newline.
+    textPresets[currentPreset] = sample.innerText;
+    currentPreset = this.value;
+    sample.lang = this.selectedOptions[0].dataset.lang || 'en';
+    sample.textContent = textPresets[currentPreset];
+    sample.scrollTop = 0;
+    apply();
+  });
+  var alphabetStyle = $('greek-style');
+  var requestedStyle = options.get('style');
+  if (requestedStyle && Array.from(alphabetStyle.options).some(function (option) { return option.value === requestedStyle; })) {
+    alphabetStyle.value = requestedStyle;
+  }
+  var featureButtons = document.querySelectorAll('.play [data-feature]');
+  function setFeature(tag, on) {
+    $('t-' + tag).setAttribute('aria-pressed', String(on));
+    state.features[tag] = on;
+  }
+  // The font substitutes small capitals before ligatures and lowercase
+  // alternates. Let the latest choice win when two features compete.
+  var lowercase = ['cv04', 'cv06', 'cv07', 'cv08', 'cv09', 'dlig'];
+  var textLetters = ['smcp', 'ss06', 'ss07', 'ss15', 'cv03', 'cv04', 'cv07', 'cv08', 'cv09', 'dlig'];
+  function conflicts(tag) {
+    return textLetters.includes(tag) ||
+      (alphabetStyle.value === 'ss08' && tag === 'ss01') ||
+      (['ss12','ss13'].includes(alphabetStyle.value) && ['frac','onum','pnum','zero'].includes(tag));
+  }
+  function turnOff(tag) { setFeature(tag, false); }
+  featureButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var tag = button.dataset.feature, on = !state.features[tag];
+      if (on && conflicts(tag)) alphabetStyle.value = '';
+      if (on && lowercase.includes(tag)) ['smcp', 'ss06'].forEach(turnOff);
+      if (on && (tag === 'smcp' || tag === 'ss06')) lowercase.forEach(turnOff);
+      if (tag === 'ss06' && on) setFeature('smcp', true);
+      if (tag === 'smcp' && !on) turnOff('ss06');
+      setFeature(tag, on);
+      apply();
+    });
+  });
+  alphabetStyle.addEventListener('change', function () {
+    if (this.value) Object.keys(state.features).filter(conflicts).forEach(turnOff);
+    apply();
+  });
+  $('t-cv05').addEventListener('change', apply);
+  $('clear-features').addEventListener('click', function () {
+    featureButtons.forEach(function (button) { turnOff(button.dataset.feature); });
+    alphabetStyle.value = '';
+    $('t-cv05').value = '0';
+    apply();
+  });
   function apply() {
-    var grad = state.grad - (state.dark ? 25 : 0);
-    var fvs = '"wght" ' + state.wght + ', "wdth" ' + state.wdth + ', "GRAD" ' + grad + (state.opsz === null ? '' : ', "opsz" ' + state.opsz);
-    var ffs = Object.keys(state.features).filter(function (k) { return state.features[k]; }).map(function (k) { return '"' + k + '" 1'; }).join(', ') || 'normal';
-    [sample, probe].forEach(function (el) {
-      el.style.fontVariationSettings = fvs;
-      el.style.fontFeatureSettings = ffs;
+    var defaults = state.wght === 400 && state.wdth === 100 && state.grad === 0 && state.opsz === 14;
+    variable(stage, !defaults, state.italic);
+    probe.classList.toggle('adjusted', !defaults);
+    var fvs = defaults ? 'normal' : '"wght" ' + state.wght + ', "wdth" ' + state.wdth
+      + ', "GRAD" ' + state.grad + (state.opsz === null ? '' : ', "opsz" ' + state.opsz);
+    var features = Object.assign({}, state.features, { cv05: Number($('t-cv05').value) });
+    if (alphabetStyle.value) features[alphabetStyle.value] = 1;
+    var ffs = featureSettings(features);
+    [sample, earlier, probe].concat(Array.from(stage.querySelectorAll('.variant-glyph'))).forEach(function (el) {
+      el.style.fontVariationSettings = defaults && el === earlier ? '"opsz" 14' : fvs;
       el.style.fontStyle = state.italic ? 'italic' : 'normal';
-      el.style.fontSize = state.size + 'px';
+      if (el === sample || el === earlier || el === probe) {
+        el.style.fontFeatureSettings = el === earlier && alphabetStyle.value === 'ss14' ?
+          featureSettings(Object.assign({}, features, {ss01: 1})) : ffs;
+        el.style.fontSize = state.size + 'px';
+      } else {
+        var tag = el.parentElement.dataset.feature || (el.parentElement.querySelector('select') === alphabetStyle ? alphabetStyle.value : 'cv05');
+        var preview = {};
+        if (tag === 'ss06') preview.smcp = true;
+        if (tag) preview[tag] = features[tag];
+        el.style.fontFeatureSettings = featureSettings(preview);
+      }
     });
     stage.classList.toggle('dark', state.dark);
+    stage.classList.toggle('light', !state.dark);
     $('wght-out').textContent = state.wght;
-    $('wdth-out').textContent = state.wdth;
-    $('grad-out').textContent = state.dark ? state.grad + ' − 25' : String(state.grad);
+    $('wdth-out').textContent = state.wdth + '%';
+    $('grad-out').textContent = state.grad;
     $('size-out').textContent = state.size + ' px';
-    $('opsz-out').textContent = state.opsz === null ? 'auto (' + Math.max(6, Math.min(72, state.size)) + ')' : String(state.opsz);
-    probe.textContent = sample.textContent;
-    readout.textContent = 'On one line this text is ' + probe.getBoundingClientRect().width.toFixed(1) + ' px wide at weight ' + state.wght + ', width ' + state.wdth + ', grade ' + grad + '. Grade leaves it the same; weight and width do not.';
+    if (state.opsz === null) $('opsz').value = Math.min(72, state.size);
+    $('opsz-out').textContent = state.opsz === null ? 'auto (' + $('opsz').value + ')' : String(state.opsz);
+    probe.lang = earlier.lang = sample.lang || 'en';
+    var text = sample.innerText;
+    if ($('text-compare').checked) {
+      var oldText = previousLetters(text, handNames[alphabetStyle.selectedIndex - 1]);
+      if (earlier.textContent !== oldText) earlier.textContent = oldText;
+    }
+    previous('text', state.italic ? 'Italic' : 'Roman', '0.700 below, with the same settings.',
+      function (visible) { earlier.hidden = !visible; });
+    probe.textContent = text.replace(/\n/g, ' ');
+    readout.textContent = probe.getBoundingClientRect().width.toFixed(1) + ' px on one line' +
+      (ffs === 'normal' ? '' : ' · ' + ffs.replace(/"/g, ''));
   }
 
-  [['wght', 'wght'], ['wdth', 'wdth'], ['grad', 'grad'], ['size', 'size'], ['opsz', 'opsz']].forEach(function (p) {
-    $(p[0]).addEventListener('input', function (e) { state[p[1]] = Number(e.target.value); apply(); });
+  ['wght', 'wdth', 'grad', 'size', 'opsz'].forEach(function (axis) {
+    $(axis).addEventListener('input', function () {
+      if (axis === 'size') sizeChosen = true;
+      state[axis] = Number(this.value);
+      apply();
+    });
   });
   document.querySelectorAll('.rungs').forEach(function (r) {
     r.addEventListener('click', function (e) {
@@ -1389,16 +1989,21 @@ A\cap B=\varnothing\qquad E=\hbar\omega
       input.value = b.dataset.v; state[r.dataset.for] = Number(b.dataset.v); apply();
     });
   });
-  function toggle(id, fn) {
-    var b = $(id);
-    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on, b); apply(); });
-  }
-  toggle('t-italic', function (on) { state.italic = on; });
-  toggle('t-dark', function (on) { state.dark = on; });
-  ['t-smcp', 't-frac', 't-ss01', 't-onum', 't-pnum', 't-ss15', 't-zero'].forEach(function (id) { toggle(id, function (on, b) { state.features[b.dataset.feature] = on; }); });
+  ['italic', 'dark'].forEach(function (key) {
+    $('t-' + key).addEventListener('click', function () {
+      // Compensate for light-on-dark text until a custom grade is chosen.
+      if (key === 'dark' && state.grad === (state.dark ? -25 : 0)) {
+        state.grad = state.dark ? 0 : -25;
+        $('grad').value = state.grad;
+      }
+      state[key] = !state[key];
+      this.setAttribute('aria-pressed', String(state[key]));
+      apply();
+    });
+  });
   sample.addEventListener('input', apply);
 
-  // weight against grade: count each paragraph's lines once the transition has settled
+  // Compare the same paragraph after changing weight or grade.
   var versus = $('versus');
   function lines() {
     versus.querySelectorAll('.vcol').forEach(function (col) {
@@ -1417,12 +2022,31 @@ A\cap B=\varnothing\qquad E=\hbar\omega
     versus.classList.toggle('on', on);
     this.setAttribute('aria-pressed', String(on));
     this.textContent = on ? 'Back to normal' : 'Darken both';
-    setTimeout(lines, 950);
+    lines();
   });
-  window.addEventListener('resize', function () { apply(); lines(); });
+  function resize() {
+    if (!sizeChosen) {
+      state.size = Math.min(44, Math.max(20, Math.round(sample.clientWidth / 13.5)));
+      $('size').value = state.size;
+    }
+    apply();
+    lines();
+  }
+  window.addEventListener('resize', resize);
 
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { apply(); lines(); });
-  apply(); lines();
+  // WebKit can resolve the font set after a fallback without sending
+  // loadingdone. Remeasure the line once each new load has settled.
+  function measureAfterLoad() {
+    document.fonts.ready.then(function () {
+      apply();
+      lines();
+    });
+  }
+  if (document.fonts) {
+    document.fonts.addEventListener('loading', measureAfterLoad);
+    measureAfterLoad();
+  }
+  resize();
 })();
 </script>
 </body>

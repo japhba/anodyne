@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heros overlays · Anodyne</title>
+<meta name="description" content="Compare Anodyne with all eight TeX Gyre Heros cuts. Overlay individual letters, inspect their spacing and measure the strokes.">
+<link rel="stylesheet" href="heros.css">
+<script defer src="heros.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Anodyne</a>
+  <nav aria-label="Proofs">
+    <a href="../?sample=lowercase#try">Type a sample</a>
+    <a href="studies.html#lowercase">Master studies</a>
+    <a href="Anodyne-heros.zip" download>Save offline · ZIP</a>
+    <a href="../images/Anodyne-lowercase.pdf">a, e, n · PDF</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Heros overlays</h1>
+    <p>Compare 899 drawings in eight matching styles. Both families share a scale, origin and baseline. Choose a character below or use the ruler to measure a stroke.</p>
+  </div>
+  <noscript>Turn on JavaScript to load the outlines, or open the <a href="../images/Anodyne-lowercase.pdf">eight-page lowercase proof</a>.</noscript>
+  <div id="status" role="status">Loading the drawings…</div>
+  <div id="proof" hidden>
+    <section id="detail" aria-labelledby="selected">
+      <div class="controls">
+        <div class="title">
+          <div class="steps" role="group" aria-label="Browse drawings">
+            <button type="button" id="back" aria-label="Previous drawing" aria-keyshortcuts="ArrowLeft" title="Previous drawing (←)">←</button>
+            <button type="button" data-letter="a" aria-label="Compare lowercase a">a</button>
+            <button type="button" data-letter="e" aria-label="Compare lowercase e">e</button>
+            <button type="button" data-letter="n" aria-label="Compare lowercase n">n</button>
+            <button type="button" id="forward" aria-label="Next drawing" aria-keyshortcuts="ArrowRight" title="Next drawing (→)">→</button>
+          </div>
+          <h2 id="selected" tabindex="-1" aria-live="polite"></h2>
+          <a id="inspect" href="index.html">Inspect glyph ↗</a>
+        </div>
+        <div class="options">
+          <fieldset><legend>Weight</legend>
+            <label><input type="radio" name="weight" value="400" checked><span>Regular</span></label>
+            <label><input type="radio" name="weight" value="700"><span>Bold</span></label>
+          </fieldset>
+          <fieldset><legend>Slant</legend>
+            <label><input type="radio" name="style" value="Roman" checked><span>Roman</span></label>
+            <label><input type="radio" name="style" value="Italic"><span>Italic</span></label>
+          </fieldset>
+          <fieldset><legend>Width</legend>
+            <label><input type="radio" name="width" value="100" checked><span>Normal</span></label>
+            <label><input type="radio" name="width" value="62.5"><span>Condensed</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <div id="plates">
+        <figure id="a">
+          <figcaption>Anodyne <span id="aversion"></span></figcaption>
+          <div class="drawing"></div>
+          <div class="reading"></div>
+        </figure>
+        <figure id="overlap">
+          <figcaption>Overlay</figcaption>
+          <div class="drawing"></div>
+          <div class="key"><span class="blue">Anodyne</span><span class="ink">Both</span><span class="orange">Heros</span></div>
+        </figure>
+        <figure id="h">
+          <figcaption>TeX Gyre Heros <span id="hversion"></span></figcaption>
+          <div class="drawing"></div>
+          <div class="reading"></div>
+        </figure>
+      </div>
+      <div class="toolbar">
+        <label for="direction">Measure strokes</label>
+        <select id="direction">
+          <option value="off">Off</option>
+          <optgroup id="strokes" label="Key strokes" hidden></optgroup>
+          <option value="x">Horizontal cut</option>
+          <option value="y">Vertical cut</option>
+        </select>
+        <div id="ruler" hidden>
+          <input type="range" min="0" max="1000" value="500" step="1" id="position" aria-label="Move the measurement line">
+          <output for="position" id="level"></output>
+        </div>
+        <span id="axes"></span>
+      </div>
+      <p class="note" id="stroke-note" aria-live="polite" hidden></p>
+      <p class="note" id="mark-note" hidden>Combining marks have different attachment points in the two families. Select an accented letter to compare the marks in context.</p>
+      <details>
+        <summary>How to read the overlay</summary>
+        <p>Blue shows ink unique to Anodyne, orange shows ink unique to Heros and dark areas show where the two meet. A coloured edge can also come from a change in spacing. The faint vertical lines show the origin and the end of each advance.</p>
+        <p>Jump to a, e or n with the letter buttons. Use the left and right arrows to step through the drawings in the current search order. Changing styles keeps your place.</p>
+        <p>For a, e and n, choose a named stroke under “Measure strokes”. The pink segments mark the measurements on the two individual letters. Each follows the shape or stem angle of its own font. The overlay stays clear so you can see both edges.</p>
+        <p>Choose a horizontal or vertical cut and move the line. The measurements give each stretch of ink along the line, from left to right or bottom to top. Values are rounded to the nearest font unit. Copy the page address to share the exact cut. A diagonal stroke measures wider along a horizontal or vertical cut than across its shortest distance.</p>
+        <p>Both fonts use 1,000 units per em. The ink figure compares Anodyne’s filled area with the area in Heros. Overlap is the dark area as a percentage of the total coloured and dark area. Two letters can use the same amount of ink but have little overlap if one sits farther to the right. Compare the strokes themselves when the letter proportions differ. Mathematical signs may have extra room for a stretchable construction.</p>
+      </details>
+    </section>
+    <section id="catalogue" aria-labelledby="browse">
+      <div class="controls">
+        <h2 id="browse">Find a drawing</h2>
+        <div class="filters">
+          <label>Search <input id="query" type="search" placeholder="Letter, name or U+0061" autocomplete="off" spellcheck="false"></label>
+          <label>Group <select id="group"><option value="">All groups</option></select></label>
+          <label>Order <select id="sort"><option value="natural">Character</option><option value="loss">Less ink first</option><option value="gain">More ink first</option><option value="width">Advance difference</option><option value="overlap">Least overlap first</option></select></label>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="pages">
+        <span role="status" id="results"></span>
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+      <div id="tiles"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div>
+    <h3>Which drawings are included?</h3>
+    <p>Each of the eight styles pairs 668 shared Unicode characters, 200 small caps and 31 figure variants. The figure sets match both their height and their spacing. Private codes and substitutions without a direct match are excluded.</p>
+  </div>
+  <div>
+    <h3>Sources</h3>
+    <p><a href="../OFL.txt">Anodyne by the OverLyX authors</a> and <a href="../sources/heros/texgyreheros/README.md">TeX Gyre Heros 2.004</a> by B. Jackowski and J. M. Nowacki for the TeX users groups. The <a href="../sources/heros/texgyreheros/GUST-FONT-LICENSE.txt">GUST Font License</a> covers the original Heros files.</p>
+  </div>
+</footer>
+</body>
+</html>

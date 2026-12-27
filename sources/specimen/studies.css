@@ -1,0 +1,169 @@
+:root {
+  --ink: #132e32;
+  --muted: #516669;
+  --leaf: #e6eee7;
+  --floor: #faf9f3;
+  --accent: #ac3e1a;
+  --hair: #b9c9c4;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--floor);
+  font: 17px/1.36 Anodyne, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header, main, footer { width: 91%; max-width: 1220px; margin-inline: auto }
+button, input, label { font: inherit; color: inherit; cursor: pointer }
+a { color: inherit; text-underline-offset: .18em }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+button { border: none; padding: 0; background: none }
+header, .brand, .lead, .options, nav, .label, .controllers, .folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { margin-bottom: 23px; padding: 21px 0 14px; border-bottom: 2px solid var(--ink) }
+.brand { gap: 16px; align-items: baseline }
+.brand b { font-size: 29px; letter-spacing: -.03em }
+.brand a { text-decoration: none }
+.brand span, .controllers .at, .changed { color: var(--accent) }
+.brand span { font-size: 16px }
+.options { gap: 1.75em; font-size: 15px }
+.options label { display: flex; align-items: center; gap: 8px; min-height: 32px }
+input { accent-color: var(--ink); margin: 0 }
+input[type=checkbox] { width: 17px; height: 17px }
+#print, #back { min-height: 32px; text-decoration: underline; text-underline-offset: .18em }
+#back { grid-column: 1 / -1; justify-self: end; margin-top: 12px }
+h1, h2, h3, p { margin: 0 }
+.lead { gap: 20px }
+h1 { font-size: clamp(41px,5.3vw,74px); line-height: 1.03; font-weight: 400; letter-spacing: -.045em }
+.lead p { max-width: 465px; width: 42%; color: var(--muted) }
+nav { margin: 22px 0 26px; gap: 1px; border-block: 1px solid var(--ink); scroll-margin-top: 12px }
+nav a {
+  scroll-margin-top: 21rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 7px;
+  flex: auto;
+  text-decoration: none;
+  text-align: center;
+}
+nav a:hover { background: var(--leaf) }
+nav a[aria-current] { background: var(--ink); color: var(--floor); font-weight: bold }
+nav a:focus-visible { z-index: 1 }
+.folio { display: none }
+@media screen {
+  h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  section:not([hidden]) + section:not([hidden]) { margin-top: 20px; border-top: 1px solid var(--ink); padding-top: 26px }
+}
+section:not([hidden]), footer { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 4.7% }
+.label { padding: 0 1px 9px; gap: 12px }
+h3 { font-size: 22px }
+.view { font-size: 15px; color: var(--muted); line-height: 1.8 }
+a:hover, button:hover, summary:hover { color: var(--accent) }
+.plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  border-block: 1px solid var(--hair);
+  background: #fffffc;
+}
+.plate { display: grid; padding: 10px 0 14px; text-align: center; gap: 1px; grid-template-rows: auto 1fr auto }
+.plate b { color: var(--muted) }
+.plate b, .counts, .controllers { font-size: 15px }
+.plate + .plate { box-shadow: inset 1px 0 var(--hair) }
+.plate + .plate b { color: var(--accent) }
+.plate svg { display: block; width: 100%; height: clamp(180px,18vw,245px) }
+.ink { fill: var(--ink) }
+.guide { display: none }
+.guides .guide { display: inline }
+.guide path {
+  stroke: #b68067;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-dasharray: 3 3;
+}
+.controllers { padding: 8px 0; gap: 17px }
+.controllers button { flex: none; min-height: 36px }
+.controllers input { width: 100%; min-width: 42px; height: 32px }
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.15fr;
+  margin: 0;
+  padding: 13px 0 12px;
+  border-block: 1px solid var(--hair);
+}
+dt { font-size: 14px; color: var(--muted) }
+dd { margin: 1px 0 0; font-size: 19px }
+.observation { padding: 15px 0; max-width: 55ch }
+footer { padding: 17px 0 30px; margin-top: 12px; border-top: 1px solid var(--ink); font-size: 15px }
+footer p { color: var(--muted); max-width: 61ch; margin-top: 5px }
+.links, details { font-size: 14px; margin-top: 16px }
+summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: .2em }
+pre { font: 14px/1.5 Anodyne, sans-serif; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--muted) }
+@media screen and (max-width: 1080px) {
+  nav { font-size: 16px }
+  nav a { padding-inline: 5px }
+  .lead p { width: 49%; font-size: 16px }
+  .plate svg { height: clamp(142px,20vw,196px) }
+  .counts { font-size: 14px }
+  .controllers { gap: 10px }
+}
+@media screen and (max-width: 940px) {
+  nav { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 15px }
+  nav a:nth-child(-n+6) { border-bottom: 1px solid var(--hair) }
+}
+@media screen and (max-width: 767px) {
+  header, main, footer { width: 92%; max-width: 595px }
+  header { margin-bottom: 20px; flex-wrap: wrap; gap: 6px; padding: 15px 0 8px }
+  .brand { gap: 12px }
+  .brand b { font-size: 24px }
+  .brand span, .options { font-size: 14px }
+  .options { gap: 22px }
+  .lead { display: block }
+  .lead p { max-width: none; width: auto; margin-top: 12px }
+  nav { margin: 20px 0 }
+  nav a { padding: 5px 3px; line-height: 1.1 }
+  section:not([hidden]), footer { grid-template-columns: 1fr; gap: 20px }
+  .plate svg { height: clamp(149px,46vw,250px) }
+  .label { padding-bottom: 7px }
+  h3 { font-size: 20px }
+  .observation { font-size: 16px }
+}
+@media screen and (max-width: 500px) {
+  .brand, .options { width: 100% }
+  .controllers button, .view, nav { font-size: 14px }
+  .counts, dt { font-size: 13px }
+  dl { padding: 9px 0 }
+  dd { font-size: 17px }
+  .observation { padding: 13px 0 3px }
+  footer { margin-top: 22px; font-size: 14px }
+}
+@page { size: A4 landscape; margin: 13mm }
+@media print {
+  body { font-size: 12pt; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  main { width: auto; margin: 0 }
+  nav, header, .lead, footer, .controllers { display: none }
+  section, section[hidden], section:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: 4%;
+    break-after: page;
+    break-inside: avoid;
+  }
+  section:last-child { break-after: auto }
+  h2, .folio { display: flex; align-items: baseline; grid-column: span 2; gap: 16px }
+  h2 { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 2px solid var(--ink); font-size: 21pt; font-weight: 400 }
+  h2 span:first-child { font-weight: bold }
+  h2 .title { color: var(--accent) }
+  h2 small { margin-left: auto; font-size: 12pt }
+  .plate svg { height: 69mm }
+  .view { text-decoration: none }
+  dl { border-top: none }
+  .folio { border-top: 1px solid var(--ink); padding-top: 3mm; margin-top: 3mm; font-size: 10pt }
+  .observation { font-size: 12pt }
+}

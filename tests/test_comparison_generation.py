@@ -1,8 +1,9 @@
-"""A failed comparison render must preserve the last complete published catalog."""
+"""Check real sample glyphs and preserve the last complete catalog after a render failure."""
 import importlib.util
 from contextlib import redirect_stdout
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -13,6 +14,35 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('comparison_generator', ROOT / 'sources/mathfonts/build.py')
 comparison = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(comparison)
+
+
+class AnodyneStripTests(unittest.TestCase):
+    def test_examples_are_reachable_in_the_static_font(self):
+        from fontTools.ttLib import TTFont
+        import uharfbuzz as hb
+
+        file = Path(os.environ.get('ANODYNE_FONTS', ROOT / 'fonts')) / 'static/Anodyne-Regular.ttf'
+        font = hb.Font(hb.Face(hb.Blob.from_file_path(str(file))))
+
+        def shaped(char, **settings):
+            buf = hb.Buffer()
+            buf.add_str(char)
+            buf.guess_segment_properties()
+            hb.shape(font, buf, settings)
+            return [font.glyph_to_string(g.codepoint) for g in buf.glyph_infos]
+
+        with TTFont(file, lazy=True) as f:
+            gsub = f['GSUB'].table
+            for tag in ('cv05', 'ss01', 'ss06', *(f'ss{t:02d}' for t in range(8, 15))):
+                mapping = comparison.feature_mapping(gsub, tag)[0]
+                rows = comparison.anodyne_examples(tag, gsub, f.getBestCmap(), mapping)
+                self.assertEqual(len(rows), 3 if tag == 'cv05' else 6)
+                defaults = {'smcp': 1} if tag == 'ss06' else {}
+                for i, (cp, base, alternate) in enumerate(rows, 1):
+                    self.assertEqual(shaped(chr(cp), **defaults), [base])
+                    changed = dict(defaults, **{tag: i if tag == 'cv05' else 1})
+                    self.assertEqual(shaped(chr(cp), **changed), [alternate])
+                    self.assertNotEqual(base, alternate)
 
 
 class ComparisonPublicationTests(unittest.TestCase):

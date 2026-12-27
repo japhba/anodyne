@@ -66,6 +66,18 @@ function normalizeMathVariants(math) {
   return greekMath.applyStyles(math);
 }
 
-window.AnodyneTeX = Object.freeze({version: '4.1.3', tex2mmlPromise, normalizeMathVariants,
+// Use the same Unicode exceptions for the editable specimen as for MathML.
+// A pasted mathematical letter may already be in a different alphabet.
+function latinAlphabet(text, style) {
+  const alphabet = variants.styles[style];
+  const letters = text.replace(/[Ĳĳﬀﬁﬂﬃﬄ]/gu, ch => ch.normalize('NFKD'));
+  return Array.from(letters.normalize('NFD'), character => {
+    const base = variants.bases[character] || character;
+    if (!/^[a-zA-Z0-9]$/.test(base)) return character;
+    return alphabet[base] || base;
+  }).join('');
+}
+
+window.AnodyneTeX = Object.freeze({version: '4.1.3', tex2mmlPromise, normalizeMathVariants, latinAlphabet,
   applyGreekMathStyles: greekMath.applyStyles, greekStyles: greekMath.styles});
 window.dispatchEvent(new CustomEvent('anodyne-tex-ready'));

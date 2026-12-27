@@ -1,0 +1,87 @@
+% Install the four Anodyne static faces, then run LuaLaTeX or XeLaTeX.
+% The font setup below can be copied into an existing document.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor,iftex,amsmath}
+\usepackage{unicode-math}
+\ifLuaTeX
+  \setmainfont{Anodyne}[Renderer=HarfBuzz]
+\else
+  \setmainfont{Anodyne}
+\fi
+% The math engine handles spacing between atoms.
+\setmathfont{Anodyne}[Kerning=Off]
+\setmathfont{Anodyne Bold}[version=bold,Kerning=Off]
+% The order matters. Keep \symscr as Script and switch \symcal to Chancery.
+\setmathfont{Anodyne}[range=cal,StylisticSet=1,Kerning=Off]
+
+\definecolor{blue}{HTML}{154FD1}
+\definecolor{ink}{HTML}{142B30}
+\definecolor{muted}{HTML}{47646B}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\newcommand{\sectiontitle}[1]{%
+  \par\bigskip{\color{blue}\large #1}\par\medskip}
+% Use a numbered set on ordinary Latin and Greek text. Each group is local.
+% For example, {\addfontfeatures{StylisticSet=10}ABC abc · ΑΒΓ αβγ}
+\newcommand{\hand}[3]{#1 & {\small\color{muted}\string#2} &
+  {\fontsize{15}{18}\selectfont $#2{A B C\,a b c}$} &
+  {\small\color{muted}ss\ifnum#3<10 0\fi#3} &
+  {\fontsize{15}{18}\selectfont
+   % Keep the original text when copying the styled letters from a PDF.
+   \ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\relax\fi
+   \addfontfeatures{StylisticSet=#3}ABC abc · ΔΘΞ αβ}\\}
+
+\begin{document}
+\color{ink}
+{\color{blue}\small ANODYNE\quad/\quad 0.800}\hfill
+{\color{muted}\small LuaLaTeX and XeLaTeX}\par
+\bigskip
+{\fontsize{32}{36}\selectfont Anodyne in mathematics\par}
+\bigskip
+\textbf{The odd numbers.} To grow a square of side $n-1$ into one of side $n$,
+lay $n$ tiles along one edge and $n-1$ along the next. The \textit{new layer}
+contains $2n-1$ tiles.
+\[
+  \underbrace{1+3+5+\cdots+(2n-1)}_{n\text{ terms}}
+      = \sum_{k=1}^{n}(2k-1) = n^2
+\]
+
+\sectiontitle{Seven alphabets}
+Compare the same letters in both columns. The math command styles Latin in a
+formula. The stylistic set works with ordinary Latin and Greek text.\par\medskip
+\renewcommand{\arraystretch}{1.69}
+\begingroup\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\textcolor{muted}{Alphabet} & \textcolor{muted}{Command} &
+\textcolor{muted}{Latin math} & \textcolor{muted}{Set} & \textcolor{muted}{Latin and Greek} \\
+\hand{Script}{\symscr}{8}
+\hand{Bold script}{\symbfscr}{9}
+\hand{Fraktur}{\symfrak}{10}
+\hand{Bold Fraktur}{\symbffrak}{11}
+\hand{Double-struck}{\symbb}{12}
+\hand{Monospace}{\symtt}{13}
+\hand{Chancery}{\symcal}{14}
+\end{tabular*}\endgroup
+
+\sectiontitle{Indices, accents and delimiters}
+For $x\in\symbb{R}^{n}$ the Euclidean norm is
+$\lVert x\rVert_2=(\sum_{j=1}^{n} x_j^2)^{1/2}$.
+Anodyne has two sizes for indices. Compare the nested letters on the left with the larger brackets on the right.
+\[
+ \symscr{F}_{\symfrak{g}_{\symbb{R}}}
+ \qquad \widehat{xyz} \qquad \check{x} \qquad \ddot{\iota}
+ \qquad \left\lVert
+   \begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix}
+ \right\rVert
+ \qquad \int_0^1\frac{dt}{\sqrt{1-t^2}}=\frac{\pi}{2}
+\]
+\textbf{\textit{Bold mathematics}}\qquad
+{\boldmath$\nabla(fg)=g\nabla f+f\nabla g$}
+
+\sectiontitle{Small distinctions}
+{\addfontfeatures{StylisticSet=15}Illustration\quad I l 1\quad}
+{\addfontfeatures{Numbers=SlashedZero}0 O 0\quad}
+{\addfontfeatures{Numbers=OldStyle}0123456789\quad}
+{\addfontfeatures{Letters=SmallCaps}Anodyne}
+\end{document}

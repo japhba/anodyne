@@ -281,7 +281,9 @@ def single_mapping(font,tag):
                 lookup=table.LookupList.Lookup[index]
                 for sub in lookup.SubTable:
                     sub=getattr(sub,'ExtSubTable',sub)
-                    result.update(getattr(sub,'mapping',{}))
+                    for source, target in getattr(sub, 'mapping', {}).items():
+                        if isinstance(target, str):
+                            result[source] = target
     return result
 
 

@@ -1,6 +1,28 @@
 {
-  "version": "0.700",
-  "font_sha256": "1d52a083218a0ca4149f25ef86262a87f6ef92da46eb4590992d55d22d89df3d",
   "all_glyphs_drawn_from_font": true,
-  "missing_glyphs": false
+  "axes": [
+    "wght",
+    "wdth",
+    "GRAD",
+    "opsz"
+  ],
+  "font_sha256": {
+    "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf": "08cfc50dca8e1f0588f338ad307b85f42030d10a647fb2c0045c5f2dd923b353",
+    "Anodyne[GRAD,opsz,wdth,wght].ttf": "f3787dd91ae3be48e7cc720d881a2d82ca26b78b4b0171b8a127a21f64a75fbe"
+  },
+  "hands": {
+    "Bold Fraktur": "\ud835\udd6f\u03b4",
+    "Bold script": "\ud835\udcd1\u03b2",
+    "Chancery": "\ud835\udca2\u03b7",
+    "Double-struck": "\ud835\udd3c\u03b5",
+    "Fraktur": "\u212d\u03b3",
+    "Monospace": "\ud835\ude75\u03b6",
+    "Script": "\ud835\udc9c\u03b1"
+  },
+  "missing_glyphs": false,
+  "outputs": {
+    "specimen.png": "ff300fd00160803334dc3056cbe7ad67d6896608195565bb89bca0390bbdc1b0",
+    "specimen.svg": "9f134361c932a209080cfd35ad04577f068ee8b2922467f69b184a6c9b9d921b"
+  },
+  "version": "0.800"
 }

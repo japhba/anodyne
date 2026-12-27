@@ -31,7 +31,7 @@ ATTRIBUTION = {
     'source_license': 'https://creativecommons.org/licenses/by-sa/3.0/',
     'adaptation_license': 'https://creativecommons.org/licenses/by-sa/4.0/',
     'overlyx_preview': 'https://github.com/japhba/overlyx/blob/90cd4e50844dbc713d9ce0345900deec242d6ed8/packages/client/src/app/Settings.tsx#L155',
-    'changes': 'All mathematical test expressions retained. The explanatory wording and layout are new; added Anodyne structures and style comparisons.',
+    'changes': 'All mathematical test expressions retained. The new wording and layout include Anodyne structures and style comparisons.',
 }
 
 
@@ -76,7 +76,8 @@ def render(fonts, output, work, dpi=300):
     epoch = int(os.environ.get('SOURCE_DATE_EPOCH', json.loads((ROOT / 'sources/source-lock.json').read_text())['source_date_epoch']))
     environment = os.environ.copy()
     environment.update(SOURCE_DATE_EPOCH=str(epoch), FORCE_SOURCE_DATE='1',
-                       TEXMFVAR=str(ROOT / 'build/mathfonts/texmfvar'))
+                       TEXMFVAR=str(Path(os.environ.get(
+                           'MATHFONTS_TEXMFVAR', ROOT / 'build/mathfonts/texmfvar')).resolve()))
     text = TEMPLATE.read_text().replace('@@FONT_DIRECTORY@@', str(static)).replace('@@VERSION@@', version)
     (work / 'math.tex').write_text(text)
     for source in sources:

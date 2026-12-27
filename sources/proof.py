@@ -3,16 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import html
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
-import uharfbuzz as hb
-
+from proof_sheet import Font, Sheet, sha
 from build import VERSION
 from instance import create_instance
 
@@ -26,66 +23,60 @@ FEATURES = [
     ('cv02', 'Lowered-bar hbar', 'ℏ'),
 ]
 LOCATIONS = [
-    ('Regular', 400, 100, 0),
-    ('ThinLightGrade', 100, 100, -100),
-    ('BlackDarkGrade', 900, 100, 150),
-    ('ExtraCondensed', 400, 62.5, 0),
-    ('DarkGrade', 400, 100, 150),
-    ('CondensedBold', 700, 75, 0),
+    ('Regular', 400, 100, 0, 14),
+    ('ThinLightGrade', 100, 100, -100, 14),
+    ('BlackDarkGrade', 900, 100, 150, 14),
+    ('ExtraCondensed', 400, 62.5, 0, 14),
+    ('DarkGrade', 400, 100, 150, 14),
+    ('CondensedBold', 700, 75, 0, 14),
+    ('Caption', 400, 100, 0, 6),
+    ('Display', 400, 100, 0, 72),
 ]
 
 
-def glyph_run(tt, font, text, x, y, scale, features=None, color='#152f35'):
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(font, buffer, features or {})
-    names = tt.getGlyphOrder()
-    gs = tt.getGlyphSet(location=dict(zip((axis.axisTag for axis in tt['fvar'].axes), font.get_var_coords_design())))
-    paths, cursor = [], 0
-    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
-        pen = SVGPathPen(gs)
-        gs[names[info.codepoint]].draw(pen)
-        paths.append(f'<path d="{pen.getCommands()}" transform="translate({x + (cursor + position.x_offset) * scale:g},{y - position.y_offset * scale:g}) scale({scale},-{scale})" fill="{color}"/>')
-        cursor += position.x_advance
-    return '\n'.join(paths)
-
-
 def svg_proofs(font_path, output):
-    tt = TTFont(font_path)
-    font = hb.Font(hb.Face(font_path.read_bytes()))
-    font.set_variations({'wght': 400, 'wdth': 100, 'GRAD': 0})
-    lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="900" viewBox="0 0 1040 900">',
-             '<rect width="1040" height="900" fill="#fafaf8"/>',
-             '<style>text{font-family:sans-serif;fill:#34454b}.tag{font-size:15px}.title{font-size:21px}</style>',
-             f'<text x="32" y="38" font-size="28">Anodyne {VERSION} · mathematical choices</text>',
-             '<text x="400" y="74" class="tag">Default</text><text x="700" y="74" class="tag">Alternate</text>']
+    face = Font(font_path)
+    p = Sheet({'r': face}, 1280, 1004, 'Anodyne mathematical choices',
+              'Six OpenType features compared at weight 400 and optical size 14.')
+    t = p.text
+    t('Mathematical signs', 61, 93, 73, 505, optical=44)
+    t(f'ANODYNE     /     {p.version}', 1216, 90, 23, 540, color=p.blue, align='right')
+    p.rule(135, color=p.ink, width=2)
+    t('FEATURE', 64, 190, 22, 530, color=p.muted)
+    t('Default', 472, 190, 26, 510)
+    t('Alternate', 874, 190, 26, 510, color=p.blue)
     for index, (tag, label, chars) in enumerate(FEATURES):
-        top = 98 + index * 128
-        lines.append(f'<line x1="32" y1="{top}" x2="1008" y2="{top}" stroke="#d7dddc"/>')
-        lines.append(f'<text x="32" y="{top+46}" class="title">{html.escape(label)}</text>')
-        lines.append(f'<text x="32" y="{top+75}" class="tag">{tag}</text>')
-        lines.append(glyph_run(tt, font, chars, 400, top + 93, .076, color='#7c8587'))
-        lines.append(glyph_run(tt, font, chars, 700, top + 93, .076, {tag: 1}))
-    lines.append('</svg>')
-    (output / 'features.svg').write_text('\n'.join(lines))
-    lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="920" viewBox="0 0 1300 920">',
-             '<rect width="1300" height="920" fill="#fafaf8"/>',
-             '<style>text{font-family:sans-serif;fill:#34454b}</style>',
-             f'<text x="30" y="42" font-size="29">Anodyne {VERSION} · weight, width and grade in maths</text>']
-    for index, (label, weight, width, grade) in enumerate(LOCATIONS):
-        y = 117 + index * 130
-        font.set_variations({'wght': weight, 'wdth': width, 'GRAD': grade})
-        lines.append(f'<text x="30" y="{y}" font-size="20">{label}</text>')
-        lines.append(f'<text x="30" y="{y+28}" font-size="15">wght {weight} · wdth {width} · GRAD {grade}</text>')
-        lines.append(glyph_run(tt, font, 'Hox 𝑥𝑦𝛼𝛽 ∑∫√≤∅ℏ', 325, y + 47, .064))
-    lines.append('</svg>')
-    (output / 'variations.svg').write_text('\n'.join(lines))
-    tt.close()
+        y = 222 + index * 122
+        p.rule(y)
+        t(tag, 64, y + 49, 25, 610, color=p.blue)
+        t(label, 64, y + 88, 27, 445, color=p.muted)
+        runs = []
+        for active, x in enumerate((472, 874)):
+            features = {tag: active}
+            runs.append(tuple(g.codepoint for g, _ in face.shape(chars, features=features)))
+            t(chars, x, y + 86, 79, features=features, limit=335, color=p.blue if active else p.ink)
+        if runs[0] == runs[1]:
+            raise ValueError(f'No change for {tag} in {chars}')
+    p.rule(954, color=p.ink, width=2)
+    (output / 'features.svg').write_bytes(p.svg())
 
-
-def static_instance(source, destination, label, weight, width, grade):
-    create_instance(source, weight=weight, width=width, grade=grade, output=destination)
+    p = Sheet({'r': face}, 1400, 1240, 'Anodyne mathematical outlines',
+              'Weight, width, grade and optical size in mathematical text.')
+    t = p.text
+    t('Mathematics across the axes', 61, 97, 72, 505, optical=44, limit=1022)
+    t(f'ANODYNE     /     {p.version}', 1336, 94, 23, 540, color=p.blue, align='right')
+    p.rule(141, color=p.ink, width=2)
+    t('wght     wdth     GRAD     opsz', 64, 198, 22, 550, color=p.blue)
+    t('Text     /     Variables     /     Alphabets     /     Operators', 464, 198, 24, 450, color=p.muted)
+    for i, (_, w, d, g, o) in enumerate(LOCATIONS):
+        baseline = 311 + i * 120
+        p.rule(baseline - 83)
+        for x, val in zip((114, 201, 305, 386), (w, d, g, o)):
+            t(str(val).replace('-', '−'), x, baseline - 10, 26, 475, align='right')
+        t('Hox  𝑥𝑦𝛼𝛽  𝒜𝔤ℝ  ∑∫√≤∅ℏ', 464, baseline, 65,
+          weight=w, width=d, grade=g, optical=o, limit=865)
+    p.rule(1188, color=p.ink, width=2)
+    (output / 'variations.svg').write_bytes(p.svg())
 
 
 FORMULAS = r'''
@@ -107,30 +98,39 @@ FORMULAS = r'''
 A\cap B=\varnothing\quad A\cup B\subset C\quad x\notin A\quad a\nmid b\quad a\nparallel b
 \]
 \[
-\mathcal{ABC}\quad\mathbb{RNC}\quad\mathfrak{g}\quad \symbf{\alpha\beta x}\quad\symbfsf{ABCxyz}
+\symscr{ABx}\quad\symbfscr{EFz}\quad\symfrak{Hkg}\quad\symbffrak{Ym}\quad
+\symbb{RNC}\quad\symtt{A01}\quad\symbf{\alpha\beta x}\quad\symbfsf{ABCxyz}
+\]
+\[
+\hat{\imath}\quad\widehat{\symfrak{AB}}\quad\tilde{\alpha}_{\symbb{N}}^{\symscr{H}}
+\quad\symbb{Z}^{\symtt{m}\times\symtt{n}}\quad\int_{\symfrak{g}} f(v)\,\mathrm{d}v
+\quad \left\langle \frac{\sum_{i=1}^{n} x_i}{n}, \symbb{R}\right\rangle
 \]
 '''
 
 
-def formula_pdf(font_path, output, label, weight, width, grade):
+def formula_pdf(font_path, output, label, weight, width, grade, optical):
     folder = output / label
     folder.mkdir(parents=True, exist_ok=True)
-    instance = folder / 'proof-font.ttf'
-    static_instance(font_path, instance, label, weight, width, grade)
+    instance = folder / f'proof-{label}.ttf'
+    create_instance(font_path, weight=weight, width=width, grade=grade, opsz=optical, output=instance)
     tex = '\n'.join([
         r'\documentclass[border=12pt]{standalone}',
         r'\pdfvariable suppressoptionalinfo 767\relax',
         r'\usepackage{amsmath}', r'\usepackage{unicode-math}',
         r'\tracinglostchars=3',
-        r'\setmainfont{proof-font.ttf}[Path=./]',
-        r'\setmathfont{proof-font.ttf}[Path=./]',
+        rf'\setmainfont{{{instance.name}}}[Path=./]',
+        rf'\setmathfont{{{instance.name}}}[Path=./]',
         r'\begin{document}\begin{minipage}{470pt}',
-        f'Anodyne {VERSION}: {label} (weight {weight}, width {width}, grade {grade})',
+        f'Anodyne {VERSION} / {label} (weight {weight}, width {width}, grade {grade}, optical size {optical})',
         FORMULAS,
         r'\end{minipage}\end{document}',
     ])
     (folder / 'proof.tex').write_text(tex)
-    environment = __import__('os').environ.copy()
+    environment = os.environ.copy()
+    environment.setdefault('SOURCE_DATE_EPOCH',
+                           str(json.loads((ROOT / 'sources/source-lock.json').read_text())['source_date_epoch']))
+    environment['FORCE_SOURCE_DATE'] = '1'
     environment['TEXMFVAR'] = str(output / 'texmfvar')
     run = subprocess.run(['lualatex', '-interaction=nonstopmode', '-halt-on-error', 'proof.tex'],
                          cwd=folder, env=environment, capture_output=True, text=True)
@@ -143,8 +143,10 @@ def formula_pdf(font_path, output, label, weight, width, grade):
     subprocess.run(['pdftoppm', '-png', '-singlefile', '-scale-to', '1600',
                     str(folder / 'proof.pdf'), str(folder / 'proof')], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    return {'label': label, 'wght': weight, 'wdth': width, 'GRAD': grade,
-            'pdf': str(folder / 'proof.pdf'), 'missing_glyphs': False}
+    return {'label': label, 'wght': weight, 'wdth': width, 'GRAD': grade, 'opsz': optical,
+            'source_sha256': sha(font_path), 'instance_sha256': sha(instance),
+            'pdf': f'proofs/{label}/proof.pdf', 'pdf_sha256': sha(folder / 'proof.pdf'),
+            'missing_glyphs': False}
 
 
 def main():
@@ -152,7 +154,7 @@ def main():
     parser.add_argument('--fonts', type=Path, default=ROOT / 'fonts')
     parser.add_argument('--out', type=Path, default=ROOT / 'build/proofs')
     parser.add_argument('--svg-only', action='store_true')
-    parser.add_argument('--only', help='one of ' + ', '.join(p[0] for p in LOCATIONS))
+    parser.add_argument('--only', choices=[p[0] for p in LOCATIONS])
     args = parser.parse_args()
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -167,7 +169,8 @@ def main():
                 continue
             print('typesetting', location[0], flush=True)
             results.append(formula_pdf(source, args.out, *location))
-        (args.out / 'formula-checks.json').write_text(json.dumps(results, indent=2) + '\n')
+        path = args.out / (f'formula-{args.only}.json' if args.only else 'formula-checks.json')
+        path.write_text(json.dumps(results, indent=2) + '\n')
     print('Proofs:', args.out)
 
 

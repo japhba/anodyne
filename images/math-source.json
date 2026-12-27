@@ -2,7 +2,7 @@
   "attribution": {
     "adaptation_license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "author": "Henri Menke",
-    "changes": "All mathematical test expressions retained. The explanatory wording and layout are new; added Anodyne structures and style comparisons.",
+    "changes": "All mathematical test expressions retained. The new wording and layout include Anodyne structures and style comparisons.",
     "original_date": "2018-04-06",
     "overlyx_preview": "https://github.com/japhba/overlyx/blob/90cd4e50844dbc713d9ce0345900deec242d6ed8/packages/client/src/app/Settings.tsx#L155",
     "source": "https://tex.stackexchange.com/q/425098",
@@ -15,15 +15,15 @@
     "Anodyne-Regular"
   ],
   "font_sha256": {
-    "Anodyne-Bold.ttf": "11f0f7db9a567a493cda08f2300f59055f02073eb1a94af5de7dcc40b79f1311",
-    "Anodyne-Regular.ttf": "0ade90ec30ee83c06c88d03b577ffac207a2f8791a9e5bef9e35c73afce0894e"
+    "Anodyne-Bold.ttf": "050d68783c4285db92521d1f6ae1f48af9d30597fc1a8f915735e243b817324d",
+    "Anodyne-Regular.ttf": "2d8281b9046ec6c1e41722972dcd0e7f4e4363fb6081b0bcf77f56aed72049e7"
   },
   "outputs": {
-    "math.pdf": "74f687c8b7cd90e1886f19c5df61eee0e82bcb519e2b2e31cea502afa88dab58",
-    "math.png": "8fff075ded662cb8637f2d8d6306f2092ef3542c5e2988b4649092852f6a489f",
-    "math.svg": "eff39415eb87aeb89a291a4c833d7042e8e1b098f8b8beedece47627c4f5a22e"
+    "math.pdf": "38cc4fcb81aee3f8455dd31de321786d65f88273b21ed1f5623372476b028a70",
+    "math.png": "824628c40e38fe1e55464f89a3ddacfb8ab7d2d61b4d3b062ff085b7b9c2df7f",
+    "math.svg": "97a519aa0d4187099c2a2256c8421e79cf75898bb6d20933481a273d01be27df"
   },
   "source_date_epoch": 1794050400,
-  "template_sha256": "be9c3d20d00094dfeabada9ea674cd7a0aaf62c966dd2a79d0dccf419edcf281",
-  "version": "0.700"
+  "template_sha256": "8c04952cea021fbf3b2a3d13e0c02b745f71dc757b121417753137a4d9eecd88",
+  "version": "0.800"
 }

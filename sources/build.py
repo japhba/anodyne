@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-Anodyne: OverLyX's sans-serif, a fork of Lisnoti (https://github.com/Lisnoti/Lisnoti, OFL; "Lisnoti" is a
-Reserved Font Name, so the fork needs its own name), built as a variable font with three axes:
+Three-axis bootstrap and distribution helpers for Anodyne.
+
+For finished fonts run make build. The pipeline compiles these editable
+layout sources, then sources/heros evaluates the final outlines at 72
+locations per slant, including three optical sizes. The description below
+applies to the intermediate Lisnoti and Noto sources.
 
   wght  100–900  weight. Glyphs Lisnoti kept from Noto Sans get Noto Sans's own masters (Thin, Bold, Black,
                  instanced from Google's variable Noto Sans), so every weight is Noto's design. Glyphs Lisnoti
@@ -25,11 +29,9 @@ ss07); and Noto Sans Math's dotless i and j for accents (dtls). Mathematical lay
 axes; static instances refresh construction extents from their final drawings. It is tuned to Computer Modern's
 proportions first: delimgen.py draws the tall delimiters again, mathtune.py sets TeX's constants and spacing.
 
-Writes to --out: Anodyne[GRAD,wdth,wght].ttf, Anodyne-Italic[GRAD,wdth,wght].ttf (variable) and
-Anodyne-{Regular,Bold,Italic,BoldItalic}.ttf (static, normal width, GRAD 0, with MATH) plus OFL.txt.
-
-  PYTHONPATH=<fonttools+brotli> python3 scripts/anodyne/build.py --lisnoti <Lisnoti-ttf dir> --noto <dir with
-    NotoSans[wdth,wght].ttf, NotoSans-Italic[wdth,wght].ttf and NotoSansMath-Regular.ttf> --out <dir>
+The preparation step calls this file with --masters and --prepare-only.
+It preserves the layout of Lisnoti (https://github.com/Lisnoti/Lisnoti).
+Lisnoti is a Reserved Font Name. The fork uses the name Anodyne.
 """
 import argparse
 import array
@@ -37,6 +39,8 @@ import copy
 import itertools
 import math
 import os
+from pathlib import Path
+import shutil
 import sys
 import tempfile
 
@@ -54,9 +58,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import delimgen   # noqa: E402
 import mathtune   # noqa: E402
 
-VERSION = '0.700'
+VERSION = '0.800'
 FAMILY = 'Anodyne'
-# compiled variable fonts (before the TeX Gyre Heros drawings) and the distributed ones
+# Three-axis layout sources and the finished four-axis typefaces
 RAW_VF = {False: 'Anodyne[GRAD,wdth,wght].ttf', True: 'Anodyne-Italic[GRAD,wdth,wght].ttf'}
 VF = {False: 'Anodyne[GRAD,opsz,wdth,wght].ttf', True: 'Anodyne-Italic[GRAD,opsz,wdth,wght].ttf'}
 # weight masters at Noto Sans's own (user values; Noto's avar puts 700 at normalised 0.61)
@@ -576,7 +580,8 @@ def single_subst_map(font, tag):
                 st = st.ExtSubTable
             if getattr(st, 'mapping', None):
                 for a, b in st.mapping.items():
-                    m.setdefault(a, b)
+                    if isinstance(b, str):  # MultipleSubst also exposes a mapping.
+                        m.setdefault(a, b)
     return m
 
 
@@ -1122,33 +1127,31 @@ def build_style(lisR, lisB, notoVF, italic, tmp, notoMath=None, masters_dir=None
 # ------------------------------------------------------------------ names, STAT, statics
 
 OFL_URL = 'https://openfontlicense.org'
-LICENSE_TEXT = 'Licensed under the SIL Open Font License, Version 1.1.'
-FONT_COPYRIGHT = ('Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic). '
-                  'Noto Sans Symbols, Noto Sans Math: Copyright 2022 The Noto Project Authors / Google LLC. '
-                  'Lisnoti: Modifications copyright 2024-2026 Tim Gordon with Reserved Font Name "Lisnoti" (https://github.com/Lisnoti/Lisnoti). '
-                  'Anodyne: Modifications copyright 2026 The OverLyX authors (https://overlyx.app). '
-                  'TeX Gyre Heros: Copyright 2006, 2009 B. Jackowski and J. M. Nowacki '
-                  '(on behalf of TeX users groups), based on URW++ Nimbus Sans L.')
+OFL_FILE = Path(__file__).resolve().parents[1] / 'OFL.txt'
+
+
+def font_notices():
+    """Give single-file downloads the same credits and terms as the package."""
+    copyright_text, license_text = OFL_FILE.read_text(encoding='utf-8').strip().split('\n\n', 1)
+    if not license_text.startswith('This Font Software is licensed under the SIL Open Font License,'):
+        raise ValueError('Expected the copyright block and OFL text in OFL.txt')
+    return copyright_text, license_text
 
 
 def set_names(font, style, ps_style, variable):
+    copyright_text, license_text = font_notices()
     nm = font['name']
-    keep = {}
-    for rec in nm.names:
-        if rec.nameID >= 256:
-            keep.setdefault(rec.nameID, rec.toUnicode())
     nm.names = [r for r in nm.names if r.nameID >= 256]
     vals = {
-        0: FONT_COPYRIGHT, 1: FAMILY, 2: style, 3: f'{VERSION};OLYX;{FAMILY}-{ps_style}', 4: f'{FAMILY} {style}' if style != 'Regular' else f'{FAMILY} Regular',
+        0: copyright_text, 1: FAMILY, 2: style, 3: f'{VERSION};OLYX;{FAMILY}-{ps_style}', 4: f'{FAMILY} {style}' if style != 'Regular' else f'{FAMILY} Regular',
         5: f'Version {VERSION}', 6: f'{FAMILY}-{ps_style}', 8: 'OverLyX', 9: 'Noto Project; Tim Gordon (Lisnoti); B. Jackowski, J. M. Nowacki (TeX Gyre Heros); OverLyX (Anodyne)',
-        11: 'https://overlyx.app', 13: LICENSE_TEXT,
+        11: 'https://overlyx.app', 13: license_text,
         14: OFL_URL,
     }
     if variable:
         vals[25] = FAMILY
     for i, v in vals.items():
         nm.setName(v, i, 3, 1, 0x409)
-        nm.setName(v, i, 1, 0, 0)
     if 'OS/2' in font:
         font['OS/2'].achVendID = 'OLYX'
     font['head'].fontRevision = float(VERSION)
@@ -1159,7 +1162,7 @@ def set_names(font, style, ps_style, variable):
 
 
 def stat(vf, italic):
-    from metadata import compact_instance_names, compact_width_label
+    from metadata import compact_instance_names, compact_width_label, finish_names
     compact_instance_names(vf)
     axes = [
         dict(tag='wght', name='Weight', values=[dict(value=v, name='XLight' if n == 'ExtraLight' else n,
@@ -1168,7 +1171,16 @@ def stat(vf, italic):
         dict(tag='GRAD', name='Grade', values=[dict(value=0, name='Normal', flags=0x2)]),
         dict(tag='ital', name='Italic', values=[dict(value=1, name='Italic')] if italic else [dict(value=0, name='Roman', flags=0x2, linkedValue=1)]),
     ]
+    # The style already has a Unicode label. Reuse its ID for the default
+    # value even when varLib has also supplied a bilingual instance label.
+    style = vf['name'].getDebugName(2)
+    for axis in axes:
+        for value in axis['values']:
+            if value['name'] == style:
+                value['name'] = 2
+    # Match the bilingual fvar labels from varLib before retiring legacy records.
     buildStatTable(vf, axes, elidedFallbackName=2)
+    finish_names(vf)
 
 
 def sort_math(font):
@@ -1205,7 +1217,7 @@ def sort_math(font):
 def static(vf, w, math_from, out, style, ps):
     pins = {a.axisTag: a.defaultValue for a in vf['fvar'].axes}
     pins.update({'wght': w, 'wdth': 100, 'GRAD': 0})
-    f = instantiateVariableFont(copy.deepcopy(vf), pins, updateFontNames=False)
+    f = instantiateVariableFont(copy.deepcopy(vf), pins, inplace=True, updateFontNames=False)
     if 'STAT' in f:
         del f['STAT']
     if math_from is not None and 'MATH' in math_from:
@@ -1221,21 +1233,43 @@ def static(vf, w, math_from, out, style, ps):
     f['OS/2'].fsSelection = (f['OS/2'].fsSelection & ~0b1100001) | (0x20 if w >= 700 else 0) | (0x1 if 'Italic' in style else 0) | (0x40 if style == 'Regular' else 0)
     f['head'].macStyle = (1 if w >= 700 else 0) | (2 if 'Italic' in style else 0)
     from metadata import static_stat
-    static_stat(f, w, italic='Italic' in style)
+    static_stat(f, w, italic='Italic' in style, opsz=pins.get('opsz'))
+    from static_kerning import pack
+    pack(f)
     f.save(out)
     log('wrote', out, os.path.getsize(out))
 
 
-# the web files by Unicode range: the same ranges as the server's (packages/server/src/googlefonts.ts ANODYNE_RANGES)
-WEB_RANGES = [
-    ('latin', 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD'),
-    ('latin-ext', 'U+0100-024F, U+0259, U+0300-036F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF'),
+# Stable filenames for OverLyX and independent CSS use. Separate large,
+# less frequently used sets so ordinary Latin text stays quick to load.
+_BASE_WEB_RANGES = [
+    # Keep Latin bases with their composed forms. A browser can shape
+    # decomposed text with only the base's subset. Without ķ, ệ and ứ
+    # in that face it loses the local comma or the order of stacked marks.
+    # Discretionary ſt and the encoded ligature also need the same face.
+    ('latin', 'U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+212A-212B, U+2212, U+2215, U+FB00-FB06, U+FE00, U+FEFF, U+FFFD'),
+    ('latin-ext', 'U+0259, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF'),
+    ('phonetic', 'U+0250-0258, U+025A-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-02FF, U+1D00-1DBF, U+A700-A71F, U+AB30-AB6F, U+10780-107BF, U+1DF00-1DFFF'),
     ('greek', 'U+0370-03FF, U+1F00-1FFF'),
     ('cyrillic', 'U+0400-052F, U+1C80-1C88, U+2DE0-2DFF, U+A640-A69F'),
-    ('symbols', 'U+2190-21FF, U+2300-23FF, U+2460-24FF, U+2500-27BF'),
-    ('math', 'U+2070-209F, U+2100-2111, U+2114-2121, U+2123-218F, U+2200-2211, U+2213-2214, U+2216-22FF, U+27C0-27FF, U+2900-2BFF'),
-    ('math-alpha', 'U+1D400-1D7FF'),
+    ('devanagari', 'U+0900-097F, U+A8E0-A8FF'),
+    ('symbols', 'U+09F3, U+0E3F, U+10FB, U+2190-21FF, U+2300-23FF, U+2422-2423, U+2460-24FF, U+2500-27BF, U+2E00-2E7F, U+3012, U+3030, U+5186, U+5713, U+A92E, U+FF5B, U+FF5D, U+FFE9-FFEC, U+FFFC, U+1F780-1F7FF'),
+    ('math', 'U+2070-209F, U+20D0-20FF, U+2100-2112, U+2114-2121, U+2123-2129, U+212C-218F, U+2200-2211, U+2213-2214, U+2216-22FF, U+27C0-27FF, U+2900-2BFF, U+FE00'),
+    # Keep whole alphabets together, including the Letterlike Symbols
+    # encoded outside the main mathematical blocks. A combined font is
+    # too large for some WOFF2 decoders, which can silently fall back.
+    ('math-letters', 'U+0606-060C, U+0660-066C, U+06F0-06F9, U+210E, U+1D400-1D49B, U+1D5A0-1D66F, U+1D6A4-1D7D7, U+1D7E2-1D7F5, U+1EE00-1EEFF'),
+    ('math-alpha', 'U+2102, U+210A-210D, U+2110-2113, U+2115, U+2119-211D, U+2124, U+2128, U+212C-212D, U+212F-2131, U+2133-2134, U+213C-2140, U+2145-2149, U+FE00, U+1D49C-1D59F, U+1D670-1D6A3, U+1D7D8-1D7E1, U+1D7F6-1D7FF'),
 ]
+
+
+# A decomposed character must shape inside a single face. Advertise the
+# same marks in CSS as we keep in each subset. Otherwise a browser can
+# choose a fallback for an entire cluster, even if the TTF contains it.
+WEB_MARKS = 'U+0300-036F, U+1AB0-1AFF, U+1DC0-1DFF, U+20D0-20FF, U+FE20-FE2F'
+WEB_BASES = ('latin', 'latin-ext', 'phonetic', 'greek', 'cyrillic', 'math-letters', 'math-alpha')
+WEB_RANGES = [(part, rng + ', ' + WEB_MARKS if part in WEB_BASES else rng)
+              for part, rng in _BASE_WEB_RANGES]
 
 
 def unicodes(spec):
@@ -1247,19 +1281,45 @@ def unicodes(spec):
     return out
 
 
+def web_codepoints(part, advertised):
+    """Keep the same automatic hinting for styled letters as in the full font.
+
+    FreeType uses the cmap to classify glyphs, then the GSUB scripts for
+    forms without their own Unicode slot. Some of these share the Cyrillic
+    reference heights. Retain the reference outlines inside the subset
+    while CSS continues to select just the advertised range.
+    """
+    from string import ascii_letters, digits
+
+    points = set(unicodes(advertised))
+    if part in ('latin', 'greek', 'math-alpha'):
+        points.update(map(ord, 'БВЕЗОПСШЭезнопрусфхш'))
+    if part == 'math-alpha':
+        points.update(map(ord, ascii_letters + digits))
+    elif part == 'latin':
+        from greekstyles import latin_codepoint
+        for hand in ('script', 'bold-script', 'fraktur', 'bold-fraktur', 'double-struck', 'monospace'):
+            points.update(latin_codepoint(ch, hand) for ch in ascii_letters)
+        points.update(unicodes('U+1D7D8-1D7E1, U+1D7F6-1D7FF'))
+    return points
+
+
 # TeX's faces: Latin, Greek, Cyrillic, phonetics, punctuation, symbols, arrows, maths operators and alphabets
 TEX_RANGES = ('U+0000-036F, U+0370-03FF, U+0400-052F, U+1D00-1DBF, U+1E00-1FFF, U+2000-2BFF, U+2C60-2C7F, U+2E00-2E7F, '
-              'U+A720-A7FF, U+FB00-FB06, U+FE00-FE0F, U+1D400-1D7FF')
+              'U+0606-060C, U+0660-066C, U+06F0-06F9, U+1AB0-1AFF, U+1C80-1C88, U+1DC0-1DFF, U+2DE0-2DFF, '
+              'U+A640-A7FF, U+AB30-AB6F, U+FB00-FB06, U+FE00-FE0F, U+FE20-FE2F, U+10780-107BF, '
+              'U+1D400-1D7FF, U+1DF00-1DFFF, U+1EE00-1EEFF, U+1F780-1F7FF')
 # "Anodyne Variable": text only
-TEXT_RANGES = ('U+0000-024F, U+0259, U+02B0-02FF, U+0300-036F, U+0370-03FF, U+0400-052F, U+1E00-1FFF, U+2000-206F, '
-               'U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FB00-FB06')
+TEXT_RANGES = ('U+0000-052F, U+1AB0-1AFF, U+1C80-1C88, U+1D00-1FFF, U+2000-206F, '
+               'U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+2215, U+2C60-2C7F, '
+               'U+2DE0-2DFF, U+A640-A7FF, U+AB30-AB6F, U+FB00-FB06, U+FE20-FE2F, U+10780-107BF, U+1DF00-1DFFF')
 
 
 def tex_subset(f, ranges):
     from fontTools import subset
     opts = subset.Options()
     opts.layout_features = ['*']; opts.name_IDs = ['*']; opts.notdef_outline = True; opts.hinting = False
-    opts.layout_scripts = ['DFLT', 'latn', 'grek', 'cyrl', 'math']
+    opts.layout_scripts = ['DFLT', 'latn', 'grek', 'cyrl', 'arab', 'math']
     sub = subset.Subsetter(opts)
     sub.populate(unicodes=unicodes(ranges))
     sub.subset(f)
@@ -1268,7 +1328,6 @@ def tex_subset(f, ranges):
 def install(out, repo):
     """the files OverLyX serves: web/ variable woff2 by range and anodyne.css, tex/ for LuaLaTeX, OFL.txt"""
     from fontTools import subset
-    import shutil
     web, tex = os.path.join(repo, 'web'), os.path.join(repo, 'tex')
     os.makedirs(web, exist_ok=True); os.makedirs(tex, exist_ok=True)
     css = ['/* generated by Anodyne\'s sources/build.py: Anodyne, variable (wght 100–900, wdth 62.5–100, GRAD −100–150, opsz 6–72), by Unicode range; font-optical-sizing: auto (the default) sets opsz from the font size */']
@@ -1280,7 +1339,7 @@ def install(out, repo):
             opts.layout_features = ['*']; opts.flavor = 'woff2'; opts.name_IDs = ['*']; opts.notdef_outline = True
             opts.hinting = False; opts.desubroutinize = True
             sub = subset.Subsetter(opts)
-            sub.populate(unicodes=unicodes(rng))
+            sub.populate(unicodes=web_codepoints(part, rng))
             sub.subset(f)
             from metadata import finalize_metrics
             finalize_metrics(f, reset_clip=True)
@@ -1293,7 +1352,7 @@ def install(out, repo):
     open(os.path.join(web, 'anodyne.css'), 'w').write('\n'.join(css) + '\n')
     # TeX: the static faces with the MATH table (a plain \\setmainfont{Anodyne} finds them by name) and
     # "Anodyne Variable", the text as a variable font for any weight, width and grade (\\olfont), both
-    # without the Indic, Thai and CJK shaping Lisnoti carries: LuaTeX's cache of a face is then smaller
+    # excluding Indic shaping to keep the size of LuaTeX's face cache down
     for old in os.listdir(tex):
         os.remove(os.path.join(tex, old))
     for n in ('Regular', 'Bold', 'Italic', 'BoldItalic'):
@@ -1353,13 +1412,9 @@ def main():
             else:
                 static(vf, 400, None, os.path.join(a.out, f'{FAMILY}-Regular.ttf'), 'Regular', 'Regular')
                 static(vf, 700, B, os.path.join(a.out, f'{FAMILY}-Bold.ttf'), 'Bold', 'Bold')
-    lic = os.path.join(a.lisnoti, '..', '..', 'Licence.txt')
-    if os.path.exists(lic):
-        text = open(lic, encoding='utf-8').read()
-        text = text.replace('Modifications copyright 2024-2026 Tim Gordon with Reserved Font Name "Lisnoti" (https://github.com/Lisnoti/Lisnoti).',
-                            'Modifications copyright 2024-2026 Tim Gordon with Reserved Font Name "Lisnoti" (https://github.com/Lisnoti/Lisnoti).\n'
-                            'Anodyne: modifications copyright 2026 The OverLyX authors (https://overlyx.app); no Reserved Font Name.')
-        open(os.path.join(a.out, 'OFL.txt'), 'w', encoding='utf-8').write(text)
+    license_path = Path(a.out) / 'OFL.txt'
+    if license_path.resolve() != OFL_FILE:
+        shutil.copyfile(OFL_FILE, license_path)
     if a.repo:
         install(a.out, a.repo)
 

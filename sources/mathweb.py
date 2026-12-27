@@ -14,6 +14,7 @@ import unicodedata
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
+from greekstyles import CODEPOINTS, FEATURES, single_mapping
 from masters import normalize_timestamp
 from metadata import finalize_metrics
 
@@ -28,18 +29,12 @@ def adapter_specs():
     ] + [dict(spec, greek=True) for spec in greek['styles'].values()]
 
 
-def single_mapping(font, tag):
-    mapping = {}
-    table = font['GSUB'].table
-    for feature in table.FeatureList.FeatureRecord:
-        if feature.FeatureTag != tag:
-            continue
-        for index in feature.Feature.LookupListIndex:
-            lookup = table.LookupList.Lookup[index]
-            for subtable in lookup.SubTable:
-                subtable = getattr(subtable, 'ExtSubTable', subtable)
-                mapping.update(getattr(subtable, 'mapping', {}))
-    return mapping
+def greek_input(cp):
+    """Keep mathematical Greek aliases in the Greek-only MathML adapters."""
+    if cp in CODEPOINTS:
+        return True
+    parts = unicodedata.decomposition(chr(cp)).split()
+    return len(parts) == 2 and parts[0] == '<font>' and int(parts[1], 16) in CODEPOINTS
 
 
 def feature_font(source, tag, *, retain_sources=False, retain_combining_marks=False, layout_features=None):
@@ -48,6 +43,10 @@ def feature_font(source, tag, *, retain_sources=False, retain_combining_marks=Fa
     mapping = single_mapping(font, tag)
     original = dict(font.getBestCmap())
     codepoints = {cp for cp, name in original.items() if name in mapping}
+    if tag in FEATURES:
+        # The text faces support both scripts. A MathML fallback must
+        # leave neighbouring Latin text to its own font.
+        codepoints = {cp for cp in codepoints if greek_input(cp)}
     if not codepoints:
         raise ValueError(f'No Unicode mappings found for {tag} in the built font')
     for table in font['cmap'].tables:
@@ -60,6 +59,10 @@ def feature_font(source, tag, *, retain_sources=False, retain_combining_marks=Fa
         codepoints |= {cp for cp in original if unicodedata.category(chr(cp)).startswith('M')}
     options = subset.Options()
     options.layout_features = layout_features or ['*']
+    if retain_combining_marks and '*' not in options.layout_features:
+        # Keep polytonic length ligatures and dot removal available to
+        # preselected Greek cmap entries, including at both script sizes.
+        options.layout_features = sorted(set(options.layout_features) | {'ccmp', 'dtls'})
     options.name_IDs = ['*']
     options.notdef_outline = True
     options.hinting = False

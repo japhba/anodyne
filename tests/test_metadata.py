@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = Path(os.environ.get('ANODYNE_FONTS', ROOT / 'fonts'))
 sys.path.insert(0, str(ROOT / 'sources'))
-from metadata import finalize_metrics, static_stat
+from metadata import finalize_metrics, finish_names, static_stat
 
 
 class MetadataTests(unittest.TestCase):
@@ -63,6 +63,46 @@ class MetadataTests(unittest.TestCase):
         table = font['STAT'].table
         values = {table.DesignAxisRecord.Axis[a.AxisIndex].AxisTag: a.Value for a in table.AxisValueArray.AxisValue}
         self.assertEqual(values, {'wght': 550, 'wdth': 75, 'GRAD': 50, 'ital': 1})
+
+    def test_static_roman_links_to_the_matching_italic(self):
+        for path in (FONTS / 'static').glob('*.ttf'):
+            with TTFont(path, lazy=True) as font:
+                table = font['STAT'].table
+                self.assertEqual(table.DesignAxisRecord.Axis[-1].AxisTag, 'ital')
+                italic = 'Italic' in path.name
+                value, = (a for a in table.AxisValueArray.AxisValue
+                          if a.AxisIndex == len(table.DesignAxisRecord.Axis) - 1)
+                self.assertEqual(value.Value, int(italic))
+                self.assertEqual(getattr(value, 'LinkedValue', None), None if italic else 1)
+
+    def test_variable_axis_labels(self):
+        for path in (FONTS / 'variable').glob('*.ttf'):
+            with self.subTest(font=path.name), TTFont(path, lazy=True) as f:
+                tags = {a.AxisTag: a.AxisNameID for a in f['STAT'].table.DesignAxisRecord.Axis}
+                for axis in f['fvar'].axes:
+                    self.assertEqual(tags[axis.axisTag], axis.axisNameID)
+                    self.assertTrue(f['name'].getName(axis.axisNameID, 3, 1, 0x409))
+
+    def test_retiring_legacy_names_preserves_the_live_labels(self):
+        with TTFont(FONTS / 'static/Anodyne-Regular.ttf', lazy=True) as f:
+            names = f['name']
+            original = names.getDebugName(1)
+            names.setName('Untranslated family', 1, 1, 0, 0)
+            with self.assertRaisesRegex(ValueError, 'No Unicode name'):
+                finish_names(f)
+            names.setName(original, 1, 1, 0, 0)
+            extra = names.addName('Unused feature')
+            finish_names(f)
+            self.assertIsNone(names.getDebugName(extra))
+            self.assertEqual(names.getDebugName(1), original)
+            self.assertFalse(any(n.platformID == 1 for n in names.names))
+            # The character variant labels are referenced as a contiguous
+            # range. A missing intermediate entry would break the menu.
+            feature = next(r for r in f['GSUB'].table.FeatureList.FeatureRecord
+                           if r.FeatureTag == 'cv05').Feature.FeatureParams
+            self.assertGreater(feature.NumNamedParameters, 1)
+            for i in range(feature.NumNamedParameters):
+                self.assertTrue(names.getDebugName(feature.FirstParamUILabelNameID + i))
 
     def test_all_variable_menu_names_fit_legacy_windows_limit(self):
         for path in (FONTS / 'variable').glob('*.ttf'):

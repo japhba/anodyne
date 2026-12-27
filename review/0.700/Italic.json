@@ -1,0 +1,27 @@
+{
+  "codepoints": 5766,
+  "commit": "12a0a72721bb052c6afa344551d18c0a28a408d9",
+  "file": "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf",
+  "glyphs": 11357,
+  "kinds": {
+    "composite": 2873,
+    "empty": 37,
+    "outline": 8447
+  },
+  "observations": {
+    "constant ink area": 14,
+    "counter closes": 544,
+    "extra counter": 1396,
+    "islands merge": 1009,
+    "islands separate": 1563,
+    "winding changes": 82
+  },
+  "reference": "Anodyne-Italic.ttf.gz",
+  "referenceSha256": "920975b088bf29a7760bdf3827778bd5831473b57e47d6c1bb69c4d856afe62e",
+  "samples": 90,
+  "sha256": "c1ca8c4d4ba42cec9cdbc21a99c2f3ccae6f29a9be120f94f807b874ac648ddc",
+  "staticSha256": "638714be3088f870b158bf22fb8e9d761700fcb497da3b8e7f20e357f8bc7924",
+  "variableBytes": 27448440,
+  "variableReference": "Anodyne-Italic.ttf.bin",
+  "version": "0.700"
+}
