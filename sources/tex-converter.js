@@ -11,6 +11,7 @@ import '@mathjax/src/js/input/tex/base/BaseConfiguration.js';
 import '@mathjax/src/js/input/tex/ams/AmsConfiguration.js';
 import variants from '../assets/math-variants.json';
 import {greekMathSupport} from './greek-math.js';
+import {fitRadicals} from './math-radicals.js';
 
 const greekMath = greekMathSupport(variants);
 
@@ -78,6 +79,6 @@ function latinAlphabet(text, style) {
   }).join('');
 }
 
-window.AnodyneTeX = Object.freeze({version: '4.1.3', tex2mmlPromise, normalizeMathVariants, latinAlphabet,
+window.AnodyneTeX = Object.freeze({version: '4.1.3', tex2mmlPromise, normalizeMathVariants, latinAlphabet, fitRadicals,
   applyGreekMathStyles: greekMath.applyStyles, greekStyles: greekMath.styles});
 window.dispatchEvent(new CustomEvent('anodyne-tex-ready'));

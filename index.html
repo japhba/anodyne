@@ -221,6 +221,18 @@ header .btn { justify-content: center; text-align: center; padding-inline: 5px; 
 #math-render { overflow-x: auto; }
 #math-render:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .math-live math { margin-block: 18px; font-family: "Anodyne Sample", sans-serif; }
+/* A border prints even when the browser omits page backgrounds. */
+.math-live [data-root-join] {
+  --outside: calc(100% + 2em);
+  clip-path: polygon(-2em -2em, var(--cap) -2em, var(--cap) var(--bar-top),
+    var(--outside) var(--bar-top), var(--outside) var(--bar-bottom),
+    var(--inner) var(--bar-bottom), var(--inner) var(--clear), var(--outside) var(--clear),
+    var(--outside) var(--outside), -2em var(--outside));
+}
+.math-live [data-root-join] > [data-radicand] { position: relative; }
+.math-live [data-root-join] > [data-radicand] > [data-root-rule] {
+  display: block; position: absolute; right: 0; border-top: solid currentColor; pointer-events: none;
+}
 .math-editor { padding: 20px 24px 0; display: grid; gap: 10px; }
 .math-editor[hidden] { display: none; }
 .math-editor label { font-size: 14px; font-weight: 600; }
@@ -623,7 +635,7 @@ Il1 O0 · Ŋ ƒ · φϕ βϐ · 𝒜𝒶 ℬ𝒷</div>
         <textarea id="math-tex" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000" aria-describedby="math-editor-status">\sum_{k=1}^{n}\frac{\alpha_k x^{2k}}{\sqrt{1+\beta_k^2}}\le\int_{-\infty}^{\infty}\left|\frac{\partial\Phi}{\partial t}\right|\,\mathrm{d}t</textarea>
         <div class="math-editor-tools">
           <label for="math-preset">Try</label>
-          <select id="math-preset"><option value="calculus">Calculus</option><option value="sets">Sets and relations</option><option value="quantum">Quantum mechanics</option><option value="delimiters">Tall delimiters</option><option value="alphabets">Latin and Greek pairs</option><option value="greek">Greek alphabets</option><option value="fullfont">Full font preview</option><option value="custom" hidden>Custom formula</option></select>
+          <select id="math-preset"><option value="calculus">Calculus</option><option value="sets">Sets and relations</option><option value="quantum">Quantum mechanics</option><option value="roots">Square and indexed roots</option><option value="delimiters">Tall delimiters</option><option value="alphabets">Latin and Greek pairs</option><option value="greek">Greek alphabets</option><option value="fullfont">Full font preview</option><option value="custom" hidden>Custom formula</option></select>
           <button type="button" id="math-render-button" class="btn primary" disabled>Render formula</button>
         </div>
         <p class="math-editor-status" id="math-editor-status" role="status" aria-live="polite">Loading the TeX editor…</p>
@@ -1675,6 +1687,13 @@ strong { font-weight: 650; }
   var scriptCaps = '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵';
   var scriptLower = '𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏';
   var scriptLetters = scriptCaps + scriptLower;
+  function fitRadicals() {
+    if (window.AnodyneTeX && window.AnodyneTeX.fitRadicals) {
+      window.AnodyneTeX.fitRadicals($('math-live'), mathState);
+    }
+  }
+  window.addEventListener('resize', fitRadicals);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', fitRadicals);
   function applyMath() {
     var formula = $('math-live');
     var defaults = mathState.wght === 400 && mathState.wdth === 100 && mathState.grad === 0 && mathState.opsz === 14;
@@ -1697,6 +1716,7 @@ strong { font-weight: 650; }
       identifier.style.fontFamily = script && mathState.features.ss01 ? '"Anodyne Math Chancery", "Anodyne Math"' : '';
     });
     if (window.AnodyneTeX) window.AnodyneTeX.applyGreekMathStyles(formula, {chancery: !!mathState.features.ss01});
+    fitRadicals();
     $('math-wght-out').textContent = mathState.wght;
     $('math-wdth-out').textContent = mathState.wdth + '%';
     $('math-grad-out').textContent = mathState.grad;
@@ -1717,6 +1737,11 @@ strong { font-weight: 650; }
   var texInput = $('math-tex'), texStatus = $('math-editor-status');
   var texPresets = {
     calculus: texInput.value,
+    roots: String.raw`\begin{gathered}
+\sqrt{x}\qquad \sqrt{a^2+b^2}\qquad x^{\sqrt{2}}\qquad \sqrt[3]{\frac{x}{y}}\\[8pt]
+\sqrt{1+\sqrt{1+x^2}}\qquad
+\sqrt{\frac{\dfrac{a}{b}}{\dfrac{c}{d}}}\qquad \sqrt[n]{\frac{1+x^2}{1+y^2}}
+\end{gathered}`,
     sets: String.raw`x\in A,\quad y\notin A,\quad A\neq B,\quad A\not\subset B,\quad A\cap B=\varnothing,\qquad\mathcal{A}\subset\mathcal{B}\cup\mathcal{C}`,
     quantum: String.raw`i\hbar\frac{\partial\psi}{\partial t}=\hat{H}\psi,\qquad E=\hbar\omega,\qquad \left\langle\psi\middle|\psi\right\rangle=1`,
     delimiters: String.raw`\left\{\begin{matrix}\displaystyle\frac{\sqrt{1+x^2}}{\sqrt[3]{1+y^2}}\\[8pt]\displaystyle\frac{\sum_{k=1}^{n}a_k}{\prod_{j=1}^{m}b_j}\end{matrix}\right\}\qquad\left(\begin{matrix}a&b\\c&d\end{matrix}\right)`,
@@ -1830,6 +1855,12 @@ A\cap B=\varnothing\qquad E=\hbar\omega
       if (revision === texRevision) $('math-render').removeAttribute('aria-busy');
     }
   }
+  var options = new URLSearchParams(location.search);
+  var mathPreset = options.get('math');
+  if (Object.prototype.hasOwnProperty.call(texPresets, mathPreset)) {
+    $('math-preset').value = mathPreset;
+    texInput.value = texPresets[mathPreset];
+  }
   function texReady() {
     $('math-editor').hidden = false;
     $('math-render-button').disabled = false;
@@ -1867,7 +1898,6 @@ A\cap B=\varnothing\qquad E=\hbar\omega
     figures: '12 3/40 + 4/5 · A/B · 1,024.75\n0123456789 · 1984 · 10:05'
   };
   var preset = $('text-preset');
-  var options = new URLSearchParams(location.search);
   var requested = options.get('sample');
   var currentPreset = 'text';
   if (requested && Array.from(preset.options).some(function (option) { return option.value === requested; })) {

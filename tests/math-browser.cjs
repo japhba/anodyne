@@ -10,6 +10,66 @@ const base = process.env.ANODYNE_BASE_URL || 'http://127.0.0.1:8771';
 const output = path.join(root, 'build/browser-proofs');
 let server;
 
+// Layout boxes and the replacement rule can survive a face switch even
+// when the native sign itself has vanished. Check the actual printed ink.
+async function checkRoots(pane, weight) {
+  await pane.evaluate(() => document.fonts.ready);
+  const png = await pane.screenshot({path: path.join(output, 'math-roots-' + weight + '.png')});
+  const measures = await pane.evaluate(async (panel, data) => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + data;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const {width, data: pixels} = context.getImageData(0, 0, image.width, image.height);
+    const panelBox = panel.getBoundingClientRect();
+    const ink = (x, y) => Math.abs(pixels[4 * (y * width + x)] - pixels[0]) > 60;
+    const left = box => Math.round(box.left - panelBox.left);
+    const top = box => Math.round(box.top - panelBox.top);
+    return Array.from(panel.querySelectorAll('msqrt, mroot'), sign => {
+      const box = sign.getBoundingClientRect();
+      const base = sign.firstElementChild.getBoundingClientRect();
+      const rule = sign.querySelector(':scope > [data-radicand] > [data-root-rule]');
+      const bar = rule?.getBoundingClientRect();
+      let body = 0;
+      for (let x = left(box); x < left(base) - 1; x++) {
+        for (let y = top(base) + 1; y < top(box) + box.height; y++) {
+          if (ink(x, y)) body++;
+        }
+      }
+      // An engine that ends the root flush with its base needs no repair.
+      if (!bar) {
+        const last = sign.localName === 'msqrt' ? sign.lastElementChild.getBoundingClientRect() : base;
+        return {body, native: Math.abs(box.right - last.right) < 2};
+      }
+      // The border extends past the clip on purpose. Inspect the visible
+      // top and bottom, including the small 2 inside the superscript.
+      const style = getComputedStyle(sign);
+      const start = box.top + parseFloat(style.getPropertyValue('--bar-top'));
+      const end = box.top + parseFloat(style.getPropertyValue('--bar-bottom'));
+      const first = Math.round(start - panelBox.top);
+      const edge = [];
+      for (let x = left(bar) + 1; x < left(bar) + bar.width - 1; x++) {
+        let y = first - 2;
+        while (y <= first + end - start && !ink(x, y)) y++;
+        edge.push(y - first);
+      }
+      const child = sign.firstElementChild.firstElementChild.getBoundingClientRect();
+      return {body, gap: child.top - end, worst: Math.max(...edge), step: Math.max(...edge) - Math.min(...edge)};
+    });
+  }, png.toString('base64'));
+  assert.equal(measures.length, 8);
+  for (const [i, result] of measures.entries()) {
+    const label = 'root ' + i + ' at weight ' + weight + ' ' + JSON.stringify(result);
+    assert.ok(result.body >= 5, 'Missing radical ' + label);
+    assert.ok(result.native || result.gap >= 1, 'Bar touches the radicand ' + label);
+    assert.ok(result.native || result.worst <= 1 && result.step <= 1, 'Uneven bar ' + label);
+  }
+}
+
 async function main() {
   fs.mkdirSync(output, {recursive: true});
   if (!process.env.ANODYNE_BASE_URL) {
@@ -79,11 +139,30 @@ async function main() {
       await page.waitForFunction(() => document.getElementById('math-editor-status').dataset.error === 'true');
       assert.equal(await page.locator('#math-render').innerHTML(), lastGood);
     }
-    for (const preset of ['sets', 'quantum', 'delimiters', 'calculus', 'alphabets', 'fullfont']) {
+    const setAxis = async (axis, value) => page.locator('#math-' + axis).evaluate((input, value) => {
+      input.value = String(value); input.dispatchEvent(new Event('input'));
+    }, value);
+    for (const preset of ['roots', 'sets', 'quantum', 'delimiters', 'calculus', 'alphabets', 'fullfont']) {
       await page.locator('#math-preset').selectOption(preset);
       await page.waitForFunction(() => !document.getElementById('math-render').hasAttribute('aria-busy'));
       assert.equal(await page.locator('#math-tex').getAttribute('aria-invalid'), 'false', preset);
       assert.equal(await page.locator('#math-render math').count(), 1);
+      if (preset === 'roots' && !process.env.ANODYNE_DIAGNOSTIC_FONTS) {
+        const pane = page.locator('#math-render');
+        const text = await pane.textContent();
+        for (const weight of [100, 900, 400]) {
+          await setAxis('wght', weight);
+          await checkRoots(pane, weight);
+          assert.equal(await pane.textContent(), text);
+          assert.equal(await pane.locator('mroot > :nth-child(2):last-child').count(), 2);
+          assert.equal(await pane.locator('[data-radicand] > [data-radicand]').count(), 0);
+        }
+        await page.emulateMedia({forcedColors: 'active'});
+        await checkRoots(pane, 'contrast');
+        await page.emulateMedia({forcedColors: 'none', media: 'print'});
+        await checkRoots(pane, 'print');
+        await page.emulateMedia({media: 'screen'});
+      }
       if (preset === 'sets') {
         const text = await page.locator('#math-render').textContent();
         assert.ok(text.includes('𝒜') && text.includes('ℬ') && text.includes('𝒞'), 'TeX mathcal must become real Unicode script letters');
@@ -159,9 +238,6 @@ async function main() {
     await page.waitForFunction(() => document.querySelector('#math-render mo') && document.getElementById('math-render').textContent.includes('∫'));
     await page.locator('[data-math-feature="ss02"]').click();
     assert.match(await page.locator('#math-render mo').filter({hasText: '∫'}).evaluateAll(nodes => nodes.map(node => node.style.fontFamily).join(',')), /Anodyne Math Upright/);
-    const setAxis = async (axis, value) => page.locator('#math-' + axis).evaluate((input, value) => {
-      input.value = String(value); input.dispatchEvent(new Event('input'));
-    }, value);
     // A style declaration can be accepted while the wrong face is rendered.
     // Compare actual formula pixels for every axis in the final variable fonts.
     if (!process.env.ANODYNE_DIAGNOSTIC_FONTS) {
@@ -194,7 +270,7 @@ async function main() {
     assert.equal(await fallback.locator('#math-editor').isVisible(), false);
     assert.equal(await fallback.locator('#math-live math').count(), 9);
     await context.close();
-    console.log('Native math checks passed: seven live feature pixel changes, TeX mathcal/chancery, presets, error recovery, unsafe-macro rejection, axes, mobile, offline assets and no-JS formulas.');
+    console.log('Native math checks passed for seven feature switches, radicals in screen, print and high contrast, TeX mathcal/chancery, presets, error recovery, unsafe-macro rejection, axes, mobile, offline assets and no-JS formulas.');
   } finally { await browser.close(); }
 }
 

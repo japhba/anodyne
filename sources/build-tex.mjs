@@ -14,6 +14,8 @@ const result = await build({
   platform: 'browser',
   target: 'es2020',
   legalComments: 'eof',
+  // Keep the module paths below recognizable with a shared node_modules.
+  preserveSymlinks: true,
   metafile: true,
   banner: {js: '/*! MathJax 4.1.3, Apache-2.0; copyright notices in MathJax-NOTICE.txt; license in MathJax-LICENSE.txt. Unicode mapping data: Copyright 1991-2026 Unicode, Inc.; Unicode-LICENSE.txt. TeX input only. */'},
 });
@@ -28,6 +30,7 @@ for (const input of Object.keys(result.metafile.inputs)) {
   const text = await readFile(source, 'utf8');
   for (const match of text.matchAll(/^\s*\*\s*(Copyright[^\n]*)/gm)) notices.add(match[1].trim());
 }
+if (!notices.size) throw new Error('No MathJax copyright notices found in the bundled sources.');
 await writeFile(new URL('../assets/vendor/MathJax-NOTICE.txt', import.meta.url),
   'MathJax 4.1.3 — https://github.com/mathjax/MathJax-src\n\n' +
   Array.from(notices).sort().join('\n') + '\n\n' +
