@@ -23,8 +23,8 @@ including the lightest display and darkest caption settings.
 
 The [Heros viewer](../review/heros.html) compares 899 drawings in
 each of the eight styles, including 200 small capitals and 31 figure
-variants. The [overlay notes](heros/overlay-notes.md) describe the
-changes, pairing rules and measurement limits. `make heros-proof`
+variants. The [overlay notes](../sources/heros/overlay-notes.md)
+describe the changes, pairing rules and measurement limits. `make heros-proof`
 rebuilds the outlines and their areas. The browser test checks all
 7,192 pairs, the movable cut and a link back to each Anodyne drawing.
 The eight named strokes of **a**, **e** and **n** give 128 measurements
@@ -230,7 +230,7 @@ letters. They and the Greek subset also keep 20 Cyrillic reference
 letters. On Linux, FreeType groups some glyphs reached only through
 substitutions with that script. The CSS ranges still select a single
 file for each base letter. See the [FreeType auto-hinter properties](https://freetype.org/freetype2/docs/reference/ft2-properties.html#glyph-to-script-map)
-and [the code that retains these mappings](build.py).
+and [the code that retains these mappings](../sources/build.py).
 
 The two complete mathematical fonts preserve the joint layout tables.
 Their CSS offers the matching TTF when a browser rejects the WOFF2.
