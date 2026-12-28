@@ -11,7 +11,7 @@
     "sources/build-math-variants.py": "2c33c0316567a978c220ffd2b69ce3e6673b4cfbfce5b877e7737fe178ade412",
     "sources/build.py": "14f39b5bf740f056c571343509336038c6d9cb9008fe2ece62d95e4fac20072a",
     "sources/catalog.py": "4ed4195bd17d146a11e7e4b181d9c70a79020f14a18aa3c74df7e16d412913fa",
-    "sources/check.py": "d99b0548713ab3f67346010de69d1d8ea779e34e103739359af2d9f64e9233eb",
+    "sources/check.py": "6b78b2b75a4bd45435b73b557ca9ada77e9a6320f8c0853988138711fe3fa158",
     "sources/compare_alphabets.py": "80f5a56d7be422750484b54ea18c71e968c6cbdcdc469ba85aa5c9fb13ad0c40",
     "sources/compare_heros.py": "318129c2599fea9f451a1e3466367031bfd361ef87fe05de433cfc1802bbc0e8",
     "sources/condense.py": "b4f7d1d4e142780fe9ea60d9c2b6a9791f0e1c225e600809d69ed9e5347af15f",

@@ -14,14 +14,17 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements.lock
-      - name: Install sanitizer
-        run: sudo apt-get update && sudo apt-get install -y opentype-sanitizer
+          cache-dependency-path: |
+            requirements.lock
+            requirements-qa-build.lock
+            requirements-qa.lock
+      - name: Install the pinned OpenType Sanitizer
+        run: make sanitizer-setup
       - name: Build from editable masters
         run: |
           make build
           make site-font FONTS=build/dist/fonts
-          ots-sanitize assets/anodyne-ui.woff2
+          build/venv/bin/python -m ots assets/anodyne-ui.woff2
       - name: Test staged fonts
         run: make check FONTS=build/dist/fonts
       - name: Compare all master outlines and advances

@@ -63,11 +63,15 @@ files when your editor can read them.
 
 ## Build the fonts
 
-Use Python 3.12 with `venv`, a C/C++ toolchain for the optional quality
-checks, and `ots-sanitize`. On Ubuntu install `python3.12-venv`,
-`build-essential` and `opentype-sanitizer`. The Make targets install the
-versions in [requirements.lock](../requirements.lock) in `build/venv`.
-For an existing environment, set `PYTHON=path/to/venv/bin/python`.
+Use Python 3.12 with `venv` and a C/C++ toolchain for the optional
+quality checks. On Ubuntu install `python3.12-venv` and `build-essential`.
+The Make targets install the versions in [requirements.lock](../requirements.lock)
+in `build/venv`. For an existing environment, set `PYTHON=path/to/venv/bin/python`.
+
+`make check` installs OpenType Sanitizer 9.2.0 in the same environment.
+Run `make sanitizer-setup` in advance if you plan to check the fonts offline.
+On Ubuntu 24.04 the system version (8.2.1) fails to decompress both full
+math WOFF2 files. The pinned version checks all 46 fonts directly.
 
 ```sh
 make build                        # stage a distribution in build/dist/

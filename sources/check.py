@@ -190,6 +190,15 @@ def check_math(path):
     return errors, readings
 
 
+def sanitizer_path():
+    """Prefer the binary bundled with the Python package used for QA."""
+    try:
+        from ots import OTS_SANITIZE
+    except ImportError:
+        return shutil.which('ots-sanitize')
+    return OTS_SANITIZE
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fonts', type=Path, default=ROOT / 'fonts')
@@ -200,9 +209,9 @@ def main():
     if not files:
         parser.error(f'no packaged fonts found in {args.fonts}')
     result = {'version': VERSION, 'files': [], 'errors': []}
-    sanitizer = shutil.which('ots-sanitize')
+    sanitizer = sanitizer_path() if args.sanitize else None
     if args.sanitize and not sanitizer:
-        parser.error('--sanitize requires ots-sanitize (opentype-sanitizer package)')
+        parser.error('--sanitize requires OpenType Sanitizer. Run make sanitizer-setup first.')
     for path in files:
         errors = check_metadata(path, VERSION)
         with path.open('rb') as binary:
@@ -220,7 +229,8 @@ def main():
                                            capture_output=True, text=True)
                 row['sanitizer_log'] = sanitized.stdout + sanitized.stderr
                 if sanitized.returncode:
-                    errors.append('OpenType sanitizer rejected font')
+                    reason = row['sanitizer_log'].strip() or f'exit code {sanitized.returncode}'
+                    errors.append(f'OpenType Sanitizer rejected font ({reason})')
         result['files'].append(row)
         result['errors'].extend(f'{path.name}: {e}' for e in errors)
         print(('FAIL' if errors else 'PASS'), path.name, flush=True)

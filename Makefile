@@ -4,8 +4,9 @@ export PATH := $(abspath $(VENV))/bin:$(PATH)
 FONTS ?= fonts
 MASTERS ?= build/masters
 DEMO_BROWSER ?= chromium
+SANITIZER_VERSION := 9.2.0
 
-.PHONY: setup qa-setup fetch prepare build release site-font sources package edit check qa instance proof specimen drawings drawing-diff apply-drawings review verify-drawings verify-instances verify-web verify-demo verify-viewer catalog inventory master-proof check-interpolation check-alphabets desktop alphabets compare-alphabets offline-review studies lowercase-proof heros-proof
+.PHONY: setup sanitizer-setup qa-setup fetch prepare build release site-font sources package edit check qa instance proof specimen drawings drawing-diff apply-drawings review verify-drawings verify-instances verify-web verify-demo verify-viewer catalog inventory master-proof check-interpolation check-alphabets desktop alphabets compare-alphabets offline-review studies lowercase-proof heros-proof
 
 setup: $(VENV)/.installed
 
@@ -15,9 +16,16 @@ $(VENV)/.installed: requirements.lock
 	$(PYTHON) -m pip install -r requirements.lock
 	touch $@
 
-qa-setup: setup
-	$(PYTHON) -m pip install -r requirements-qa-build.lock
-	$(PYTHON) -m pip install --no-build-isolation opentype-sanitizer==9.2.0
+# Ubuntu 24.04's system sanitizer cannot decode the full math WOFF2s.
+# Use the same version for the first check and the FontBakery profile.
+sanitizer-setup: setup
+	@if [ "$$($(PYTHON) -m ots --version 2>/dev/null)" != "ots $(SANITIZER_VERSION)" ]; then \
+		$(PYTHON) -m pip install -r requirements-qa-build.lock && \
+		$(PYTHON) -m pip install --no-build-isolation opentype-sanitizer==$(SANITIZER_VERSION); \
+	fi
+	@test "$$($(PYTHON) -m ots --version)" = "ots $(SANITIZER_VERSION)"
+
+qa-setup: sanitizer-setup
 	$(PYTHON) -m pip install -r requirements-qa.lock
 
 fetch:
@@ -118,7 +126,7 @@ catalog: review verify-drawings
 verify-instances: setup
 	$(PYTHON) sources/verify_instances.py --fonts "$(FONTS)" $(INSTANCE_CHECK)
 
-check: setup verify-instances
+check: sanitizer-setup verify-instances
 	ANODYNE_FONTS=$(FONTS) $(PYTHON) -m unittest discover -s tests
 	$(PYTHON) sources/check.py --fonts $(FONTS) --sanitize --json build/qa.json
 
