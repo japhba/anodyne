@@ -141,10 +141,10 @@ sensitive stacks and the 1,366 distinct mark or base attachment records.
 | `uni0955` | U+0955 | 0 | -321…35 | Lifted the cup and slimmed its separate lower rule so both remain visible at maximum grade. |
 | `uni0956` | U+0956 | 0 | -472…-80 | The low, shallow bow has two short oblique cuts. |
 | `uni0957` | U+0957 | 0 | -471…-79 | Two separate bows share a centre. Leave a clear band between them. |
-| `uni0958` | U+0958 | 509…900 | 0…783 | The nukta is under the closed half of ka with space before the upright. |
+| `uni0958` | U+0958 | 509…900 | 0…783 | Lift the nukta in the darkest qa to clear the lower vowel sign in क़ु. Keep it clear of the previous syllable in बंदूक़. |
 | `uni0959` | U+0959 | 545…946 | 0…832 | Set the dot below the left part of the rising sweep. It clears the tail. |
 | `uni095A` | U+095A | 378…675 | 0…577 | The dot lies on the hanging left stroke's axis. |
-| `uni095B` | U+095B | 492…843 | 0…756 | The nukta below ja is safely clear of the base of its loop. |
+| `uni095B` | U+095B | 492…843 | 0…756 | The dot sits below the loop of ja. At normal width, ease it left as weight increases to clear the short u in ज़ु. |
 | `uni095C` | U+095C | 362…613 | -10…547 | The dot hangs under the open lower curve of dda. |
 | `uni095D` | U+095D | 387…652 | 0…577 | The closed eye and dot share the right half of the letter. I kept the dot outside the eye. |
 | `uni095E` | U+095E | 521…900 | 0…786 | The lower dot remains under the first bowl while the second hook extends right. |
@@ -724,7 +724,7 @@ at individual widths or weights.
 
 | Glyph | Code point | Advance | Ink span | Detail checked in the proofs |
 | --- | --- | --- | --- | --- |
-| `uMatra_Narrowdeva` | — | 0 | -392…22 | The narrower u retains a high left opening and a full descending loop. |
+| `uMatra_Narrowdeva` | — | 0 | -392…22 | Bring the tip back along its tangents to clear the nukta in क़ु and the leg of झ in झु. Keep the loop and the join to the upright. |
 | `uni0939094D0930.alt` | — | 367…634 | 0…546 | A compact ha carries the slanted rakar inside the reduced lower bend. |
 | `uni0926094D092D.alt` | — | 549…939 | 0…805 | I lightened the small left turn of bha below the compressed form of da. |
 | `uni0926094D0926.alt` | — | 334…518 | 0…498 | The compact repeated da still has two distinct turns and a short falling leg. |

@@ -189,7 +189,8 @@ def standalone(sheets, target, archive):
     """Offer the same overlays from a local file, without a web server."""
     root = ROOT / 'review'
     template = (root / 'heros.html').read_text(encoding='utf-8')
-    js = (root / 'heros.js').read_text(encoding='utf-8')
+    js = '\n'.join((root / name).read_text(encoding='utf-8')
+                   for name in ('bookmark.js', 'heros.js'))
     # The comparison drawings are SVG paths. The site font is only
     # for the surrounding labels, so the proof also works on a fresh machine.
     css = (root / 'heros.css').read_text(encoding='utf-8')
@@ -209,6 +210,7 @@ def standalone(sheets, target, archive):
     )
     for before, after in (
         ('<link rel="stylesheet" href="heros.css">', f'<style>\n{css}\n</style>'),
+        ('<script defer src="bookmark.js"></script>', ''),
         ('<script defer src="heros.js"></script>', ''),
         ('<a href="Anodyne-heros.zip" download>Save offline · ZIP</a>',
          '<span>Offline copy · Links open online</span>'),

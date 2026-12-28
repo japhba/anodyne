@@ -12,6 +12,7 @@ from itertools import product
 import cairocffi as cairo
 from fontTools.pens.cairoPen import CairoPen
 
+from build import VERSION
 from proof_sheet import PAPER, INK, MUTED, FAINT, COLOR, Font, encodings, load_faces
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +102,7 @@ def comparison(page):
     x1, x2 = 246, 672
     t('Setting', 55, 203, 21, 510, color=MUTED)
     t('0.700', x1, 203, 23, 560, color=MUTED)
-    t('0.800', x2, 203, 23, 610, color=COLOR)
+    t(VERSION, x2, 203, 23, 610, color=COLOR)
     rows = [
         ('Thin', 'b d p q S a', 67, dict(weight=100, optical=32)),
         ('Black condensed', 'Anodyne 46', 65, dict(weight=900, width=62.5, grade=85, optical=8)),
@@ -135,7 +136,7 @@ def changes(p):
     x = (352, 542, 766, 956)
     t('Axis settings', 55, 175, 22, 550)
     t('0.700', 447, 175, 26, 550, color=MUTED, align='center')
-    t('0.800', 861, 175, 26, 580, color=COLOR, align='center')
+    t(VERSION, 861, 175, 26, 580, color=COLOR, align='center')
     t('wght   wdth   GRAD   opsz', 55, 211, 15, 440, color=MUTED)
     for j, u in enumerate(x):
         t('Default' if j % 2 == 0 else 'Selected', u, 211, 20, 430, color=MUTED, align='center')
@@ -217,7 +218,7 @@ class Proof(Page):
             return
         t = self.text
         t('ANODYNE', 54, 65, 21, 680, optical=22)
-        t('0.800', 177, 65, 21, 480, color=COLOR)
+        t(VERSION, 177, 65, 21, 480, color=COLOR)
         t(section.upper(), 1065, 65, 19, 600, align='right', color=COLOR)
         self.rule(89, color=INK, width=1.5)
         t(title, 52, 192, 79, 540, limit=1010, optical=46)
@@ -291,7 +292,7 @@ class Proof(Page):
 def cover(p):
     t = p.text
     p.label('TYPE SPECIMEN', 55, 77)
-    t('0.800', 1065, 77, 25, 590, align='right')
+    t(VERSION, 1065, 77, 25, 590, align='right')
     p.rule(108, color=INK, width=1.7)
     t('Anodyne', 43, 337, 256, 610, limit=1027, optical=72)
     t('Roman and Italic', 55, 462, 38, 440)
@@ -317,7 +318,7 @@ def guide(p):
         'The two columns show the same letters at the default setting of each release.',
         'Follow the curves of b and d, the cut of the Fraktur capitals and the eyes of the doubled strokes.',
     )
-    for x, label in [(272, '0.700'), (688, '0.800')]:
+    for x, label in [(272, '0.700'), (688, VERSION)]:
         p.label(label, x, 365)
     rows = [
         ('Roman', 'b d p q a g 6', 'r', {}),
@@ -908,7 +909,7 @@ def colophon(p):
         38,
     )
     p.rule(1350)
-    t('Anodyne 0.800', 55, 1429, 28, 600)
+    t(f'Anodyne {VERSION}', 55, 1429, 28, 600)
     t('SIL Open Font License 1.1', 1065, 1429, 23, 440, align='right', color=MUTED)
 
 
@@ -940,7 +941,7 @@ def booklet(output, faces):
     assert len(pages) == 28
     maps = encodings()
     surface = cairo.PDFSurface(str(output), W * SCALE, HEIGHT * SCALE)
-    surface.set_metadata(cairo.PDF_METADATA_TITLE, 'Anodyne 0.800 — Drawing proof')
+    surface.set_metadata(cairo.PDF_METADATA_TITLE, f'Anodyne {VERSION} — Drawing proof')
     epoch = json.loads((ROOT / 'sources/source-lock.json').read_text())['source_date_epoch']
     stamp = datetime.fromtimestamp(epoch, timezone.utc).isoformat()
     surface.set_metadata(cairo.PDF_METADATA_CREATE_DATE, stamp)

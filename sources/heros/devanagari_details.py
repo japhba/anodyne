@@ -203,6 +203,14 @@ def settle_joins(name, coords):
 
 def refine(name, source, components, coords):
     if components:
+        if name == "uni0958":
+            # Keep the nukta clear of a preceding half bba in the middle
+            # weights. Raise it between the long vowels in दूक़ and क़ू.
+            inset = 60 * DARK * (1 - DARK) ** 2
+            coords[:, 1, 0] += inset - 8 * DARK * ~NARROW
+            coords[:, 1, 1] += inset + (18 + 6 * NARROW) * DARK
+        if name == "uni095B":
+            coords[:, 1, 0] -= 18 * DARK * ~NARROW
         if name in ("uni095B094D.alt", "uni092C094D094D0930093C", "uni09400901.03"):
             coords[:, 0, 0] = 0
         if name in ("uni093C0963", "uni093C0963.alt"):
@@ -220,6 +228,12 @@ def refine(name, source, components, coords):
         if name == "uni091B094D094D0930":
             coords[:, 1, 1] += 6
         return
+    if name == "uMatra_Narrowdeva":
+        # Pull the free cut along its tangents to clear the nukta and
+        # the leg of jha. In the narrow cut they meet even at text weights.
+        trim = np.where(NARROW, 0.60 + 0.30 * np.minimum(PEN, 0), 0.54 * np.sqrt(DARK))
+        end = coords[:, 4:6]
+        end += (coords[:, (3, 6)] - end) * trim[:, None, None]
     if name in _DENSE:
         open_body(source, coords, _DENSE[name])
     if name in ("uni097E", "uni0955"):

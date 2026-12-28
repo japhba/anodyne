@@ -191,7 +191,8 @@ def compose(template, data, files, licence):
         )
     payload = json.dumps(data, ensure_ascii=True).replace('<', r'\u003c')
     return (
-        template.replace('@@LICENSE@@', escape(licence))
+        template.replace('@@VERSION@@', VERSION)
+        .replace('@@LICENSE@@', escape(licence))
         .replace('@@JSON@@', payload)
         .replace('@@FONTS@@', '\n'.join(blocks))
     )

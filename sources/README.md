@@ -1,6 +1,6 @@
 # Building and editing Anodyne
 
-The editable drawings for Anodyne 0.800 live in [heros](heros/README.md).
+The editable drawings for Anodyne 0.801 live in [heros](heros/README.md).
 The [glyph viewer](../review/index.html) connects the finished outlines to
 their drawing modules and [individual assessments](../review/Notes.tsv).
 For a compact example, open the Script capital A and its neighbours at
@@ -98,7 +98,11 @@ revisions and SHA-256 digests. `fetch-sources.sh` checks cached inputs.
 `SOURCE_DATE_EPOCH` defaults to the locked timestamp. The Make targets set
 `PYTHONHASHSEED=0` for reproducibility. `build/dist/build-info.json` lists
 the prepared masters, drawing inputs, generator digests, dependencies and
-file hashes. `sources/archive.py` includes the pinned Noto data needed to
+file hashes. GitHub Actions prints SHA-256 checksums in **Build from editable
+masters**. To compare a local build with the same commit, run `make build`
+and `make site-font FONTS=build/dist/fonts` and compare the output of
+`sha256sum build/dist/fonts/*/* build/dist/OFL.txt assets/anodyne-ui.woff2`
+with the log. `sources/archive.py` includes the pinned Noto data needed to
 redraw Devanagari from a prepared source archive.
 
 ## Bootstrap masters
@@ -236,9 +240,9 @@ The [QA notes](QA-NOTES.md) describe the checks and warnings.
 
 Run `make compare-alphabets` for an offline comparison. Open
 `build/dist/Anodyne-alphabets.html` directly in a browser. It works
-without an HTTP server or installed fonts. The proof compares 0.800
+without an HTTP server or installed fonts. The proof compares 0.801
 with the archived 0.700 at the same settings, or any two masters of
-0.800. The file uses the browser’s `DecompressionStream` API to open four
+0.801. The file uses the browser’s `DecompressionStream` API to open four
 embedded TrueType subsets. The Accents preset includes Latin and Greek.
 Each subset is checked against its source for ordinary letters, 489
 accented Latin characters, Greek, and the mathematical Unicode spellings

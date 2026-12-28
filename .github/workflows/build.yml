@@ -25,6 +25,7 @@ jobs:
           make build
           make site-font FONTS=build/dist/fonts
           build/venv/bin/python -m ots assets/anodyne-ui.woff2
+          sha256sum build/dist/fonts/*/* build/dist/OFL.txt assets/anodyne-ui.woff2
       - name: Test staged fonts
         run: make check FONTS=build/dist/fonts
       - name: Compare all master outlines and advances

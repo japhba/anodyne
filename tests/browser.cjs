@@ -77,6 +77,10 @@ async function checkTester(page, prefix = 'text') {
     await press('cv07');
     assert.ok(!roundHeel.equals(await capture()), face + ' flat heel must change the lowercase proof');
     await press('cv07');
+    await preset('accents');
+    assert.match(await sample.textContent(), /Ç ç.*Ş ş.*Ţ ţ/);
+    assert.match(await sample.textContent(), /Buổi sáng ở biển/);
+    await glyphCount(face);
     await preset('letters');
     const forms = [await capture()];
     for (const value of ['1', '2', '3']) {
@@ -133,6 +137,15 @@ async function checkTester(page, prefix = 'text') {
     for (const name of ['script', 'devanagari', 'phonetics', 'figures', 'cyrillic']) {
       await preset(name);
       await glyphCount(face);
+      if (name === 'phonetics') {
+        const original = await sample.innerText();
+        await edit('ə˞ɜ˞');
+        assert.equal(await glyphCount(face), 2, 'The IPA hooks must join across the webfont subsets');
+        const joined = await capture();
+        await edit('ɚɝ');
+        assert.ok(joined.equals(await capture()), 'IPA pairs and single letters must look alike');
+        await edit(original);
+      }
     }
     const cyrillic = await capture();
     await press('ss15');

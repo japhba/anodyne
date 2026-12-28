@@ -5,7 +5,7 @@
   <rect width="1680" height="1188" fill="#fbfaf5"/>
   <g style="font-family:Anodyne;fill:#102d32">
     <text id="name" x="66" y="112" style="font-size:83px;font-weight:700;font-style:normal;fill:#102d32">Anodyne</text>
-    <text id="version" x="461" y="111" style="font-size:32px;font-weight:400;font-style:normal;fill:#1550da">0.800</text>
+    <text id="version" x="461" y="111" style="font-size:32px;font-weight:400;font-style:normal;fill:#1550da">0.801</text>
     <text id="subject" x="999" y="76" style="font-size:45px;font-weight:400;font-style:normal;fill:#102d32">Seven mathematical alphabets</text>
     <text id="instruction" x="1001" y="115" style="font-size:23px;font-weight:400;font-style:normal;fill:#4a686b">Latin and Greek with two optical sizes for indices</text>
     <path d="M68 149H1612" fill="none" stroke="#102d32" stroke-width="2"/>

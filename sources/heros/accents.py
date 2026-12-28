@@ -145,25 +145,32 @@ def cedilla(v):
     h = min(v * 0.831, 39 + 0.099 * v)
     k = min(v * 0.969, 55 + 0.16 * v)
     a = -0.45 * k
+    # Open the small return in Thin, keeping both ends of the attachment,
+    # the outer bend and the depth fixed. Ease back to the full shoulder
+    # before the lightest Regular master.
+    t = clamp(0, min((64 - v) / 36, (48.8 - v) / 12), 1)
     return [
         path(
             (a + 13, 12),
-            (a - 26, -75),
-            (a + 1, -72, 9, -66, 28, -80),
-            (54, -98, 61, -122, 43, -143),
-            (22, -170, -46, -168, -89, -151),
+            (a - 26 + 9 * t, -75 + 14 * t),
+            (a + 1 + 9 * t, -72 + 16 * t, 9 + 33 * t, -66 + 18 * t, 28 + 44 * t, -80 + 12 * t),
+            (54 + 42 * t, -98 + 16 * t, 61 + 37 * t, -122 + 5 * t, 43 + 36 * t, -143),
+            (22 + 28 * t, -170 - 10 * t, -46 + 11 * t, -168 - 12 * t, -89, -151),
             (-99, -151 - h),
             (-51, -185 - h, 119, -199 - h, 119, -99),
-            (119, -54, 74, -29, 26, -32),
+            (119, -54, 74 - 5 * t, -29, 26 - 18 * t, -32),
             (a + k + 13, 12),
         )
     ]
 
 
 def hook(v):
-    h = min(v * 0.89, 46 + 0.169 * v)
+    h = min(v * 0.89, 46 + 0.087 * v)
     d = min(v * 0.992, 51 + 0.214 * v)
     t = 156
+    # Shorten the handles with the space inside the hook. At heavy weights
+    # fixed handles pushed the two shoulders above the inside of the crown.
+    rise = t - h - 92
     return [
         path(
             (-91, 92),
@@ -174,8 +181,8 @@ def hook(v):
             (10 - d * 0.706, 0),
             (10 - d * 0.706, 43, 9, 47, 19, 55),
             (36, 66, 96 - d, 74, 96 - d, 92),
-            (96 - d, 108, 20, t - h, 0, t - h),
-            (-21, t - h, -91 + d, 110, -91 + d, 92),
+            (96 - d, 92 + min(16, 0.64 * rise), min(20, 0.64 * (96 - d)), t - h, 0, t - h),
+            (-min(13, 0.64 * (91 - d)), t - h, -91 + d, 92 + min(18, 0.64 * rise), -91 + d, 92),
         )
     ]
 

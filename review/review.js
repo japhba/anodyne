@@ -178,7 +178,7 @@
     for (const id of fields) if ($(id).value) params.set(id, $(id).value);
     if (level !== '') params.set('size', level);
     if ($('query').value) params.set('q',$('query').value);
-    history.replaceState(null, '', '#' + params.toString());
+    AnodyneBookmark.set(params);
   }
 
   function chooseSize(value) {
@@ -850,13 +850,13 @@
     let resetCopy;
     $('copy').onclick = async () => {
       try {
-        await navigator.clipboard.writeText(location.href);
+        await navigator.clipboard.writeText(AnodyneBookmark.href());
         $('copy').textContent = 'Copied';
       } catch {
         $('copy').textContent = 'Select address to copy';
         const field = $('link');
         field.hidden = false;
-        field.value = location.href;
+        field.value = AnodyneBookmark.href();
         field.focus();
         field.select();
         field.onblur = () => { field.hidden = true; };

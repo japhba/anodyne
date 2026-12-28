@@ -1,4 +1,4 @@
-# Anodyne 0.800
+# Anodyne 0.801
 
 [Try the typeface](https://japhba.github.io/anodyne/) · [Compare masters](https://japhba.github.io/anodyne/review/studies.html) · [Heros overlays](https://japhba.github.io/anodyne/review/heros.html) · [Inspect a glyph](https://japhba.github.io/anodyne/review/) · [Print the 28-page proof](images/Anodyne-proof.pdf) · [Edit the masters](sources/README.md)
 
@@ -49,6 +49,23 @@ make instance AXES='--weight 550 --width 75 --grade 50 --opsz 18'
 ```
 
 Add `--italic` for Italic or `--output path/to/font.ttf` to name the file.
+
+## What changed in 0.801
+
+The cedilla on **Ç, Ş and Ţ** follows the thin stems more closely.
+In **ả, ẩ and ẳ**, the underside of the Vietnamese hook forms one smooth
+arch as the strokes thicken. [Try both in Roman and Italic](https://japhba.github.io/anodyne/?sample=accents#try).
+Set the weight to 100 for the cedilla and 700 for the hook.
+
+In [Devanagari](https://japhba.github.io/anodyne/?sample=devanagari#try),
+the dot below the consonant stays clear of the vowel stroke in **क़ु**
+and **ज़ु** at heavy weights. The short u in condensed **झु** joins
+the upright once and leaves the descending stroke clear.
+
+In [phonetic text](https://japhba.github.io/anodyne/?sample=phonetics#try),
+typing **ə˞** gives the same joined form as **ɚ**. The two characters
+remain separate in the underlying text. The existing **ɜ˞** and **ɝ**
+match in the same way.
 
 ## What changed in 0.800
 
@@ -103,7 +120,7 @@ white channel follows the curve. Monospace keeps a common cell across
 Latin, Greek and digits. Compare all seven on pages 17–23 or look at
 [joins and counters in two masters of each hand](review/README.md#compare-the-seven-alphabets).
 
-![Anodyne 0.700 and 0.800 at matching settings](images/Anodyne-comparison.png)
+![Anodyne 0.700 and 0.801 at matching settings](images/Anodyne-comparison.png)
 
 The work also covers polytonic Greek, extended Cyrillic, IPA and historical
 Latin, Devanagari, Arabic mathematical symbols, punctuation, operators,
@@ -208,8 +225,8 @@ text, select Chancery directly with `ss14`.
 
 For an offline comparison, open `proofs/Anodyne-alphabets.html` in the
 full package or run `make compare-alphabets` to create the file in
-`build/dist/`. Enter a word, then choose **0.800 with 0.700** or **Two
-0.800 masters**. Choose **Copy A** to start with matching settings and
+`build/dist/`. Enter a word, then choose **0.801 with 0.700** or **Two
+0.801 masters**. Choose **Copy A** to start with matching settings and
 change just one axis. The file embeds the required fonts.
 
 To try a word in all seven hands online, type ordinary letters in the

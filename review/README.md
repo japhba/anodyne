@@ -22,7 +22,7 @@ variable fonts. No installed copy of Anodyne is needed.
 
 ## Follow a curve
 
-The [master studies](studies.html) compare 0.700 and 0.800 at the same
+The [master studies](studies.html) compare 0.700 and 0.801 at the same
 scale. Start with [lowercase a, e and n](studies.html#lowercase). Move
 the Roman slider towards Black to follow the joins as the strokes gain
 weight. Move the Italic slider towards Extra Condensed to see how the
@@ -97,6 +97,8 @@ key `uni03B1.anodyne.grk.fraktur` works in search, saved links and
 `make drawings` too. **Export editable masters** shows both names when
 they differ. The UFOs use the same short names as the desktop fonts.
 
+- [Thin Ç](index.html#face=Roman&glyph=Ccedilla&wght=100&wdth=62.5&GRAD=-100&opsz=72) shows how the turn of the cedilla follows the stroke of the letter.
+- [Vietnamese hook](index.html#face=Italic&glyph=hookabovecomb&wght=700) shows the arch under the crown. Compare it with the [stack above ẩ](index.html#face=Italic&glyph=tone.0302.0309&wght=700).
 - [Script A](index.html#face=Roman&glyph=u1D49C) has a fine rising line meeting a weighted leg.
 - [Condensed black W](index.html#face=Italic&glyph=W&wght=900&wdth=62.5&GRAD=150&opsz=6) shows the space between the inner strokes.
 - [Greek small capital](index.html#face=Roman&glyph=uni1F80.sc.ad.ss06) shows a breathing mark and a standing iota. Follow the component buttons to inspect their outlines.

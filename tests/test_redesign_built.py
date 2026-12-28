@@ -233,6 +233,23 @@ class RedesignTests(unittest.TestCase):
             self.assertEqual(f.shape('ѓ', 'mk', smcp=1), f.shape('Ѓ', 'mk', c2sc=1))
             self.assertNotEqual(f.shape('f', 'ee') == f.shape('f'), '-Italic' in f.path.name)
 
+    def test_rhotic_vowels(self):
+        for f in self.faces:
+            self.assertEqual(f.shape('ǝ˞'), f.shape('ɚ'))
+            self.assertNotEqual(f.shape('ǝ'), f.shape('ə'))
+            self.assertEqual(len(f.shape('ə˞', ccmp=0)), 2)
+        paths = sorted((FONTS / 'static').glob('*.ttf'))
+        paths.extend(sorted((FONTS / 'webfonts').glob('*-phonetic.woff2')))
+        self.assertEqual(len(paths), 6)
+        for path in [f.path for f in self.faces] + paths:
+            with self.subTest(font=path.name):
+                font = harfbuzz_font(path)
+                for text, letter in [('ə˞', 'ɚ'), ('ɜ˞', 'ɝ')]:
+                    self.assertIsNotNone(font.get_nominal_glyph(ord(letter)))
+                    self.assertEqual(run(font, text), run(font, letter))
+                    self.assertEqual(run(font, text + '́'), run(font, letter + '́'))
+                self.assertEqual(len(run(font, 'ə ˞')[0]), 3)
+
     def test_ligatures_and_small_caps(self):
         for f in self.faces:
             for c in 'ﬀﬁﬂﬃﬄﬅﬆ':

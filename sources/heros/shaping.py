@@ -1,5 +1,6 @@
 """Alphabet selection, contextual fractions, ligatures and Greek length marks."""
 
+from copy import deepcopy
 from string import ascii_letters, digits
 import unicodedata2 as ud
 
@@ -51,6 +52,29 @@ def ligatures(plan):
         capitals['f.ss02'] = [plan.small('f')]
     extend_feature(plan, 'smcp', buildLookup([buildMultipleSubstSubtable(capitals)]))
     add_feature(plan.font, 'dlig', buildLookup([buildLigatureSubstSubtable(rules)]))
+
+
+def rhotic_schwa(plan):
+    """Use the inherited turned-e hook rule for the IPA schwa as well."""
+    turned, schwa, hook, rhotic = map(plan.cmap_name, 'ǝə˞ɚ')
+    # Preserve the original mark filtering, feature order and script coverage.
+    # U+01DD and U+0259 have distinct character codes and uppercase partners.
+    lookups = plan.gs.LookupList.Lookup
+    for record in plan.gs.FeatureList.FeatureRecord:
+        if record.FeatureTag != 'ccmp':
+            continue
+        for index in record.Feature.LookupListIndex:
+            lookup = lookups[index]
+            if lookup.LookupType != 4:
+                continue
+            for sub in lookup.SubTable:
+                for rule in sub.ligatures.get(turned, ()):
+                    if rule.Component == [hook] and rule.LigGlyph == rhotic:
+                        rules = sub.ligatures.setdefault(schwa, [])
+                        if not any(r.Component == [hook] for r in rules):
+                            rules.append(deepcopy(rule))
+                        return
+    raise ValueError('Missing source composition for turned e and rhotic hook')
 
 
 def greek_lengths(plan):
@@ -326,6 +350,7 @@ def narrow_accents(plan):
 def install(plan):
     labels(plan)
     narrow_accents(plan)
+    rhotic_schwa(plan)
     greek_lengths(plan)
     fractions(plan)
     ligatures(plan)

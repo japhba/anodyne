@@ -7,8 +7,8 @@
     "opsz"
   ],
   "font_sha256": {
-    "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf": "08cfc50dca8e1f0588f338ad307b85f42030d10a647fb2c0045c5f2dd923b353",
-    "Anodyne[GRAD,opsz,wdth,wght].ttf": "f3787dd91ae3be48e7cc720d881a2d82ca26b78b4b0171b8a127a21f64a75fbe"
+    "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf": "ec58be579a67640f17e79db1cf077c806ff4672a16a8fc6bb5bd58f4f40e2d43",
+    "Anodyne[GRAD,opsz,wdth,wght].ttf": "5574b56395582a6a699b08377720c1a8d7a9159496324d32815e468e22749b40"
   },
   "hands": {
     "Bold Fraktur": "\ud835\udd6f\u03b4",
@@ -21,8 +21,8 @@
   },
   "missing_glyphs": false,
   "outputs": {
-    "specimen.png": "ff300fd00160803334dc3056cbe7ad67d6896608195565bb89bca0390bbdc1b0",
-    "specimen.svg": "9f134361c932a209080cfd35ad04577f068ee8b2922467f69b184a6c9b9d921b"
+    "specimen.png": "1323945bfdf848b80cb29f6abed541d1d79ed1128d10e05ed5e3c84524d64ae5",
+    "specimen.svg": "7b7875599e1421934582d4329933c1113dd72eab9eed276e957d9e2712d80c67"
   },
-  "version": "0.800"
+  "version": "0.801"
 }

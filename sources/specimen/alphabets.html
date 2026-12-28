@@ -107,7 +107,7 @@ pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
 }
 </style>
 <body>
-<header><div class="versions"><h1>Anodyne</h1><small>0.800</small></div><span>Seven mathematical alphabets</span></header>
+<header><div class="versions"><h1>Anodyne</h1><small>@@VERSION@@</small></div><span>Seven mathematical alphabets</span></header>
 <noscript><p>Enable JavaScript to compare the embedded fonts. This file works offline.</p></noscript>
 <section id="tools" aria-label="Proof settings">
  <div class="bar" id="top">
@@ -119,9 +119,9 @@ pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
  <div class="line" id="settings">
   <label for="mode">Compare
   <select id="mode">
-   <option value="old">0.800 with 0.700</option>
-   <option value="masters">Two 0.800 masters</option>
-   <option value="single">Only 0.800</option>
+   <option value="old">@@VERSION@@ with 0.700</option>
+   <option value="masters">Two @@VERSION@@ masters</option>
+   <option value="single">Only @@VERSION@@</option>
   </select></label>
   <label for="level">Drawing
   <select id="level"><option value="0">Full size</option><option value="1">Index 1</option><option value="2">Index 2</option></select></label>
@@ -140,7 +140,7 @@ pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:any
  <span>Type A–Z, a–z or Greek. Double-struck and Monospace have their own digits.</span>
  <span>Indices appear at the same scale for comparison.</span>
  <details><summary>About the proof and font licence</summary>
- <p>These are embedded subsets for comparing letters. Each slant has 72 master settings. In 0.800 the set under each name styles ordinary Latin and Greek letters. For 0.700 the proof converts Latin to mathematical Unicode and adds ss01 to Script for Chancery. Printing preserves the current settings.</p>
+ <p>These are embedded subsets for comparing letters. Each slant has 72 master settings. In @@VERSION@@ the set under each name styles ordinary Latin and Greek letters. For 0.700 the proof converts Latin to mathematical Unicode and adds ss01 to Script for Chancery. Printing preserves the current settings.</p>
  <pre>@@LICENSE@@</pre></details>
 </footer>
 <script id="data" type="application/json">@@JSON@@</script>
@@ -180,7 +180,7 @@ function makePanel(id) {
   const header = document.createElement('div');
   header.className = 'bar';
   const title = document.createElement('b');
-  title.textContent = id.toUpperCase() + ' · 0.800';
+  title.textContent = id.toUpperCase() + ' · @@VERSION@@';
   header.append(title);
   const items = document.createElement('div');
   items.className = 'axes';
@@ -276,7 +276,7 @@ function update() {
   byId('pb').hidden = one;
   byId('linked').hidden = !old;
   byId('b-panel').hidden = mode !== 'masters';
-  const versions = [caption(a, 'A · 0.800'), caption(b, old ? 'B · 0.700' : 'B · 0.800')];
+  const versions = [caption(a, 'A · @@VERSION@@'), caption(b, old ? 'B · 0.700' : 'B · @@VERSION@@')];
   document.querySelectorAll('.legend b').forEach((el,i) => { el.textContent = versions[i]; });
   for (const {key, tag, cols} of lines) {
     const map = styles[key === 'chancery' ? 'script' : key];

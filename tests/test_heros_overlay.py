@@ -67,6 +67,7 @@ class OfflineOverlayTests(unittest.TestCase):
             text = target.read_text(encoding='utf-8')
             self.assertNotIn('href="../', text)
             self.assertNotIn('src="heros.js"', text)
+            self.assertNotIn('src="bookmark.js"', text)
             self.assertNotIn('url("../', text)
             ui = text.split('data:font/woff2;base64,', 1)[1].split('"', 1)[0]
             self.assertEqual(b64decode(ui, validate=True), (ROOT / 'assets/anodyne-ui.woff2').read_bytes())

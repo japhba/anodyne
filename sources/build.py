@@ -58,7 +58,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import delimgen   # noqa: E402
 import mathtune   # noqa: E402
 
-VERSION = '0.800'
+VERSION = '0.801'
 FAMILY = 'Anodyne'
 # Three-axis layout sources and the finished four-axis typefaces
 RAW_VF = {False: 'Anodyne[GRAD,wdth,wght].ttf', True: 'Anodyne-Italic[GRAD,wdth,wght].ttf'}
@@ -1248,8 +1248,9 @@ _BASE_WEB_RANGES = [
     # in that face it loses the local comma or the order of stacked marks.
     # Discretionary ſt and the encoded ligature also need the same face.
     ('latin', 'U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+212A-212B, U+2212, U+2215, U+FB00-FB06, U+FE00, U+FEFF, U+FFFD'),
-    ('latin-ext', 'U+0259, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF'),
-    ('phonetic', 'U+0250-0258, U+025A-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-02FF, U+1D00-1DBF, U+A700-A71F, U+AB30-AB6F, U+10780-107BF, U+1DF00-1DFFF'),
+    ('latin-ext', 'U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF'),
+    # Keep schwa and the rhotic hook together for the IPA composition ə˞.
+    ('phonetic', 'U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-02FF, U+1D00-1DBF, U+A700-A71F, U+AB30-AB6F, U+10780-107BF, U+1DF00-1DFFF'),
     ('greek', 'U+0370-03FF, U+1F00-1FFF'),
     ('cyrillic', 'U+0400-052F, U+1C80-1C88, U+2DE0-2DFF, U+A640-A69F'),
     ('devanagari', 'U+0900-097F, U+A8E0-A8FF'),
@@ -1294,6 +1295,17 @@ def web_codepoints(part, advertised):
     points = set(unicodes(advertised))
     if part in ('latin', 'greek', 'math-alpha'):
         points.update(map(ord, 'БВЕЗОПСШЭезнопрусфхш'))
+    if part == 'phonetic':
+        # IPA letters use the Latin baseline, x-height, ascender and
+        # descender zones. Keep FreeType's reference letters in this
+        # face too, so ɚ and ɝ align with the rest of the text.
+        points.update(map(ord, 'CEHLOQSTUZbcdefghijknopqrsuvxyz'))
+        # The superscript height references keep the dot on modifier j
+        # (U+02B2) level with its counterpart in the desktop font.
+        points.update(map(ord, '⁰¹²³⁵⁷ⁱ'))
+        # Subscripts in Phonetic Extensions share their heights with
+        # the subscript figures and letters in the mathematical face.
+        points.update(map(ord, '₀₁₂₃₅₇₈ⱼₕₖₗₐₑₒₓₙₛₚ'))
     if part == 'math-alpha':
         points.update(map(ord, ascii_letters + digits))
     elif part == 'latin':

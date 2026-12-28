@@ -21,6 +21,27 @@ floor and head of **a**, the head and bar of **e**, the right turn of
 optical size 14. Separate checks cover all 144 design locations,
 including the lightest display and darkest caption settings.
 
+The [accent tests](../tests/test_accents_built.py) compare the stroke of
+small-cap Ç at y = 235 with the cedilla at y = −146. At sampled weights
+through 250 the return stays within a quarter of the stem thickness.
+The inside of the Vietnamese hook must rise and fall once, allowing
+one unit of rounding. Check the full and narrow hooks and the stacks
+with circumflex and breve at all 90 settings per slant.
+
+In [Devanagari](../index.html?sample=devanagari#try), check **क़ु** and
+**ज़ु** at weight 900. The short u needs to join the upright, with space
+between its free end and the nukta. The test measures the intersection
+after shaping, including the preceding vowel in **बंदूक़**. In **झु**
+and **ॹु**, check for a single join at the baseline. The free tip of
+the vowel should clear the descending stroke even in condensed text.
+
+For the [IPA sample](../index.html?sample=phonetics#try), compare **ə˞**
+with **ɚ** and **ɜ˞** with **ɝ**. Following the [Unicode guidance on
+the rhotic hook](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/),
+the font uses `ccmp` for the schwa sequence. The phonetic subset keeps
+U+0259 with U+02DE so the pair reaches the same shaping run. Check the
+spaced form **ə ˞** separately. The space should prevent the join.
+
 The [Heros viewer](../review/heros.html) compares 899 drawings in
 each of the eight styles, including 200 small capitals and 31 figure
 variants. The [overlay notes](../sources/heros/overlay-notes.md)
@@ -61,7 +82,7 @@ The strict scan reports any missing drawing, unintended empty outline,
 advance drift with grade, or loss of ink area between adjacent masters
 towards Black, wider settings, darker grade or caption sizes. It flags
 ink islands and enclosed spaces at or below 25 square units separately
-from changes in the count of larger regions. In the 0.800
+from changes in the count of larger regions. In the 0.801
 inventories eight block and shade tiles per slant have constant ink
 area. Their stable coverage keeps neighbouring tiles aligned. The
 older 0.700 inventories use the same coordinates. Areas below the
@@ -153,7 +174,7 @@ glyph can contribute to more than one row. An intentional contact can
 trigger a flag. The [seven comparisons](../review/README.md#compare-the-seven-alphabets)
 show the outlines at the same scale.
 
-| Observation | 0.700 Roman | 0.700 Italic | 0.800 Roman | 0.800 Italic |
+| Observation | 0.700 Roman | 0.700 Italic | 0.801 Roman | 0.801 Italic |
 | --- | ---: | ---: | ---: | ---: |
 | More separate pieces of ink | 1,511 | 1,563 | 0 | 0 |
 | Fewer separate pieces of ink | 1,051 | 1,009 | 0 | 0 |
@@ -161,7 +182,7 @@ show the outlines at the same scale.
 | More enclosed white spaces | 1,379 | 1,396 | 0 | 0 |
 
 Counting each entry once across these four rows gives 2,880 Roman
-and 2,923 Italic in 0.700. None of the 40,029 entries in 0.800
+and 2,923 Italic in 0.700. None of the 40,029 entries in 0.801
 changed its count of parts or counters at the sampled settings.
 
 One comparison needs special care. In the earlier Roman Fraktur
@@ -228,8 +249,14 @@ loses its Unicode mapping or the other letters used to estimate heights.
 The Latin and mathematical alphabet files retain both encodings of the
 letters. They and the Greek subset also keep 20 Cyrillic reference
 letters. On Linux, FreeType groups some glyphs reached only through
-substitutions with that script. The CSS ranges still select a single
-file for each base letter. See the [FreeType auto-hinter properties](https://freetype.org/freetype2/docs/reference/ft2-properties.html#glyph-to-script-map)
+substitutions with that script. The phonetic subset retains 31 Latin
+reference letters so the IPA vowels follow the same baseline and
+x-height as in the desktop font. Seven superscripts and 18 subscripts
+provide the remaining [reference heights](https://raw.githubusercontent.com/freetype/freetype/VER-2-12-0/src/autofit/afblue.dat).
+In FreeType 2.12.0, check the dot on **ʲ** in Condensed at weight 400,
+grade −100 and optical size 72 at 16 pixels per em. Compare **ᵢ ᵣ ᵤ ᵦ**
+in Regular at 11 and 16 pixels per em. The CSS ranges still select a
+single file for each base letter. See the [FreeType auto-hinter properties](https://freetype.org/freetype2/docs/reference/ft2-properties.html#glyph-to-script-map)
 and [the code that retains these mappings](../sources/build.py).
 
 The two complete mathematical fonts preserve the joint layout tables.
@@ -263,7 +290,7 @@ both spellings against the same desktop glyphs and positions.
 
 The test checks every sample against both glyph inventories first.
 The Unicode conversion table contains one extra italic ligature,
-U+1D6A6. Neither it nor its base U+1DF95 is in 0.700 or 0.800.
+U+1D6A6. Neither it nor its base U+1DF95 is in 0.700 or 0.801.
 Comparing the two fallback widths would measure the system fonts.
 The suite checks all 1,025 supported conversions and includes
 `ß ẞ ſ ﬅ` as additional samples.

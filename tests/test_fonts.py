@@ -78,6 +78,13 @@ class FontReleaseTests(unittest.TestCase):
                             self.assertNotIn(ord(char), allowed, name)
                     if part in WEB_BASES:
                         self.assertTrue(marks.issubset(codes), name)
+                    if part == 'phonetic':
+                        self.assertTrue(set(map(ord, 'əɜ˞ɚɝ')).issubset(codes), name)
+                        refs = set(map(ord, 'CEHLOQSTUZbcdefghijknopqrsuvxyz'))
+                        refs.update(map(ord, '⁰¹²³⁵⁷ⁱ'))
+                        refs.update(map(ord, '₀₁₂₃₅₇₈ⱼₕₖₗₐₑₒₓₙₛₚ'))
+                        self.assertTrue(refs.issubset(physical), name)
+                        self.assertTrue(refs.isdisjoint(allowed), name)
                     if part == 'latin':
                         self.assertTrue({ord(c) for c in 'ftilſﬀﬁﬂﬃﬄﬅﬆ'} <= codes, name)
                         for letters in (ACCENTED, unicodedata.normalize('NFD', ACCENTED)):

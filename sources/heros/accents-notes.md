@@ -33,7 +33,7 @@ the same construction.
 | 0306 | The base of the cup stays broad. Both inner shoulders open upwards, even in the condensed small design. |
 | 0307 | Use the square dot of i and j, with a small gain on the lighter strokes. Preserve a clear gap over the capital stem. |
 | 0308 | Leave a visible channel between the two square text dots above a narrow stem. Bring their outside edges closer together over i. |
-| 0309 | The Vietnamese hook has a short vertical finish and an open returning curve. Keep it recognizable beside a breathing. |
+| 0309 | Give the Vietnamese hook a short vertical finish. Shorten both inner handles as the crown thickens so the white space forms one smooth arch. |
 | 030A | The ring remains circular before inclination. Limit the inner stroke so that the eye survives at the smallest size. |
 | 030B | Narrow the two acute strokes and widen their centres together. The second tip stays clear of the next capital. |
 | 030C | Check the low point and the white wedge above it on č and š. The compact version fits alongside an ascender. |
@@ -46,7 +46,7 @@ the same construction.
 | 0324 | A pair of square dots follows the lower bearing. Keep space under the central stroke of the supporting letter. |
 | 0325 | The ring beneath has the same open eye as the ring above. Allow room for the bottom overshoot of the base. |
 | 0326 | The comma detaches below the letter. Its short curled tail and full head remain distinct from the joined cedilla. |
-| 0327 | A short sloping neck leads into the lower hook. Widen it to the right before ending on a lifted left cut. |
+| 0327 | A short sloping neck leads into the lower hook. In Thin, open the return until its stroke matches the stem, keeping both the attachment and the lifted left cut in place. |
 | 0328 | Drop from the attachment point into a broad leftward curve. Keep the low return to the right clear beneath both a heels and the narrow i. |
 | 032D | The point rises towards the baseline. Keep its top separate from the bottom of the base, including in italic. |
 | 032E | The upward-open cup beneath the base has even end heights. Match its centre to the foot of the stem. |

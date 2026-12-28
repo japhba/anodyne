@@ -75,7 +75,7 @@ async function proof(page) {
     assert.match(family, /NewItalic/);
     assert(tags.includes('ss' + String(8 + Math.floor(i / 2)).padStart(2, '0')));
     assert.match(tags, /ssty["']? 2/);
-    assert(!tags.includes('ss01'), 'Chancery needs only ss14 in 0.800');
+    assert(!tags.includes('ss01'), 'Chancery needs only ss14');
     assert.equal(await samples.nth(i).textContent(), 'Aa ὕψος');
     for (const tag of ['wght', 'wdth', 'GRAD', 'opsz']) assert(axes.includes(tag));
   }

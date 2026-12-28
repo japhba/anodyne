@@ -7,7 +7,7 @@ id	source	line	focus	text
 6	heros/accents-notes.md	33	Single marks	The base of the cup stays broad. Both inner shoulders open upwards, even in the condensed small design.
 7	heros/accents-notes.md	34	Single marks	Use the square dot of i and j, with a small gain on the lighter strokes. Preserve a clear gap over the capital stem.
 8	heros/accents-notes.md	35	Single marks	Leave a visible channel between the two square text dots above a narrow stem. Bring their outside edges closer together over i.
-9	heros/accents-notes.md	36	Single marks	The Vietnamese hook has a short vertical finish and an open returning curve. Keep it recognizable beside a breathing.
+9	heros/accents-notes.md	36	Single marks	Give the Vietnamese hook a short vertical finish. Shorten both inner handles as the crown thickens so the white space forms one smooth arch.
 10	heros/accents-notes.md	37	Single marks	The ring remains circular before inclination. Limit the inner stroke so that the eye survives at the smallest size.
 11	heros/accents-notes.md	38	Single marks	Narrow the two acute strokes and widen their centres together. The second tip stays clear of the next capital.
 12	heros/accents-notes.md	39	Single marks	Check the low point and the white wedge above it on č and š. The compact version fits alongside an ascender.
@@ -20,7 +20,7 @@ id	source	line	focus	text
 19	heros/accents-notes.md	46	Single marks	A pair of square dots follows the lower bearing. Keep space under the central stroke of the supporting letter.
 20	heros/accents-notes.md	47	Single marks	The ring beneath has the same open eye as the ring above. Allow room for the bottom overshoot of the base.
 21	heros/accents-notes.md	48	Single marks	The comma detaches below the letter. Its short curled tail and full head remain distinct from the joined cedilla.
-22	heros/accents-notes.md	49	Single marks	A short sloping neck leads into the lower hook. Widen it to the right before ending on a lifted left cut.
+22	heros/accents-notes.md	49	Single marks	A short sloping neck leads into the lower hook. In Thin, open the return until its stroke matches the stem, keeping both the attachment and the lifted left cut in place.
 23	heros/accents-notes.md	50	Single marks	Drop from the attachment point into a broad leftward curve. Keep the low return to the right clear beneath both a heels and the narrow i.
 24	heros/accents-notes.md	51	Single marks	The point rises towards the baseline. Keep its top separate from the bottom of the base, including in italic.
 25	heros/accents-notes.md	52	Single marks	The upward-open cup beneath the base has even end heights. Match its centre to the foot of the stem.
@@ -793,10 +793,10 @@ id	source	line	focus	text
 792	heros/devanagari-notes.md	141	Vowel signs, marks, digits and extra letters	Lifted the cup and slimmed its separate lower rule so both remain visible at maximum grade.
 793	heros/devanagari-notes.md	142	Vowel signs, marks, digits and extra letters	The low, shallow bow has two short oblique cuts.
 794	heros/devanagari-notes.md	143	Vowel signs, marks, digits and extra letters	Two separate bows share a centre. Leave a clear band between them.
-795	heros/devanagari-notes.md	144	Vowel signs, marks, digits and extra letters	The nukta is under the closed half of ka with space before the upright.
+795	heros/devanagari-notes.md	144	Vowel signs, marks, digits and extra letters	Lift the nukta in the darkest qa to clear the lower vowel sign in क़ु. Keep it clear of the previous syllable in बंदूक़.
 796	heros/devanagari-notes.md	145	Vowel signs, marks, digits and extra letters	Set the dot below the left part of the rising sweep. It clears the tail.
 797	heros/devanagari-notes.md	146	Vowel signs, marks, digits and extra letters	The dot lies on the hanging left stroke's axis.
-798	heros/devanagari-notes.md	147	Vowel signs, marks, digits and extra letters	The nukta below ja is safely clear of the base of its loop.
+798	heros/devanagari-notes.md	147	Vowel signs, marks, digits and extra letters	The dot sits below the loop of ja. At normal width, ease it left as weight increases to clear the short u in ज़ु.
 799	heros/devanagari-notes.md	148	Vowel signs, marks, digits and extra letters	The dot hangs under the open lower curve of dda.
 800	heros/devanagari-notes.md	149	Vowel signs, marks, digits and extra letters	The closed eye and dot share the right half of the letter. I kept the dot outside the eye.
 801	heros/devanagari-notes.md	150	Vowel signs, marks, digits and extra letters	The lower dot remains under the first bowl while the second hook extends right.
@@ -1290,7 +1290,7 @@ id	source	line	focus	text
 1289	heros/devanagari-notes.md	719	Lower vowels, rakar and nukta	The dot and left leg are clear of the upward turn on the short bow below.
 1290	heros/devanagari-notes.md	720	Lower vowels, rakar and nukta	The two shallow bows stay separated below a chevron with its dot offset to the left.
 1291	heros/devanagari-notes.md	721	Lower vowels, rakar and nukta	The falling virama begins under the open chevron, leaving space on the left for the dot.
-1292	heros/devanagari-notes.md	727	Compact variants, stress positions and long i	The narrower u retains a high left opening and a full descending loop.
+1292	heros/devanagari-notes.md	727	Compact variants, stress positions and long i	Bring the tip back along its tangents to clear the nukta in क़ु and the leg of झ in झु. Keep the loop and the join to the upright.
 1293	heros/devanagari-notes.md	728	Compact variants, stress positions and long i	A compact ha carries the slanted rakar inside the reduced lower bend.
 1294	heros/devanagari-notes.md	729	Compact variants, stress positions and long i	I lightened the small left turn of bha below the compressed form of da.
 1295	heros/devanagari-notes.md	730	Compact variants, stress positions and long i	The compact repeated da still has two distinct turns and a short falling leg.
@@ -3497,7 +3497,7 @@ id	source	line	focus	text
 3496	heros/special-notes.md	6	Eng.alt2	Keep both full stems of a capital N and sweep the descending stem back below the diagonal to a square return.
 3497	heros/special-notes.md	7	Eng.alt3	Open the left end of the arched capital. Check the shorter entrance and the low turn against both other rounded Eng forms.
 3498	heros/special-notes.md	8	fhook.ss03	Keep the florin staff at the text angle and separate the shoulder from the crossbar in the compact cuts.
-3499	heros/special-notes.md	9	˞	A short leading stroke overlaps the preceding vowel. Separate the lifted exit from the falling portion of the hook.
+3499	heros/special-notes.md	9	˞	Keep the lifted exit distinct from the falling stroke. Join the hook to the bar of ə or ǝ in ɚ and to the waist of ɜ in ɝ.
 3500	heros/special-notes.md	10	ᴯ	At superior height keep the projecting bar visible on both sides of B and preserve both eyes.
 3501	heros/special-notes.md	11	ᴻ	Reverse the whole N around the centre of its advance. The diagonal must remain identifiable beside an ordinary modifier N.
 3502	heros/special-notes.md	12	⃁	Keep the two lower diagonal strokes separate from the body of the riyal. Check the detached ends under the tall stems.

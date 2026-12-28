@@ -169,7 +169,7 @@
       params.set('measure', dir === 'x' ? 'horizontal' : 'vertical');
       params.set('at', $('position').value);
     }
-    history.replaceState(null, '', '#' + params);
+    AnodyneBookmark.set(params);
   }
 
   function focusDrawing(row, requested) {

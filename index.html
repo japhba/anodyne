@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anodyne</title>
-<meta name="description" content="Try Anodyne 0.800, a variable sans-serif for text, maths and code. Compare seven Latin and Greek maths alphabets and adjust weight, width, grade and optical size.">
+<meta name="description" content="Try Anodyne 0.801, a variable sans-serif for text, maths and code. Compare seven Latin and Greek maths alphabets and adjust weight, width, grade and optical size.">
 <link rel="stylesheet" href="fonts/webfonts/anodyne.css">
 <link rel="stylesheet" href="fonts/mathwebfonts/anodyne-math.css">
 <script defer src="assets/vendor/mathjax-tex-4.1.3.min.js"></script>
@@ -375,7 +375,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
 <div class="wrap">
 
   <header>
-    <span class="label">Version 0.800 · A sans-serif for text, maths and code</span>
+    <span class="label">Version 0.801 · A sans-serif for text, maths and code</span>
     <h1 class="mark">Anodyne</h1>
     <p class="lede">Anodyne pairs the text proportions of <a href="review/heros.html">TeX Gyre Heros</a> with a new set of drawings for equations. Try the 72 masters in each slant, compare seven <a href="#alphabets">maths alphabets</a> in Latin and Greek, or adjust the grade to darken a line without changing its length.</p>
     <div class="links">
@@ -398,6 +398,7 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14.5px
             <option value="text">Text &amp; symbols</option>
             <option value="lowercase">Lowercase a, e, n</option>
             <option value="letters">Letterforms</option>
+            <option value="accents" data-lang="und">Cedilla &amp; hook above</option>
             <option value="alphabets">Latin &amp; Greek</option>
             <option value="greek" data-lang="el">Greek</option>
             <option value="cyrillic" data-lang="und-Cyrl">Cyrillic</option>
@@ -744,7 +745,7 @@ Il1 O0 · Ŋ ƒ · φϕ βϐ · 𝒜𝒶 ℬ𝒷</div>
 <figure><img src="images/mathfonts/anodyne-ss14.svg" width="120" height="45" loading="lazy" alt="ss14 on ACgΔβἄ. Ordinary letters above, Latin and Greek chancery script below."><figcaption><code>ss14</code> Latin and Greek chancery script</figcaption></figure>
 <figure><img src="images/mathfonts/anodyne-ss15.svg" width="82" height="40" loading="lazy" alt="ss15 changes 47 characters; shown: IΙlӏӀꟷ, default above, alternate below"><figcaption><code>ss15</code> Told apart — serifed I and tailed l</figcaption></figure>
 </div>
-<p class="mf-src">Version 0.800 from this repository · <a href="https://github.com/japhba/anodyne">github.com/japhba/anodyne</a></p>
+<p class="mf-src">Version 0.801 from this repository · <a href="https://github.com/japhba/anodyne">github.com/japhba/anodyne</a></p>
 </article>
 <article class="panel mf-font" id="mf-lisnoti" data-font="lisnoti" data-group="sans" data-capabilities="bold math-table script-alternates script-forms" data-search="Lisnoti Lisnoti ss01  script capitals 𝒜ℬ𝒞𝒟ℰℱ">
 <div class="mf-head"><h3>Lisnoti</h3><span class="mf-lic">SIL Open Font License 1.1</span></div>
@@ -1307,7 +1308,7 @@ Il1 O0 · Ŋ ƒ · φϕ βϐ · 𝒜𝒶 ℬ𝒷</div>
   </section>
 
   <section aria-labelledby="use">
-    <h2 id="use">Download Anodyne 0.800</h2>
+    <h2 id="use">Download Anodyne 0.801</h2>
     <p>Install one desktop set. Both include the seven alphabets and OpenType MATH. The static and variable files share family names, so installing both can confuse font menus.</p>
     <p>The <a href="OFL.txt">copyright notices and SIL Open Font License 1.1</a> are included in each font. You can use Anodyne in documents, on websites and in apps.</p>
     <div class="use" id="downloads">
@@ -1645,7 +1646,7 @@ strong { font-weight: 650; }
     alphabetList.style.setProperty('--hand-axes', masterMenu.value === normalMaster ? 'normal' : axes.join(', '));
     alphabetList.style.setProperty('--hand-style', face === 'Italic' ? 'italic' : 'normal');
     alphabetList.style.setProperty('--ssty', $('alphabet-size').value);
-    previous('alphabet', face, 'Each pair shows 0.800 above and 0.700 below, at the same master and scale.', showPreviousRows);
+    previous('alphabet', face, 'Each pair shows 0.801 above and 0.700 below, at the same master and scale.', showPreviousRows);
   }
   $('alphabet-entry').hidden = false;
   showAlphabetText();
@@ -1855,12 +1856,13 @@ A\cap B=\varnothing\qquad E=\hbar\omega
   var textPresets = {
     text: sample.textContent,
     lowercase: 'a e n    ae  en  na    h m u\nAn evening in Annecy\nHannah and René meet at nine.\ná  ä  ậ   é  ë  ę   ñ  ń  ň',
+    accents: 'Ç ç   Ş ş   Ţ ţ   Ḩ ḩ   Ȩ ȩ\nFrançois aperçoit la façade.\nẢ ả   Ẩ ẩ   Ẳ ẳ   Ể ể   Ổ ổ   Ở ở   Ử ử\nBuổi sáng ở biển',
     letters: 'J Ĵ Ǉ Ǌ · Ŋ ƒ · t ť ŧ ț · a á à ą ậ\nIl1 Íľ Įĺ · O0o · φϕ βϐ\nff fi fl ffi ffl ſt st · office staff',
     alphabets: 'ABC abc · ΑΒΓ αβγ\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nRené · ἄνθρωπος · 0123456789',
     greek: 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\nαβγδεζηθικλμνξοπρσςτυφχψω\nΘϴ θϑ φϕ βϐ πϖ ϵϰϱ ∂∇ · ᾼ ῌ ῼ\nἄνθρωπος ἡμέρα ῥῆμα αὐτῷ · ἄᾧ',
     cyrillic: 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\nабвгдеёжзийклмнопрстуфхцчшщъыьэюя\nҐґ Єє Іі Її Јј Љљ Њњ Ѓѓ Ќќ',
-    devanagari: 'देवनागरी अक्षर गणित संख्या\nक्षेत्र दृष्टि विज्ञान ०१२३४५६७८९',
-    phonetics: 'ɐ ɑ ɒ ɔ ə ɛ ɜ ɡ ɣ ɥ ɨ ɪ ɯ ɵ ɹ ʀ ʁ ʃ\nʉ ʊ ʌ ʍ ʎ ʒ ʔ ʕ ʰ ʲ ʷ ˠ ˤ ᵃ ᵇ ᶜ',
+    devanagari: 'देवनागरी अक्षर गणित संख्या\nक्षेत्र दृष्टि विज्ञान ०१२३४५६७८९\nक़ुल्फ़ी  ज़ुबान  झुकना  बंदूक़',
+    phonetics: 'ɐ ɑ ɒ ɔ ə ɛ ɜ ɡ ɣ ɥ ɨ ɪ ɯ ɵ ɹ ʀ ʁ ʃ\nʉ ʊ ʌ ʍ ʎ ʒ ʔ ʕ ʰ ʲ ʷ ˠ ˤ ᵃ ᵇ ᶜ\nə˞  ɚ     ɜ˞  ɝ',
     script: scriptCaps + '\n' + scriptLower,
     figures: '12 3/40 + 4/5 · A/B · 1,024.75\n0123456789 · 1984 · 10:05'
   };

@@ -49,6 +49,10 @@ async function check(browser) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   const ready = () => page.waitForSelector('#proof[aria-busy=false]:visible');
+  const address = expected => page.waitForFunction(values => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    return Object.entries(values).every(([key, value]) => params.get(key) === value);
+  }, expected, {timeout: 3000});
   const capture = key => page.screenshot({path:path.join(out,'heros-'+engine+(offline ? '-offline-' : '-')+key+'.png')});
   const q = key => page.locator('#'+key);
   await page.goto(base.href+'#cut=regular&glyph=a');
@@ -94,7 +98,7 @@ async function check(browser) {
       file:path.join('variable', expected.anodyne.file)});
     await checkFile('sources/heros/texgyreheros', expected.heros);
     const row = expected.items.find(x => x.a.name === 'a');
-    assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('cut'),cut);
+    await address({cut});
     assert.deepEqual(await paths(),[row.a.path,row.h.path]);
     assert.equal(await mask.locator('clipPath').count(),1);
     const link = new URL(await q('inspect').evaluate(n => n.href));
@@ -136,6 +140,7 @@ async function check(browser) {
       const item = expected.items.find(x => x.a.name === letter);
       for (const key of Object.keys(item.a.strokes)) {
         await q('direction').selectOption(key);
+        await address({glyph:letter, measure:key});
         const state = new URLSearchParams(new URL(page.url()).hash.slice(1));
         assert.equal(state.get('measure'), key);
         assert.equal(state.get('glyph'), letter);
@@ -153,6 +158,7 @@ async function check(browser) {
     }
     await quick('a').click();
     assert.equal(await q('direction').inputValue(), 'join');
+    await address({glyph:'a', measure:'join'});
     if (!i) await capture('join');
 
   }
@@ -224,6 +230,16 @@ async function check(browser) {
     assert.deepEqual(overflow,[],width+'px');
     if (width === 390 || width === 320) await capture(String(width));
   }
+  // A held key can select more than 100 drawings inside WebKit's limit.
+  // Both the immediate link and the address bar must end on the final glyph.
+  const finalLink = await page.evaluate(() => {
+    const buttons = ['a','e','n'].map(c => document.querySelector('[data-letter="'+c+'"]'));
+    for (let i = 0; i < 120; i++) buttons[i % 3].click();
+    return AnodyneBookmark.href();
+  });
+  assert.equal(new URLSearchParams(new URL(finalLink).hash.slice(1)).get('glyph'), 'n');
+  await address({glyph:'n'});
+  assert.equal(page.url(),finalLink);
   assert.deepEqual(errors,[]);
   console.log(engine,offline ? 'offline' : 'web','passed all eight cuts, 7,192 tiles, 128 stroke lengths, movable cuts, filters, links and 13 widths.');
 }

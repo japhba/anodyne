@@ -6,7 +6,7 @@
 | Eng.alt2 | Keep both full stems of a capital N and sweep the descending stem back below the diagonal to a square return. |
 | Eng.alt3 | Open the left end of the arched capital. Check the shorter entrance and the low turn against both other rounded Eng forms. |
 | fhook.ss03 | Keep the florin staff at the text angle and separate the shoulder from the crossbar in the compact cuts. |
-| ˞ | A short leading stroke overlaps the preceding vowel. Separate the lifted exit from the falling portion of the hook. |
+| ˞ | Keep the lifted exit distinct from the falling stroke. Join the hook to the bar of ə or ǝ in ɚ and to the waist of ɜ in ɝ. |
 | ᴯ | At superior height keep the projecting bar visible on both sides of B and preserve both eyes. |
 | ᴻ | Reverse the whole N around the centre of its advance. The diagonal must remain identifiable beside an ordinary modifier N. |
 | ⃁ | Keep the two lower diagonal strokes separate from the body of the riyal. Check the detached ends under the tall stems. |

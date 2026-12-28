@@ -136,6 +136,7 @@ def page(root, fonts):
         ),
         ('<link rel="stylesheet" href="review.css">', style),
         ('<script defer src="outlines.js"></script>', ''),
+        ('<script defer src="bookmark.js"></script>', ''),
         ('<script defer src="review.js"></script>', ''),
         (
             '<a class="wordmark" href="../index.html">Anodyne</a>',
@@ -152,6 +153,7 @@ def page(root, fonts):
     scripts = [
         root / 'sources/specimen/offline-review.js',
         review / 'outlines.js',
+        review / 'bookmark.js',
         review / 'review.js',
     ]
     code = '\n'.join(p.read_text(encoding='utf-8') for p in scripts)

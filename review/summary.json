@@ -550,8 +550,8 @@
     ]
   ],
   "sourceFiles": {
-    "heros/accents-notes.md": "cf8cabd41591b68a45ab678fe772b69632dd8f609d4c1c0e61033895dbdd1071",
-    "heros/accents.py": "4f08df5ebc297eacafca4c138b60d743a422b2de798dc0900e07e0b6e71522b7",
+    "heros/accents-notes.md": "a1a85216c03d907fc8789faf01179e37b495462e5cb3402d9b5187a9c1e2048f",
+    "heros/accents.py": "5acbd04afd63118e92994091f53d455490f46c54bfe0e5ff4de8675409acb0b5",
     "heros/additional.py": "12fc2437f589f984803284956899931a6c2d9fe1bd74f6dcb7a02071c351aee8",
     "heros/additional_transcription.py": "e6a1b481763557daac41bd2ec843fe6cd49c5fe148a2d6461162e06126322536",
     "heros/alphabet.py": "c654fde81ccc95ce57f4d7e917bba7c7482c955f6281399c2259b9264005b55c",
@@ -587,10 +587,10 @@
     "heros/delimiters_layout.py": "f3776ff7f9ef5b0690532afac3ec1655ad38b079f6a9f2146200916946838a0d",
     "heros/delimiters_round.py": "5a9268b3301b6e44411ca9ce720f1f67e127923f10493f8a88ccae4fae407697",
     "heros/delimiters_square.py": "973cdf8b2443ba75a4df4f890f1cb25cef11b6df73b7d371c5ff59a6f8864e29",
-    "heros/devanagari-notes.md": "3e0fe217e01fb5e28eeb88015a292ed1b6afcd1afade0b672b32403b988e4659",
+    "heros/devanagari-notes.md": "a5b643eece3785260028503f65d4370113df2aa294b5f3f9eecab4d8ee5b2f10",
     "heros/devanagari.py": "e08f208ca4b6ef52cd7adc402d607e7967b563e8f65c54c821f345f1585e7e48",
     "heros/devanagari_design.py": "855c8936810ebd7429a7e265536927f6db529eac41be082034c953281a76ca09",
-    "heros/devanagari_details.py": "89829946e7bc624f65812a5bc03b3f241e3857a35fe9ee29374070cc2306dcde",
+    "heros/devanagari_details.py": "fdeea5e1ef95e980cfbf3c74fffc62c0afa4522a24d2d783b4d846b1b905ab5f",
     "heros/devanagari_gpos.py": "32ab7822506801e9d8c56b451a81772de025072097e9b0eb166b52a6723bccb1",
     "heros/diacritics-notes.md": "138bc318875237ba2df601d482ea0fe75d7c4625274d672ee45136e5a2e26eb4",
     "heros/diacritics.py": "f39c7912fcfeafd2fb2bc8e61474d75def714f519960fb68548e9ff2d2dba31f",
@@ -681,7 +681,7 @@
     "heros/roundhand_greek.py": "2363cc31259d3a6bfa9960511e6f14af2d09d2ea30b8195285592eea28931488",
     "heros/roundhand_small.py": "ded8338e16c06b9c8fb56717c5a826e69d90b540badaba7f611d251b85d53333",
     "heros/selection.py": "a00651fb33cb4598aac498770ef943473e18e9b05599845dbb86b066012dfaa3",
-    "heros/shaping.py": "85920a204f72168b46e8d0e53a21f642ac77afa33ec806b21bfe4cc842f8927c",
+    "heros/shaping.py": "23f26b8a77c696faf568db5dab7c5ef0e3c827289843164b6236ec4d43a5fb23",
     "heros/slavonic-notes.md": "3863d9188f5038edc2fda4fac898fe8e16d64bcac324c3ba00b2538e9667056f",
     "heros/slavonic.py": "e87c4efd5ad52209246916b1a8960c3fe62df6d7506a50dcf5c62075da9aa327",
     "heros/slavonic_curved.py": "d400f279e9e7a363c547bf0b6860c17ff780401f1b17bc8fb09373d1642ae190",
@@ -694,7 +694,7 @@
     "heros/slavonic_signs.py": "aa9a4ea3e9bb99aeb0a4786b8430ca797e071c346c3984869400e5690a5918c2",
     "heros/slavonic_yer.py": "a63263d72315213d70f75ce6082dba369d555ee8e7c8109e963510078b2b3663",
     "heros/slavonic_yus.py": "ce960b568892de8ecabd5a656f26d0b4461932356a20ba20a47a87c7cc03543a",
-    "heros/special-notes.md": "e3ffd502ca9c439fe5e22efc831ac648d60a9eaa42e5bafc4cbb7ac44d51e62f",
+    "heros/special-notes.md": "e5e090f5a4bba828823e6a98894c6112ee759a02931d3fef3c9f54dfb1568d25",
     "heros/special.py": "9cf40f063ab7c793a3af085e9cb50e3768446f3f5763fd5963455f9353f40dbd",
     "heros/stretch-notes.md": "1f37893eeedcc9e240362f19b5ea4bccba3a4bd60cb719721c749926fbcb1bc4",
     "heros/stretch.py": "3092695780c076dd5b492797bf091eea6cd4104173749380a7e4b93755bcec66",
@@ -735,7 +735,7 @@
     "Italic": {
       "added": 8667,
       "aliases": 7831,
-      "bytes": 89706492,
+      "bytes": 89707344,
       "capHeight": 729,
       "codepoints": 5769,
       "file": "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf",
@@ -823,7 +823,7 @@
       },
       "removed": [],
       "settings": 1802160,
-      "sha256": "08cfc50dca8e1f0588f338ad307b85f42030d10a647fb2c0045c5f2dd923b353",
+      "sha256": "ec58be579a67640f17e79db1cf077c806ff4672a16a8fc6bb5bd58f4f40e2d43",
       "sourceChecks": 1441728,
       "sourceGroups": {
         "additional": 92,
@@ -876,7 +876,7 @@
     "Roman": {
       "added": 8662,
       "aliases": 7831,
-      "bytes": 86303240,
+      "bytes": 86304244,
       "capHeight": 729,
       "codepoints": 5769,
       "file": "Anodyne[GRAD,opsz,wdth,wght].ttf",
@@ -964,7 +964,7 @@
       },
       "removed": [],
       "settings": 1800450,
-      "sha256": "f3787dd91ae3be48e7cc720d881a2d82ca26b78b4b0171b8a127a21f64a75fbe",
+      "sha256": "5574b56395582a6a699b08377720c1a8d7a9159496324d32815e468e22749b40",
       "sourceChecks": 1440360,
       "sourceGroups": {
         "additional": 92,
@@ -1016,5 +1016,5 @@
     }
   },
   "threshold": 25,
-  "version": "0.800"
+  "version": "0.801"
 }
