@@ -336,7 +336,9 @@ async function checkDownloads(page) {
   files.push('images/Anodyne-office.odp', 'sources/specimen/Anodyne-example.tex');
   assert.deepEqual(links.map(([file]) => file).sort(), files.sort());
   for (const [file, url] of links) {
-    const response = await page.request.head(url);
+    // Pages can gzip TrueType downloads. Compare the size on disk with
+    // the uncompressed representation, even when testing a live server.
+    const response = await page.request.head(url, { headers: { 'Accept-Encoding': 'identity' } });
     assert.ok(response.ok(), file);
     const length = response.headers()['content-length'];
     if (length) assert.equal(Number(length), fs.statSync(path.join(root, file)).size, file);
