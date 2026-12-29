@@ -8,8 +8,7 @@ from geom import Glyph
 from relations_layout import Frame, _at
 from stretch import ROOT_HEIGHT, rule
 
-# Retain the sign advances used by RadicalKernAfterDegree. Each script
-# style has its own wider heel and more space under the index.
+# Each script style has its own wider heel and more space under the index.
 _ADVANCE = (
     (679, (481, 500, 524, 537)),
     (800, (559, 589, 625, 646)),
@@ -22,6 +21,17 @@ def _width(master, level):
     wght, wdth, _, _ = master
     regular, condensed = _ADVANCE[level]
     return round(mix(regular, _at(wght, condensed), (100 - wdth) / 37.5))
+
+
+def degree_kern(master):
+    """Horizontal tuck of a typeset degree over the short arm, in font units."""
+    wght, wdth, _, _ = master
+    # At the 60% degree baseline the inside edge of the long arm moves
+    # left as it thickens. Allow at least 30 units before the closest of
+    # the six sizes, including the darkest grade, without reflow on GRAD.
+    full = _at(wght, (420, 428, 405, 398))
+    narrow = _at(wght, (298, 290, 286, 286))
+    return -round(mix(full, narrow, (100 - wdth) / 37.5))
 
 
 def _index(c, f, width, left, right, y):

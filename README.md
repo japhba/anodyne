@@ -1,4 +1,4 @@
-# Anodyne 0.801
+# Anodyne 0.802
 
 [Try the typeface](https://japhba.github.io/anodyne/) · [Compare masters](https://japhba.github.io/anodyne/review/studies.html) · [Heros overlays](https://japhba.github.io/anodyne/review/heros.html) · [Inspect a glyph](https://japhba.github.io/anodyne/review/) · [Print the 28-page proof](images/Anodyne-proof.pdf) · [Edit the masters](sources/README.md)
 
@@ -49,6 +49,20 @@ make instance AXES='--weight 550 --width 75 --grade 50 --opsz 18'
 ```
 
 Add `--italic` for Italic or `--output path/to/font.ttf` to name the file.
+
+## What changed in 0.802
+
+Indexed roots now leave room between the index and the rising stroke.
+The spacing follows weight and width. In Bold, try `\sqrt[3]{\frac{x}{y}}`
+and look at the gap beside the 3. The sign and its cap keep their shapes.
+
+[Try square and indexed roots](https://japhba.github.io/anodyne/?math=roots#math-lab)
+in the formula editor. The example includes a superscript, nested roots
+and a fraction tall enough to need a sign built from several pieces.
+The editor aligns the bar with the cap when the browser draws a step.
+It also matches the bar to the selected weight and grade when there
+is room above the expression. Other applications use their own math
+layout engines.
 
 ## What changed in 0.801
 
@@ -120,7 +134,7 @@ white channel follows the curve. Monospace keeps a common cell across
 Latin, Greek and digits. Compare all seven on pages 17–23 or look at
 [joins and counters in two masters of each hand](review/README.md#compare-the-seven-alphabets).
 
-![Anodyne 0.700 and 0.801 at matching settings](images/Anodyne-comparison.png)
+![Anodyne 0.700 and 0.802 at matching settings](images/Anodyne-comparison.png)
 
 The work also covers polytonic Greek, extended Cyrillic, IPA and historical
 Latin, Devanagari, Arabic mathematical symbols, punctuation, operators,
@@ -225,8 +239,8 @@ text, select Chancery directly with `ss14`.
 
 For an offline comparison, open `proofs/Anodyne-alphabets.html` in the
 full package or run `make compare-alphabets` to create the file in
-`build/dist/`. Enter a word, then choose **0.801 with 0.700** or **Two
-0.801 masters**. Choose **Copy A** to start with matching settings and
+`build/dist/`. Enter a word, then choose **0.802 with 0.700** or **Two
+0.802 masters**. Choose **Copy A** to start with matching settings and
 change just one axis. The file embeds the required fonts.
 
 To try a word in all seven hands online, type ordinary letters in the

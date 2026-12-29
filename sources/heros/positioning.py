@@ -19,6 +19,7 @@ import numpy as np
 from lattice import GRID, MODEL, deltas
 import operators
 import diacritics
+import stretch_roots
 from proportions import box
 from pairing import append_store, store_offset
 from placement import GAP, ZERO
@@ -346,6 +347,9 @@ def gpos(plan, frames, positions):
 
 def math(plan, frames, positions):
     font = plan.font
+    font['MATH'].table.MathConstants.RadicalKernAfterDegree = positions.math_value(
+        [stretch_roots.degree_kern(master) for master in GRID]
+    )
     info = font['MATH'].table.MathGlyphInfo
     ta = info.MathTopAccentAttachment
     ic = info.MathItalicsCorrectionInfo

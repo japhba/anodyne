@@ -82,7 +82,7 @@ The strict scan reports any missing drawing, unintended empty outline,
 advance drift with grade, or loss of ink area between adjacent masters
 towards Black, wider settings, darker grade or caption sizes. It flags
 ink islands and enclosed spaces at or below 25 square units separately
-from changes in the count of larger regions. In the 0.801
+from changes in the count of larger regions. In the 0.802
 inventories eight block and shade tiles per slant have constant ink
 area. Their stable coverage keeps neighbouring tiles aligned. The
 older 0.700 inventories use the same coordinates. Areas below the
@@ -174,7 +174,7 @@ glyph can contribute to more than one row. An intentional contact can
 trigger a flag. The [seven comparisons](../review/README.md#compare-the-seven-alphabets)
 show the outlines at the same scale.
 
-| Observation | 0.700 Roman | 0.700 Italic | 0.801 Roman | 0.801 Italic |
+| Observation | 0.700 Roman | 0.700 Italic | 0.802 Roman | 0.802 Italic |
 | --- | ---: | ---: | ---: | ---: |
 | More separate pieces of ink | 1,511 | 1,563 | 0 | 0 |
 | Fewer separate pieces of ink | 1,051 | 1,009 | 0 | 0 |
@@ -182,7 +182,7 @@ show the outlines at the same scale.
 | More enclosed white spaces | 1,379 | 1,396 | 0 | 0 |
 
 Counting each entry once across these four rows gives 2,880 Roman
-and 2,923 Italic in 0.700. None of the 40,029 entries in 0.801
+and 2,923 Italic in 0.700. None of the 40,029 entries in 0.802
 changed its count of parts or counters at the sampled settings.
 
 One comparison needs special care. In the earlier Roman Fraktur
@@ -290,7 +290,7 @@ both spellings against the same desktop glyphs and positions.
 
 The test checks every sample against both glyph inventories first.
 The Unicode conversion table contains one extra italic ligature,
-U+1D6A6. Neither it nor its base U+1DF95 is in 0.700 or 0.801.
+U+1D6A6. Neither it nor its base U+1DF95 is in 0.700 or 0.802.
 Comparing the two fallback widths would measure the system fonts.
 The suite checks all 1,025 supported conversions and includes
 `ß ẞ ſ ﬅ` as additional samples.
@@ -518,12 +518,35 @@ The multi-version math specimen disables text pair kerning inside
 formulas to avoid copying that data into every size. Text uses HarfBuzz
 with kerning.
 
-Check a radical both as a fixed glyph and as an assembly. Its cap
-thickness matches `RadicalRuleThickness`. In some Chromium builds the
-painted overbar shows a small vertical step at the cap. The
-[MathML painter](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/paint/mathml_painter.cc)
-positions the rule separately from the glyph. Compare the same expression
-in LuaLaTeX and native MathML before adjusting a drawing for a browser.
+Check the [root examples](https://japhba.github.io/anodyne/?math=roots#math-lab)
+in a superscript, over a fraction and over a nested fraction. Compare
+`\sqrt[3]{\frac{x}{y}}` in Regular and Bold. The index should clear
+the long stroke. `tests/test_radical_join_built.py` checks this space,
+the cap against `RadicalRuleThickness` and both edges of the stems
+where an assembled radical joins. It includes mirrored signs and both
+script sizes.
+
+The [Chromium MathML painter](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/paint/mathml_painter.cc)
+positions the rule separately from the sign. Some versions draw a step
+where the two meet. In the demo `sources/math-radicals.js` uses the
+difference between the right edges of the base and the root to detect
+that layout. The browser continues to size the sign, assemble tall
+roots and place indices. The demo reserves space for the rule above
+the expression. Check the top of the T in `x^{\sqrt{T}}` at weight 900,
+where a compact root can have less space than the thickness of the rule.
+A border in the formula’s text colour keeps the join intact in forced
+colours and in print, including when printing backgrounds is disabled.
+`npm run test:math-browser` checks the rendered ink and clearance when
+switching between static and variable faces.
+
+Firefox and WebKit can draw a level join but keep the Regular bar
+as the sign changes weight. When the difference approaches a device
+pixel, the demo matches the bar to the selected weight and grade on
+screen. The browser keeps its own bar for small indexed roots, tall
+indices and tight spaces where the correction could touch a letter.
+Printing and forced colours also keep the native rule in these browsers.
+`npm run test:webfonts`, `npm run test:firefox` and `npm run test:webkit`
+measure the bar over x in Thin and Black.
 
 Anodyne's Devanagari uses the upright Noto forms in both slants. The
 Arabic mathematical letters are intended for identifiers. General

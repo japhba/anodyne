@@ -22,7 +22,7 @@ variable fonts. No installed copy of Anodyne is needed.
 
 ## Follow a curve
 
-The [master studies](studies.html) compare 0.700 and 0.801 at the same
+The [master studies](studies.html) compare 0.700 and 0.802 at the same
 scale. Start with [lowercase a, e and n](studies.html#lowercase). Move
 the Roman slider towards Black to follow the joins as the strokes gain
 weight. Move the Italic slider towards Extra Condensed to see how the

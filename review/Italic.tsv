@@ -4460,7 +4460,7 @@ gid	glyph	Unicode	type	advance	bounds	ink	minInk	maxInk	islands	counters	minLSB	
 4458	Comp_reph_anusvaradeva		outline	278	14 615 256 896	37244	11992	60866	2..2	0..0	13	-5	0		devanagari			0		devanagari_design	devanagari_design:81 devanagari_details:324	_Comp_reph_anusvaradeva				205	330	3029		1332	32		32	61	9	61
 4459	Comp_reph_candraBindudeva		outline	331	14 615 315 896	42624	16271	66612	3..3	0..0	13	-7	0		devanagari			0		devanagari_design	devanagari_design:81 devanagari_details:324	_Comp_reph_candraBindudeva				257	402	1710		1333	29		32	61	9	61
 4460	intersection	U+2229	outline	684	51 -16 633 572	94136	24042	177543	1..1	0..0	24	24	0		relations	∩		0		relations_logic	relations_logic:138 relations_layout:181					478	697	24042		4647	32		32	61	62	62
-4461	radical	U+221A	outline	679	23 -218 800 862	128756	62250	214730	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	62250		3535	32		32	61	27	0
+4461	radical	U+221A	outline	679	23 -218 800 862	128756	62250	214730	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	62250		3535	32		32	61	27	0
 4462	uni0606	U+0606	outline	679	-121 -218 653 862	164074	50360	295984	2..2	0..0	-121	17	0		arabicsigns	؆		0		arabicsigns_digits	arabicsigns_digits:44 arabicsigns_operators:25		MATH			451	918	15529		80	32		32	61	0	29
 4463	uni0606.s01		outline	679	-121 -218 653 1201	199275	60009	365583	2..2	0..0	-121	17	0		arabicsigns	؆	1	0		arabicsigns_digits	arabicsigns_digits:44 arabicsigns_operators:25		MATH			451	918	15529		80	32		32	61	0	29
 4464	uni0606.s02		outline	679	-121 -218 653 1563	236555	71085	436722	2..2	0..0	-121	17	0		arabicsigns	؆	2	0		arabicsigns_digits	arabicsigns_digits:44 arabicsigns_operators:25		MATH			451	918	15529		80	32		32	61	0	29
@@ -4472,25 +4472,25 @@ gid	glyph	Unicode	type	advance	bounds	ink	minInk	maxInk	islands	counters	minLSB	
 4470	uni0607.s03		outline	679	-121 -218 653 1925	271058	78978	505043	2..2	0..0	-121	17	0		arabicsigns	؇	3	0		arabicsigns_digits	arabicsigns_digits:185 arabicsigns_operators:25		MATH			451	918	13707		81	32		32	61	0	29
 4471	uni0607.s04		outline	679	-121 -218 653 2287	307950	88525	575008	2..2	0..0	-121	17	0		arabicsigns	؇	4	0		arabicsigns_digits	arabicsigns_digits:185 arabicsigns_operators:25		MATH			451	918	13707		81	32		32	61	0	29
 4472	uni20C1	U+20C1	outline	813	7 -81 799 732	193032	52884	279232	2..2	0..0	-7	3	0		special	⃁		0		special	special:197					613	909	4589		3502	32		32	61	29	53
-4473	uni221A.s01		outline	679	23 -218 800 1201	162598	78990	272228	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	78990		3535	32		32	61	27	0
-4474	uni221A.s02		outline	679	23 -218 800 1563	198404	98082	334185	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	98082		3535	32		32	61	27	0
-4475	uni221A.s03		outline	679	23 -218 800 1925	235730	116678	397338	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	116678		3535	32		32	61	27	0
-4476	uni221A.s04		outline	679	23 -218 800 2287	271818	134716	458466	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	134716		3535	32		32	61	27	0
-4477	uni221A.s05		outline	679	23 -218 800 2649	308877	153540	521399	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH			481	679	153540		3535	32		32	61	27	0
-4478	uni221B	U+221B	outline	679	23 -218 800 862	168390	80629	260826	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:29 stretch:61		MATH			481	679	18380		3537	32		32	61	27	0
-4479	uni221B.s01		outline	679	23 -218 800 1201	202014	97280	318233	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:29 stretch:61		MATH			481	679	18289		3537	32		32	61	27	0
-4480	uni221B.s02		outline	679	23 -218 800 1563	237819	116353	380250	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:29 stretch:61		MATH			481	679	18272		3537	32		32	61	27	0
-4481	uni221B.s03		outline	679	23 -218 800 1925	275146	134950	443528	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:29 stretch:61		MATH			481	679	18272		3537	32		32	61	27	0
-4482	uni221B.s04		outline	679	23 -218 800 2287	311214	153009	504536	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:29 stretch:61		MATH			481	679	18293		3537	32		32	61	27	0
-4483	uni221C	U+221C	outline	679	23 -218 800 862	167140	80022	261217	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:29 figures:283		MATH			481	679	27609	4355	3537	32	10	32	61	27	0
-4484	uni221C.s01		outline	679	23 -218 800 1201	200656	96763	318628	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:29 figures:283		MATH			481	679	27609	4290	3537	32	10	32	61	27	0
-4485	uni221C.s02		outline	679	23 -218 800 1563	236462	115854	380530	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:29 figures:283		MATH			481	679	27609	4322	3537	32	9	32	61	27	0
-4486	uni221C.s03		outline	679	23 -218 800 1925	273788	134450	443746	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:29 figures:283		MATH			481	679	27609	4322	3537	32	9	32	61	27	0
-4487	uni221C.s04		outline	679	23 -218 800 2287	309876	152488	504845	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:29 figures:283		MATH			481	679	27609	4355	3537	32	10	32	61	27	0
+4473	uni221A.s01		outline	679	23 -218 800 1201	162598	78990	272228	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	78990		3535	32		32	61	27	0
+4474	uni221A.s02		outline	679	23 -218 800 1563	198404	98082	334185	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	98082		3535	32		32	61	27	0
+4475	uni221A.s03		outline	679	23 -218 800 1925	235730	116678	397338	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	116678		3535	32		32	61	27	0
+4476	uni221A.s04		outline	679	23 -218 800 2287	271818	134716	458466	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	134716		3535	32		32	61	27	0
+4477	uni221A.s05		outline	679	23 -218 800 2649	308877	153540	521399	1..1	0..0	16	-121	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH			481	679	153540		3535	32		32	61	27	0
+4478	uni221B	U+221B	outline	679	23 -218 800 862	168390	80629	260826	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:39 stretch:61		MATH			481	679	18380		3537	32		32	61	27	0
+4479	uni221B.s01		outline	679	23 -218 800 1201	202014	97280	318233	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:39 stretch:61		MATH			481	679	18289		3537	32		32	61	27	0
+4480	uni221B.s02		outline	679	23 -218 800 1563	237819	116353	380250	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:39 stretch:61		MATH			481	679	18272		3537	32		32	61	27	0
+4481	uni221B.s03		outline	679	23 -218 800 1925	275146	134950	443528	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:39 stretch:61		MATH			481	679	18272		3537	32		32	61	27	0
+4482	uni221B.s04		outline	679	23 -218 800 2287	311214	153009	504536	2..2	0..0	16	-121	0		stretch	∛		0		stretch_roots	stretch_roots:39 stretch:61		MATH			481	679	18293		3537	32		32	61	27	0
+4483	uni221C	U+221C	outline	679	23 -218 800 862	167140	80022	261217	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:39 figures:283		MATH			481	679	27609	4355	3537	32	10	32	61	27	0
+4484	uni221C.s01		outline	679	23 -218 800 1201	200656	96763	318628	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:39 figures:283		MATH			481	679	27609	4290	3537	32	10	32	61	27	0
+4485	uni221C.s02		outline	679	23 -218 800 1563	236462	115854	380530	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:39 figures:283		MATH			481	679	27609	4322	3537	32	9	32	61	27	0
+4486	uni221C.s03		outline	679	23 -218 800 1925	273788	134450	443746	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:39 figures:283		MATH			481	679	27609	4322	3537	32	9	32	61	27	0
+4487	uni221C.s04		outline	679	23 -218 800 2287	309876	152488	504845	2..2	1..1	16	-121	0		stretch	∜		0		stretch_roots	stretch_roots:39 figures:283		MATH			481	679	27609	4355	3537	32	10	32	61	27	0
 4488	uni22C2	U+22C2	outline	1011	53 -218 958 862	218290	58052	401610	1..1	0..0	34	34	0		largeops	⋂		0		largeops	largeops:192 relations_layout:51		MATH			707	1024	58052		2099	32		32	61	62	62
 4489	uni22C3	U+22C3	outline	1011	53 -218 958 862	218290	58052	401610	1..1	0..0	34	34	0		largeops	⋃		0		largeops	largeops:62 relations_layout:51		MATH			707	1024	58052		2100	32		32	61	62	62
 4490	uni237B	U+237B	outline	808	51 -55 757 684	97898	30697	171483	1..1	0..0	24	24	0		technical	⍻		0		technical_arrows	technical_arrows:12 technical_layout:13					565	821	30697		3815	32		32	61	62	62
-4491	uni23B7	U+23B7	outline	866	48 0 731 1538	217377	106934	369135	1..1	0..0	34	96	0		stretch	⎷		0		stretch_roots	stretch_roots:85 stretch:61		MATH			613	866	106934		3539	32		32	61	27	27
+4491	uni23B7	U+23B7	outline	866	48 0 731 1538	217377	106934	369135	1..1	0..0	34	96	0		stretch	⎷		0		stretch_roots	stretch_roots:95 stretch:61		MATH			613	866	106934		3539	32		32	61	27	27
 4492	uni2610	U+2610	outline	824	61 6 763 708	115808	44160	236950	1..1	1..1	39	39	0		pictorial	☐		0		pictorial_misc	pictorial_misc:33 pictorial_layout:30					662	913	327184	258572	2833	32	71	32	61	35	35
 4493	uni2611	U+2611	outline	824	61 6 763 708	151036	60484	297842	2..2	1..1	39	39	0		pictorial	☑		0		pictorial_misc	pictorial_misc:38 pictorial_layout:30					662	913	16324	258572	2834	32	71	32	61	35	35
 4494	uni2612	U+2612	outline	824	61 6 763 708	166424	67386	332014	2..2	1..1	39	39	0		pictorial	☒		0		pictorial_misc	pictorial_misc:40 pictorial_layout:30					662	913	23226	258572	2835	29	71	32	61	35	35
@@ -8620,26 +8620,26 @@ gid	glyph	Unicode	type	advance	bounds	ink	minInk	maxInk	islands	counters	minLSB	
 8618	uni2035.ssty2		outline	556	99 -18 461 498	68628	33726	122550	1..1	0..0	49	59	0		supplements	‵		2		supplements_marks	supplements_marks:34 supplements_layout:37		ssty			434	637	33726		3553	32		32	61	62	62
 8619	uni2036.ssty2		outline	927	99 -18 832 498	137256	67708	242262	2..2	0..0	50	59	0		supplements	‶		2		supplements_marks	supplements_marks:34 supplements_layout:37		ssty			725	1051	33726		3554	32		32	61	62	53
 8620	uni2037.ssty2		outline	1298	99 -18 1203 498	205884	102200	362748	3..3	0..0	50	57	0		supplements	‷		2		supplements_marks	supplements_marks:34 supplements_layout:37		ssty			1017	1465	33726		3555	32		32	61	44	44
-8621	uni221B.rtlm		outline	679	-121 -218 656 862	168298	80564	260881	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:126 stretch:61		MATH rtlm			481	679	18315		3538 3537	32		32	61	0	27
-8622	uni221C.rtlm		outline	679	-121 -218 656 862	166945	80022	261110	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:126 figures:283		MATH rtlm			481	679	27609	4322	3538 3537	32	9	32	61	0	27
+8621	uni221B.rtlm		outline	679	-121 -218 656 862	168298	80564	260881	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:136 stretch:61		MATH rtlm			481	679	18315		3538 3537	32		32	61	0	27
+8622	uni221C.rtlm		outline	679	-121 -218 656 862	166945	80022	261110	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:136 figures:283		MATH rtlm			481	679	27609	4322	3538 3537	32	9	32	61	0	27
 8623	uni27CC.rtlm		outline	411	51 -130 360 810	75906	19877	138749	1..1	0..0	24	24	0		relations	⟌	mirrored	0		relations_marks	relations_marks:149 relations:65		rtlm			287	424	19877		4239	32		32	61	62	62
-8624	uni221A.t		outline	866	658 0 1005 1069	97491	46783	169959	1..1	0..0	447	-139	0		stretch	√		0		stretch_roots	stretch_roots:83 stretch:61		MATH			613	866	46783		3535	32		32	61	52	0
-8625	uni221A.x		outline	866	658 0 731 1070	78110	38520	138030	1..1	0..0	447	96	0		stretch	√		0		stretch_roots	stretch_roots:81 stretch:61		MATH			613	866	38520		3535	32		32	61	52	27
-8626	uni221A.rtlm.s01		outline	679	-121 -218 656 1201	162598	78990	272228	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH			481	679	78990		3538 3535	32		32	61	0	27
-8627	uni221B.rtlm.s01		outline	679	-121 -218 656 1201	201922	97215	318287	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:126 stretch:61		MATH			481	679	18224		3538 3537	32		32	61	0	27
-8628	uni221C.rtlm.s01		outline	679	-121 -218 656 1201	200461	96763	318522	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:126 figures:283		MATH			481	679	27609	4355	3538 3537	32	10	32	61	0	27
-8629	uni221A.rtlm.s02		outline	679	-121 -218 656 1563	198404	98082	334185	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH			481	679	98082		3538 3535	32		32	61	0	27
-8630	uni221B.rtlm.s02		outline	679	-121 -218 656 1563	237728	116288	380229	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:126 stretch:61		MATH			481	679	18207		3538 3537	32		32	61	0	27
-8631	uni221C.rtlm.s02		outline	679	-121 -218 656 1563	236266	115854	380530	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:126 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
-8632	uni221A.rtlm.s03		outline	679	-121 -218 656 1925	235730	116678	397338	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH			481	679	116678		3538 3535	32		32	61	0	27
-8633	uni221B.rtlm.s03		outline	679	-121 -218 656 1925	275055	134885	443385	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:126 stretch:61		MATH			481	679	18207		3538 3537	32		32	61	0	27
-8634	uni221C.rtlm.s03		outline	679	-121 -218 656 1925	273594	134450	444012	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:126 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
-8635	uni221A.rtlm.s04		outline	679	-121 -218 656 2287	271818	134716	458466	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH			481	679	134716		3538 3535	32		32	61	0	27
-8636	uni221B.rtlm.s04		outline	679	-121 -218 656 2287	311123	152944	504531	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:126 stretch:61		MATH			481	679	18228		3538 3537	32		32	61	0	27
-8637	uni221C.rtlm.s04		outline	679	-121 -218 656 2287	309682	152488	504952	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:126 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
-8638	uni221A.rtlm.s05		outline	679	-121 -218 656 2649	308877	153540	521399	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH			481	679	153540		3538 3535	32		32	61	0	27
-8639	uni221A.rtlm.t		outline	866	-139 0 208 1069	97491	46783	169959	1..1	0..0	-139	447	0		stretch	√		0		stretch_roots	stretch_roots:83 stretch:61		MATH			613	866	46783		3538 3535	32		32	61	0	52
-8640	uni221A.rtlm.x		outline	866	135 0 208 1070	78110	38520	138030	1..1	0..0	96	447	0		stretch	√		0		stretch_roots	stretch_roots:81 stretch:61		MATH			613	866	38520		3538 3535	32		32	61	27	52
+8624	uni221A.t		outline	866	658 0 1005 1069	97491	46783	169959	1..1	0..0	447	-139	0		stretch	√		0		stretch_roots	stretch_roots:93 stretch:61		MATH			613	866	46783		3535	32		32	61	52	0
+8625	uni221A.x		outline	866	658 0 731 1070	78110	38520	138030	1..1	0..0	447	96	0		stretch	√		0		stretch_roots	stretch_roots:91 stretch:61		MATH			613	866	38520		3535	32		32	61	52	27
+8626	uni221A.rtlm.s01		outline	679	-121 -218 656 1201	162598	78990	272228	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH			481	679	78990		3538 3535	32		32	61	0	27
+8627	uni221B.rtlm.s01		outline	679	-121 -218 656 1201	201922	97215	318287	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:136 stretch:61		MATH			481	679	18224		3538 3537	32		32	61	0	27
+8628	uni221C.rtlm.s01		outline	679	-121 -218 656 1201	200461	96763	318522	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:136 figures:283		MATH			481	679	27609	4355	3538 3537	32	10	32	61	0	27
+8629	uni221A.rtlm.s02		outline	679	-121 -218 656 1563	198404	98082	334185	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH			481	679	98082		3538 3535	32		32	61	0	27
+8630	uni221B.rtlm.s02		outline	679	-121 -218 656 1563	237728	116288	380229	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:136 stretch:61		MATH			481	679	18207		3538 3537	32		32	61	0	27
+8631	uni221C.rtlm.s02		outline	679	-121 -218 656 1563	236266	115854	380530	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:136 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
+8632	uni221A.rtlm.s03		outline	679	-121 -218 656 1925	235730	116678	397338	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH			481	679	116678		3538 3535	32		32	61	0	27
+8633	uni221B.rtlm.s03		outline	679	-121 -218 656 1925	275055	134885	443385	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:136 stretch:61		MATH			481	679	18207		3538 3537	32		32	61	0	27
+8634	uni221C.rtlm.s03		outline	679	-121 -218 656 1925	273594	134450	444012	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:136 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
+8635	uni221A.rtlm.s04		outline	679	-121 -218 656 2287	271818	134716	458466	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH			481	679	134716		3538 3535	32		32	61	0	27
+8636	uni221B.rtlm.s04		outline	679	-121 -218 656 2287	311123	152944	504531	2..2	0..0	-121	16	0		stretch	∛		0		stretch_roots	stretch_roots:136 stretch:61		MATH			481	679	18228		3538 3537	32		32	61	0	27
+8637	uni221C.rtlm.s04		outline	679	-121 -218 656 2287	309682	152488	504952	2..2	1..1	-121	16	0		stretch	∜		0		stretch_roots	stretch_roots:136 figures:283		MATH			481	679	27609	4322	3538 3537	32	9	32	61	0	27
+8638	uni221A.rtlm.s05		outline	679	-121 -218 656 2649	308877	153540	521399	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH			481	679	153540		3538 3535	32		32	61	0	27
+8639	uni221A.rtlm.t		outline	866	-139 0 208 1069	97491	46783	169959	1..1	0..0	-139	447	0		stretch	√		0		stretch_roots	stretch_roots:93 stretch:61		MATH			613	866	46783		3538 3535	32		32	61	0	52
+8640	uni221A.rtlm.x		outline	866	135 0 208 1070	78110	38520	138030	1..1	0..0	96	447	0		stretch	√		0		stretch_roots	stretch_roots:91 stretch:61		MATH			613	866	38520		3538 3535	32		32	61	27	52
 8641	uni2113.ssty1		outline	568	9 -11 663 776	120917	23534	215087	1..1	1..1	-9	-120	0		script	ℓ		1		roundhand_small	roundhand_small:179 roundhand:380		ssty			352	686	69524	17719	3236	32	70	32	61	35	26
 8642	dagger.ssty1		outline	599	94 -175 606 709	118251	40969	227298	1..1	0..0	73	-26	0		punctuation	†		1		punctuation	punctuation:577		ssty			450	680	40969		3130	32		32	61	53	53
 8643	dagger.ssty2		outline	630	104 -173 628 709	126994	48378	231175	1..1	0..0	83	-17	0		punctuation	†		2		punctuation	punctuation:577		ssty			478	711	48378		3130	32		32	61	53	53
@@ -9030,9 +9030,9 @@ gid	glyph	Unicode	type	advance	bounds	ink	minInk	maxInk	islands	counters	minLSB	
 9028	uni23DC.x		outline	800	0 833 800 896	50400	15200	89600	1..1	0..0	0	0	0		stretch	⏜		0		stretch_brackets	stretch_brackets:75 stretch:69		MATH			800	800	15200		3545	32		32	61	0	0
 9029	uni23B4.x		outline	800	0 779 800 842	50400	14400	90400	1..1	0..0	0	0	0		stretch	⎴		0		stretch_brackets	stretch_brackets:39 stretch:69		MATH			800	800	14400		3544	32		32	61	0	0
 9030	uni23E0.x		outline	800	0 796 800 859	50400	14400	90400	1..1	0..0	0	0	0		stretch	⏠		0		stretch_brackets	stretch_brackets:39 stretch:69		MATH			800	800	14400		3547	32		32	61	0	0
-9031	radical.rtlm		outline	679	-121 -218 656 862	128756	62250	214730	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:120 stretch:61		MATH rtlm			481	679	62250		3538 3535	32		32	61	0	27
+9031	radical.rtlm		outline	679	-121 -218 656 862	128756	62250	214730	1..1	0..0	-121	16	0		stretch	√		0		stretch_roots	stretch_roots:130 stretch:61		MATH rtlm			481	679	62250		3538 3535	32		32	61	0	27
 9032	integral.rtlm		outline	836	51 -238 785 893	116310	30005	213122	1..1	0..0	40	40	0		integrals	∫		0		integrals_forms	integrals_forms:32 integrals:22		MATH rtlm			575	881	30005		2063	32		32	61	8	8
-9033	uni23B7.rtlm		outline	866	135 0 818 1538	217377	106934	369135	1..1	0..0	96	34	0		stretch	⎷		0		stretch_roots	stretch_roots:85 stretch:61		MATH			613	866	106934		3539	32		32	61	27	27
+9033	uni23B7.rtlm		outline	866	135 0 818 1538	217377	106934	369135	1..1	0..0	96	34	0		stretch	⎷		0		stretch_roots	stretch_roots:95 stretch:61		MATH			613	866	106934		3539	32		32	61	27	27
 9034	uni222C.rtlm.b		outline	731	194 0 680 1362	242032	65280	451966	2..2	0..0	137	42	0		integrals	∬		0		integrals_forms	integrals_forms:183 integrals:22		MATH			473	811	32638		2064	32		32	61	17	17
 9035	uni222C.rtlm.x		outline	731	194 0 537 1362	228816	62652	433116	2..2	0..0	137	137	0		integrals	∬		0		integrals_forms	integrals_forms:153 integrals:22		MATH			473	811	31326		2064	32		32	61	17	17
 9036	uni222C.rtlm.t		outline	731	51 0 537 1475	261059	70506	487945	2..2	0..0	42	137	0		integrals	∬		0		integrals_forms	integrals_forms:157 integrals:22		MATH			473	811	35251		2064	32		32	61	17	17
@@ -9051,8 +9051,8 @@ gid	glyph	Unicode	type	advance	bounds	ink	minInk	maxInk	islands	counters	minLSB	
 9049	aeturnedmod.ssty2		outline	658	98 361 700 691	105377	49256	155562	1..1	2..2	82	-55	0		extended	ᴂ		2	sups	extended	extended:980 extensions:171		ssty			521	756	85037	5118	1600 1571	32	53	32	61	53	17
 9050	uni210E.ssty1		outline	617	38 0 566 729	139988	63326	244331	1..1	0..0	6	19	0		math-italic	h		1		latin	latin:1139		ssty			471	718	63326		2186	32		32	61	17	35
 9051	uni210E.ssty2		outline	648	49 0 587 729	150354	73743	251008	1..1	0..0	16	28	0		math-italic	h		2		latin	latin:1139		ssty			499	750	73743		2186	32		32	61	17	35
-9052	radical.ssty1		outline	800	34 -218 909 862	133735	64386	222328	1..1	0..0	24	-109	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH ssty			559	800	64386		3536 3535	32		32	61	27	0
-9053	radical.ssty2		outline	884	46 -218 981 862	138020	66919	226736	1..1	0..0	32	-97	0		stretch	√		0		stretch_roots	stretch_roots:37 stretch:61		MATH ssty			618	884	66919		3536 3535	32		32	61	27	0
+9052	radical.ssty1		outline	800	34 -218 909 862	133735	64386	222328	1..1	0..0	24	-109	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH ssty			559	800	64386		3536 3535	32		32	61	27	0
+9053	radical.ssty2		outline	884	46 -218 981 862	138020	66919	226736	1..1	0..0	32	-97	0		stretch	√		0		stretch_roots	stretch_roots:47 stretch:61		MATH ssty			618	884	66919		3536 3535	32		32	61	27	0
 9054	gradient.ssty1		outline	764	142 0 832 729	189579	67379	335010	1..1	1..1	124	-82	0		text	∇		1		hellenic	hellenic:93 latin:34		ssty			582	898	205409	39618	1782	32	70	32	61	17	17
 9055	gradient.ssty2		outline	798	151 0 856 729	202712	80237	342046	1..1	1..1	131	-76	0		text	∇		2		hellenic	hellenic:93 latin:34		ssty			612	934	211907	39636	1782	32	70	32	61	17	17
 9056	integral.ssty1		outline	981	69 -238 912 893	145011	39180	252264	1..1	0..0	57	57	0		integrals	∫		0		integrals_forms	integrals_forms:32 integrals:22		MATH ssty			685	1029	39180		2063	32		32	61	8	8

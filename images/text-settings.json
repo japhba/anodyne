@@ -20,13 +20,13 @@
     "dlig"
   ],
   "font_sha256": {
-    "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf": "ec58be579a67640f17e79db1cf077c806ff4672a16a8fc6bb5bd58f4f40e2d43",
-    "Anodyne[GRAD,opsz,wdth,wght].ttf": "5574b56395582a6a699b08377720c1a8d7a9159496324d32815e468e22749b40"
+    "Anodyne-Italic[GRAD,opsz,wdth,wght].ttf": "edb80d0c0e58b67ac4c09f031767098a59fabe700785ff4450dbb09237f605ae",
+    "Anodyne[GRAD,opsz,wdth,wght].ttf": "1ed2eea7f62d86c8963b2208a0ca50503d2531c2e7e7ca24a272af479192b203"
   },
   "missing_glyphs": false,
   "outputs": {
-    "text-settings.png": "8cb3896a698f2b51bc9de3eaf707e20cf196455a2bc28ec983b8d98be44c0144",
-    "text-settings.svg": "e314fa2d2faef14509d34c93b7b4aeb6f41de68efaa605af26d02cb7488f74a1"
+    "text-settings.png": "f08724e658a8ae1eacd3a0d7e753785f54fd602e9385054fb2a39b07b687ec8c",
+    "text-settings.svg": "78b8e0b460b43405844a5c84a67119c7e24cb7153dcc97fcfe4c260d02548331"
   },
   "samples": {
     "cv03": "J \u0134 \u01c7 \u01ca",
@@ -40,5 +40,5 @@
     "ss15": "Il1  \u1f38  \u0406",
     "zero": "O 0 o"
   },
-  "version": "0.801"
+  "version": "0.802"
 }

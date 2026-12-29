@@ -24,6 +24,15 @@ next to a bracket. For example, in `√[x]` the cap would otherwise
 touch the top of the opening bracket at a heavy grade. The extra space
 belongs to that pair. The root used on its own keeps its advance.
 
+An index in `\sqrt[3]{x}` is a separate glyph placed by the math
+engine. The fixed-size roots change slope with height, while
+`RadicalKernAfterDegree` supplies one horizontal adjustment for all six
+sizes. Measure the inside edge of the long stroke at the index baseline
+(60% of the sign height). Fit the adjustment to the closest approach
+across the six sizes and the three grades. Interpolate it in weight and
+width so a change of grade leaves the index in place. The encoded signs
+∛ and ∜ keep their own drawn indices.
+
 ## Horizontal review
 
 | Form | Decisions |

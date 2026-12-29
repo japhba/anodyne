@@ -58,7 +58,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import delimgen   # noqa: E402
 import mathtune   # noqa: E402
 
-VERSION = '0.801'
+VERSION = '0.802'
 FAMILY = 'Anodyne'
 # Three-axis layout sources and the finished four-axis typefaces
 RAW_VF = {False: 'Anodyne[GRAD,wdth,wght].ttf', True: 'Anodyne-Italic[GRAD,wdth,wght].ttf'}

@@ -157,6 +157,12 @@ async function main() {
           assert.equal(await pane.locator('mroot > :nth-child(2):last-child').count(), 2);
           assert.equal(await pane.locator('[data-radicand] > [data-radicand]').count(), 0);
         }
+        await page.setViewportSize({width: 320, height: 760});
+        await pane.scrollIntoViewIfNeeded();
+        await checkRoots(pane, 'mobile');
+        assert.ok(await pane.evaluate(node => node.scrollWidth <= node.clientWidth),
+                  'All eight roots fit across a phone screen');
+        await page.setViewportSize({width: 1280, height: 1050});
         await page.emulateMedia({forcedColors: 'active'});
         await checkRoots(pane, 'contrast');
         await page.emulateMedia({forcedColors: 'none', media: 'print'});

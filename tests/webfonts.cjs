@@ -180,6 +180,48 @@ async function check(browser, italic, math, forceFallback = false) {
   } finally { await page.close(); }
 }
 
+// Below the fold WebKit can capture just the placeholder of a section
+// using content-visibility: auto. Check that the formula is on screen.
+async function showMath(panel) {
+  const visible = await panel.evaluate(async box => {
+    box.scrollIntoView({block: 'center', behavior: 'instant'});
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const bounds = box.getBoundingClientRect();
+    return box.contains(document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2));
+  });
+  assert.ok(visible, 'The formula must be on screen before measuring its ink');
+}
+
+// Read the horizontal bar over x in the first example. The outline may
+// change weight while the renderer still draws a Regular bar.
+async function barInk(root) {
+  await root.evaluate(() => document.fonts.ready);
+  const png = await root.screenshot();
+  return root.evaluate(async (sign, image) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + image;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(img, 0, 0);
+    const child = sign.firstElementChild.getBoundingClientRect();
+    const x = Math.round((child.left - sign.getBoundingClientRect().left + child.width / 2) * devicePixelRatio);
+    // Stop above the x so its strokes cannot stand in for a missing rule.
+    const em = parseFloat(getComputedStyle(sign).fontSize) * devicePixelRatio;
+    const pixels = context.getImageData(x, 0, 1, Math.ceil(.30 * em)).data;
+    let ink = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const contrast = Math.abs(pixels[i] - pixels[0]);
+      if (contrast > 32) ink += contrast / 255;
+      else if (ink) break;
+    }
+    return ink;
+  }, png.toString('base64'));
+}
+
 async function checkControls(browser) {
   const page = await browser.newPage({viewport: {width: 1280, height: 1000}});
   const errors = [];
@@ -246,9 +288,19 @@ async function checkControls(browser) {
     await change('opsz', 72);
     assert.notEqual(await width(), narrow);
     const math = page.locator('#math-render');
+    await showMath(math);
     const before = await math.screenshot();
     await change('math-wght', 900);
     assert.ok(!before.equals(await math.screenshot()), engine + ' must redraw the formula');
+    await page.locator('#math-preset').selectOption('roots');
+    await page.waitForFunction(() => document.querySelectorAll('#math-render msqrt, #math-render mroot').length === 8);
+    await showMath(math);
+    const sign = math.locator('msqrt').first();
+    const heavy = await barInk(sign);
+    await change('math-wght', 100);
+    const thin = await barInk(sign);
+    assert.ok(thin > 0 && heavy - thin > .7, engine + ' root thickness in Black and Thin ' + [heavy, thin]);
+    await change('math-wght', 400);
     if (!useWebKit) {
       // Fail both sources. Returning to the static master clears the warning.
       await page.route('**/fonts/mathwebfonts/anodyne-math-italic.woff2', route => route.abort());
