@@ -1704,7 +1704,6 @@ strong { font-weight: 650; }
     }
   }
   window.addEventListener('resize', fitRadicals);
-  if (document.fonts) document.fonts.addEventListener('loadingdone', fitRadicals);
   function applyMath() {
     var formula = $('math-live');
     var defaults = mathState.wght === 400 && mathState.wdth === 100 && mathState.grad === 0 && mathState.opsz === 14;
@@ -2079,11 +2078,12 @@ A\cap B=\varnothing\qquad E=\hbar\omega
   window.addEventListener('resize', resize);
 
   // WebKit can resolve the font set after a fallback without sending
-  // loadingdone. Remeasure the line once each new load has settled.
+  // loadingdone. Remeasure the line and radical joins with the final face.
   function measureAfterLoad() {
     document.fonts.ready.then(function () {
       apply();
       lines();
+      fitRadicals();
     });
   }
   if (document.fonts) {

@@ -222,6 +222,11 @@ async function barInk(root) {
   }, png.toString('base64'));
 }
 
+function waitForVariableMath(page) {
+  return page.waitForFunction(() => Array.from(document.fonts).some(font =>
+    font.family.replace(/["']/g, '') === 'Anodyne Math' && font.style === 'normal' && font.status === 'loaded'));
+}
+
 async function checkControls(browser) {
   const page = await browser.newPage({viewport: {width: 1280, height: 1000}});
   const errors = [];
@@ -274,8 +279,7 @@ async function checkControls(browser) {
       assert.equal(await page.locator('#readout').getAttribute('aria-busy'), 'true');
       release();
     }
-    await page.waitForFunction(() => Array.from(document.fonts).some(font =>
-      font.family.replace(/["']/g, '') === 'Anodyne Math' && font.style === 'normal' && font.status === 'loaded'));
+    await waitForVariableMath(page);
     await page.waitForFunction(() => !document.getElementById('readout').hasAttribute('aria-busy'));
     assert.equal(await page.locator('#stage-font').textContent(), '');
     const bold = await width();
@@ -317,6 +321,36 @@ async function checkControls(browser) {
     if (release) release();
     await page.close();
   }
+}
+
+// A variable math face can finish loading through its fallback URL
+// without emitting loadingdone. Fit the first narrow root before a resize.
+async function checkRootLoad(browser) {
+  const page = await browser.newPage({viewport: {width: 320, height: 800}, deviceScaleFactor: 2});
+  try {
+    // Reproduce WebKit's missing notification in every engine.
+    await page.addInitScript(() => {
+      document.fonts.addEventListener('loadingdone', event => event.stopImmediatePropagation());
+    });
+    await page.goto(base + '/?math=roots#math-lab', {waitUntil: 'domcontentloaded'});
+    await page.waitForFunction(() => document.querySelectorAll('#math-render msqrt, #math-render mroot').length === 8);
+    const panel = page.locator('#math-render');
+    await showMath(panel);
+    await page.evaluate(() => {
+      for (const [id, value] of [['math-wght', 100], ['math-wdth', 62.5]]) {
+        const input = document.getElementById(id);
+        input.value = value;
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+    await waitForVariableMath(page);
+    await showMath(panel);
+    const inset = await panel.locator('msqrt').first().evaluate(sign => {
+      const row = sign.firstElementChild.getBoundingClientRect();
+      return row.left - sign.getBoundingClientRect().left - parseFloat(getComputedStyle(sign).getPropertyValue('--inner'));
+    });
+    assert.ok(Math.abs(inset) < 1, engine + ' must refit the cap when the narrow font loads, inset ' + inset);
+  } finally { await page.close(); }
 }
 
 async function checkAlphabetLoading(browser) {
@@ -367,6 +401,7 @@ async function main() {
       if (!useWebKit) await check(browser, italic, true, true);
     }
     await checkControls(browser);
+    await checkRootLoad(browser);
     await checkAlphabetLoading(browser);
   } finally {
     server.kill();
