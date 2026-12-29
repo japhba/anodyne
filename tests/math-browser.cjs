@@ -26,9 +26,31 @@ async function checkRoots(pane, weight) {
     context.drawImage(image, 0, 0);
     const {width, data: pixels} = context.getImageData(0, 0, image.width, image.height);
     const panelBox = panel.getBoundingClientRect();
-    const ink = (x, y) => Math.abs(pixels[4 * (y * width + x)] - pixels[0]) > 60;
-    const left = box => Math.round(box.left - panelBox.left);
-    const top = box => Math.round(box.top - panelBox.top);
+    const ink = (x, y, threshold = 60) => Math.abs(pixels[4 * (y * width + x)] - pixels[0]) > threshold;
+    // At 1x Playwright captures the enclosing integer rectangle. Pixels
+    // start at the outer edge even when a reflow leaves the panel between rows.
+    const originX = Math.floor(panelBox.left);
+    const originY = Math.floor(panelBox.top);
+    const left = box => Math.round(box.left) - originX;
+    const top = box => Math.round(box.top) - originY;
+    // Trace adjacent ink from the bar down the rising stroke. Allow
+    // partially covered pixels on the diagonal of the lightest signs.
+    function joined(x, y, box, base, em) {
+      const bottom = y + Math.round(.4 * em);
+      const stack = [[x, y]], seen = new Set();
+      while (stack.length) {
+        const [i, j] = stack.pop();
+        if (i < left(box) || i > x || j < y - 1 || j > bottom) continue;
+        const key = j * width + i;
+        if (seen.has(key) || !ink(i, j, 36)) continue;
+        if (j === bottom && i < left(base)) return true;
+        seen.add(key);
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) stack.push([i + dx, j + dy]);
+        }
+      }
+      return false;
+    }
     return Array.from(panel.querySelectorAll('msqrt, mroot'), sign => {
       const box = sign.getBoundingClientRect();
       const base = sign.firstElementChild.getBoundingClientRect();
@@ -50,21 +72,26 @@ async function checkRoots(pane, weight) {
       const style = getComputedStyle(sign);
       const start = box.top + parseFloat(style.getPropertyValue('--bar-top'));
       const end = box.top + parseFloat(style.getPropertyValue('--bar-bottom'));
-      const first = Math.round(start - panelBox.top);
+      const first = Math.round(start) - originY;
       const edge = [];
-      for (let x = left(bar) + 1; x < left(bar) + bar.width - 1; x++) {
+      for (let x = left(bar) + 1; x < Math.round(bar.right) - originX - 1; x++) {
         let y = first - 2;
-        while (y <= first + end - start && !ink(x, y)) y++;
+        while (y <= first + 1 && !ink(x, y)) y++;
+        if (y > first + 1) return {body, missingColumn: x};
         edge.push(y - first);
       }
       const child = sign.firstElementChild.firstElementChild.getBoundingClientRect();
-      return {body, gap: child.top - end, worst: Math.max(...edge), step: Math.max(...edge) - Math.min(...edge)};
+      const low = Math.min(...edge), high = Math.max(...edge);
+      const connected = edge.length > 0 && joined(left(bar) + 1, first + edge[0], box, base, parseFloat(style.fontSize));
+      return {body, connected, gap: child.top - end, worst: Math.max(-low, high), step: high - low};
     });
   }, png.toString('base64'));
   assert.equal(measures.length, 8);
   for (const [i, result] of measures.entries()) {
     const label = 'root ' + i + ' at weight ' + weight + ' ' + JSON.stringify(result);
     assert.ok(result.body >= 5, 'Missing radical ' + label);
+    assert.equal(result.missingColumn, undefined, 'Missing bar ink ' + label);
+    assert.ok(result.native || result.connected, 'Detached bar ' + label);
     assert.ok(result.native || result.gap >= 1, 'Bar touches the radicand ' + label);
     assert.ok(result.native || result.worst <= 1 && result.step <= 1, 'Uneven bar ' + label);
   }
@@ -162,6 +189,16 @@ async function main() {
         await checkRoots(pane, 'mobile');
         assert.ok(await pane.evaluate(node => node.scrollWidth <= node.clientWidth),
                   'All eight roots fit across a phone screen');
+        // Recreate a shift after fitting, from 34/64 to 63/64 of a pixel
+        // below a whole row at the top of the mobile panel.
+        await pane.evaluate(node => {
+          const fraction = node.getBoundingClientRect().top % 1;
+          node.style.marginTop = (34 / 64 - fraction) + 'px';
+          window.dispatchEvent(new Event('resize'));
+          node.style.marginTop = (63 / 64 - fraction) + 'px';
+        });
+        await checkRoots(pane, 'mobile-shift');
+        await pane.evaluate(node => node.style.removeProperty('margin-top'));
         await page.setViewportSize({width: 1280, height: 1050});
         await page.emulateMedia({forcedColors: 'active'});
         await checkRoots(pane, 'contrast');
